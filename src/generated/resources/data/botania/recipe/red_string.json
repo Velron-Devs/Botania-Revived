@@ -6,7 +6,7 @@
     "minecraft:string",
     "minecraft:redstone_block",
     "botania:pixie_dust",
-    "botania:ender_air_bottle"
+    "#botania:ender_essence_or_air"
   ],
   "result": {
     "id": "botania:red_string"

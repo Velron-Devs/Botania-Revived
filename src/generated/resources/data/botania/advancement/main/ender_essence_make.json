@@ -1,11 +1,11 @@
 {
   "parent": "botania:main/elf_portal_open",
   "criteria": {
-    "air": {
+    "essence": {
       "conditions": {
         "items": [
           {
-            "items": "botania:ender_air_bottle"
+            "items": "#botania:ender_essence_or_air"
           }
         ]
       },
@@ -14,18 +14,18 @@
   },
   "display": {
     "description": {
-      "translate": "advancement.botania:enderAirMake.desc"
+      "translate": "advancement.botania:enderEssenceMake.desc"
     },
     "icon": {
-      "id": "botania:ender_air_bottle"
+      "id": "botania:pure_ender_essence"
     },
     "title": {
-      "translate": "advancement.botania:enderAirMake"
+      "translate": "advancement.botania:enderEssenceMake"
     }
   },
   "requirements": [
     [
-      "air"
+      "essence"
     ]
   ],
   "sends_telemetry_event": true

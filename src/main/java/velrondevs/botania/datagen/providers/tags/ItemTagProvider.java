@@ -61,6 +61,10 @@ public class ItemTagProvider extends BlockTagCopyingItemTagProvider {
 		this.copy(BlockTags.WALLS, ItemTags.WALLS);
 		this.copy(BlockTags.FENCES, ItemTags.FENCES);
 		this.copy(BlockTags.WOODEN_FENCES, ItemTags.WOODEN_FENCES);
+		this.copy(BlockTags.WOODEN_DOORS, ItemTags.WOODEN_DOORS);
+		this.copy(BlockTags.DOORS, ItemTags.DOORS);
+		this.copy(BlockTags.STANDING_SIGNS, ItemTags.SIGNS);
+		this.copy(BlockTags.CEILING_HANGING_SIGNS, ItemTags.HANGING_SIGNS);
 
 		this.copy(BotaniaTags.Blocks.MUNDANE_FLOATING_FLOWERS, BotaniaTags.Items.MUNDANE_FLOATING_FLOWERS);
 		this.copy(BotaniaTags.Blocks.SPECIAL_FLOATING_FLOWERS, BotaniaTags.Items.SPECIAL_FLOATING_FLOWERS);
@@ -101,6 +105,8 @@ public class ItemTagProvider extends BlockTagCopyingItemTagProvider {
 		this.tag(ItemTags.BOOKSHELF_BOOKS).add(lexicon);
 
 		this.tag(BotaniaTags.Items.DUSTS_MANA).add(manaPowder);
+		this.tag(BotaniaTags.Items.ENDER_ESSENCES).add(dilutedEnderEssence, pureEnderEssence);
+		this.tag(BotaniaTags.Items.ENDER_ESSENCE_OR_AIR).add(pureEnderEssence, enderAirBottle);
 
 		this.tag(BotaniaTags.Items.GEMS_DRAGONSTONE).add(dragonstone);
 		this.tag(BotaniaTags.Items.GEMS_MANA_DIAMOND).add(manaDiamond);
@@ -252,7 +258,7 @@ public class ItemTagProvider extends BlockTagCopyingItemTagProvider {
 				.add(TagEntry.optionalElement(Identifier.fromNamespaceAndPath(LibMisc.MOD_ID, "terrasteel_helmet_revealing")));
 
 		this.tag(BotaniaTags.Items.SEED_APOTHECARY_REAGENT)
-				.add(Items.WHEAT_SEEDS, Items.BEETROOT_SEEDS, Items.MELON_SEEDS, Items.PUMPKIN_SEEDS)
+				.add(Items.WHEAT_SEEDS, Items.BEETROOT_SEEDS, Items.MELON_SEEDS, Items.PUMPKIN_SEEDS, Items.NETHER_WART)
 				.addOptionalTag(Tags.Items.SEEDS);
 
 		this.tag(BotaniaTags.Items.PICKABLE_BLOCK_PROVIDER)

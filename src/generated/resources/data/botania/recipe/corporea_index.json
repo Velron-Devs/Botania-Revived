@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "redstone",
   "key": {
-    "A": "botania:ender_air_bottle",
+    "A": "#botania:ender_essence_or_air",
     "D": "#botania:dragonstone_gems",
     "O": "minecraft:obsidian",
     "S": "botania:corporea_spark"

@@ -9,7 +9,7 @@
   "category": "misc",
   "key": {
     "A": "botania:holy_symbol",
-    "E": "botania:ender_air_bottle",
+    "E": "#botania:ender_essence_or_air",
     "G": "botania:life_essence",
     "T": "#botania:terrasteel_nuggets",
     "W": "botania:rune_wrath"

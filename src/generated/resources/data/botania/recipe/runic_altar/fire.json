@@ -5,7 +5,10 @@
     "#botania:manasteel_ingots",
     "minecraft:nether_brick",
     "minecraft:gunpowder",
-    "minecraft:nether_wart"
+    [
+      "minecraft:coal",
+      "minecraft:charcoal"
+    ]
   ],
   "mana": 5200,
   "output": {

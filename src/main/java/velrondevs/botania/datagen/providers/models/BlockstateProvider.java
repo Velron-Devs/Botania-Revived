@@ -817,6 +817,8 @@ public class BlockstateProvider implements DataProvider {
 			wallBlock(new HashSet<>(), wallBlock, baseTexture);
 		});
 
+		takeAll(remainingBlocks, b -> b instanceof DoorBlock || b instanceof SignBlock || b instanceof WallSignBlock || b instanceof CeilingHangingSignBlock || b instanceof WallHangingSignBlock);
+
 		remainingBlocks.forEach(this::cubeAllNoRemove);
 	}
 

@@ -149,6 +149,7 @@ public class BotaniaConfig {
 		boolean debugInfo();
 		boolean referencesEnabled();
 		boolean splashesEnabled();
+		boolean ambientMusicEnabled();
 		boolean useShaders();
 	}
 

@@ -73,7 +73,10 @@ public class PetalApothecaryBlock extends BotaniaBlock implements EntityBlock {
 		MESA,
 		MOSSY,
 		LIVINGROCK,
-		DEEPSLATE
+		DEEPSLATE,
+		BLACKSTONE,
+		NETHER_BRICK,
+		RED_NETHER_BRICK
 	}
 
 	public final Variant variant;

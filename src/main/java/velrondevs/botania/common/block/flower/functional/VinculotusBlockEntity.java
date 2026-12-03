@@ -1,6 +1,7 @@
 package velrondevs.botania.common.block.flower.functional;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.EnderMan;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
@@ -9,7 +10,9 @@ import org.jetbrains.annotations.Nullable;
 
 import velrondevs.botania.api.block_entity.FunctionalFlowerBlockEntity;
 import velrondevs.botania.api.block_entity.RadiusDescriptor;
+import velrondevs.botania.common.entity.EnderEssenceCloudEntity;
 import velrondevs.botania.common.helper.MathHelper;
+import velrondevs.botania.registry.BotaniaAttachments;
 import velrondevs.botania.registry.BotaniaFlowerBlocks;
 
 import java.util.*;
@@ -59,6 +62,10 @@ public class VinculotusBlockEntity extends FunctionalFlowerBlockEntity {
 
 	@Nullable
 	public static Vec3 onEndermanTeleport(EnderMan entity, double targetX, double targetY, double targetZ) {
+		if (isCaptured(entity)) {
+			return null;
+		}
+
 		int cost = 50;
 
 		List<VinculotusBlockEntity> possibleFlowers = new ArrayList<>();
@@ -91,9 +98,16 @@ public class VinculotusBlockEntity extends FunctionalFlowerBlockEntity {
 			flower.addMana(-cost);
 			flower.sync();
 
-			return new Vec3(x + (Math.random() * 2.4 - 1.2), y, z + (Math.random() * 2.4 - 1.2));
+			Vec3 target = new Vec3(x + (Math.random() * 2.4 - 1.2), y, z + (Math.random() * 2.4 - 1.2));
+			EnderEssenceCloudEntity.spawnAt(entity, target.x(), target.y(), target.z());
+			entity.setData(BotaniaAttachments.ENDER_ESSENCE_CAPTURED, true);
+			return target;
 		}
 
 		return null;
+	}
+
+	public static boolean isCaptured(LivingEntity entity) {
+		return entity.hasData(BotaniaAttachments.ENDER_ESSENCE_CAPTURED) && entity.getData(BotaniaAttachments.ENDER_ESSENCE_CAPTURED);
 	}
 }

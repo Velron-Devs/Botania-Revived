@@ -126,7 +126,7 @@ public class EnderAirBottleEntity extends ThrowableProjectile implements ItemSup
 		for (BlockPos bPos : BlockPos.betweenClosed(pos.offset(-range, -rangeY, -range),
 				pos.offset(range, rangeY, range))) {
 			BlockState state = level().getBlockState(bPos);
-			if (state.is(BotaniaTags.Blocks.ENDER_AIR_CONVERTABLE)) {
+			if (state.is(BotaniaTags.Blocks.ENDER_ESSENCE_CONVERTABLE)) {
 				possibleCoords.add(bPos.immutable());
 			}
 		}

@@ -36,7 +36,7 @@ public class PureDaisyProvider extends BotaniaRecipeProvider {
 				StateIngredientHelper.of(BlockTags.LOGS),
 				BotaniaBlocks.livingwoodLog, DEFAULT_TIME), null);
 		pureDaisy(consumer, id("cobblestone"), StateIngredientHelper.of(Blocks.NETHERRACK), Blocks.COBBLESTONE.defaultBlockState());
-		pureDaisy(consumer, id("end_stone_to_cobbled_deepslate"), StateIngredientHelper.of(Blocks.END_STONE), Blocks.COBBLED_DEEPSLATE.defaultBlockState(), DEFAULT_TIME, prefix("ender_air_release"));
+		pureDaisy(consumer, id("end_stone_to_cobbled_deepslate"), StateIngredientHelper.of(Blocks.END_STONE), Blocks.COBBLED_DEEPSLATE.defaultBlockState(), DEFAULT_TIME, prefix("ender_essence_release"));
 		pureDaisy(consumer, id("sand"), StateIngredientHelper.of(Blocks.SOUL_SAND), Blocks.SAND.defaultBlockState());
 		pureDaisy(consumer, id("packed_ice"), StateIngredientHelper.of(Blocks.ICE), Blocks.PACKED_ICE.defaultBlockState());
 		pureDaisy(consumer, id("blue_ice"), StateIngredientHelper.of(Blocks.PACKED_ICE), Blocks.BLUE_ICE.defaultBlockState());

@@ -8,6 +8,7 @@ import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import net.minecraft.client.resources.model.EquipmentClientInfo;
 import net.minecraft.core.particles.ParticleOptions;
@@ -46,6 +47,7 @@ import velrondevs.botania.client.gui.HUDHandler;
 import velrondevs.botania.client.gui.ManaBarTooltipComponent;
 import velrondevs.botania.client.gui.TooltipHandler;
 import velrondevs.botania.client.gui.bag.FlowerPouchGui;
+import velrondevs.botania.client.gui.bag.PetalPouchGui;
 import velrondevs.botania.client.gui.box.BaubleBoxGui;
 import velrondevs.botania.client.model.BotaniaLayerDefinitions;
 import velrondevs.botania.client.model.FloatingFlowerGeometry;
@@ -59,6 +61,7 @@ import velrondevs.botania.common.block.GaiaHeadBlock;
 import velrondevs.botania.common.block.block_entity.corporea.CorporeaIndexBlockEntity;
 import velrondevs.botania.common.item.equipment.armor.manasteel.ManasteelArmorItem;
 import velrondevs.botania.common.item.equipment.bauble.RingOfDexterousMotionItem;
+import velrondevs.botania.registry.BotaniaBlockSetTypes;
 import velrondevs.botania.registry.BotaniaBlockEntities;
 import velrondevs.botania.registry.BotaniaEntities;
 import velrondevs.botania.registry.BotaniaFlowerBlocks;
@@ -83,6 +86,7 @@ public class BotaniaClient {
 	@SubscribeEvent
 	public static void registerMenuScreens(RegisterMenuScreensEvent e) {
 		e.register(BotaniaItems.FLOWER_BAG_CONTAINER, FlowerPouchGui::new);
+		e.register(BotaniaItems.PETAL_POUCH_CONTAINER, PetalPouchGui::new);
 		e.register(BotaniaItems.BAUBLE_BOX_CONTAINER, BaubleBoxGui::new);
 	}
 
@@ -94,11 +98,16 @@ public class BotaniaClient {
 
 	@SubscribeEvent
 	public static void clientInit(FMLClientSetupEvent evt) {
+		evt.enqueueWork(() -> {
+			Sheets.addWoodType(BotaniaBlockSetTypes.LIVINGWOOD);
+			Sheets.addWoodType(BotaniaBlockSetTypes.DREAMWOOD);
+		});
 
 		BotaniaAPI.LOGGER.debug("Client API instances: {}",
 				List.of(BotaniaAPIClient.instance(), ClientXplatAbstractions.instance()));
 
 		var bus = NeoForge.EVENT_BUS;
+		bus.addListener(AmbientMusicHandler::onSelectMusic);
 		bus.addListener((BookDrawScreenEvent e) -> KonamiHandler.renderBook(e.getBook(), e.getScreen(), e.getMouseX(), e.getMouseY(), e.getPartialTicks(), e.getGraphics()));
 		bus.addListener((ClientTickEvent.Post e) -> {
 			ClientTickHandler.clientTickEnd(Minecraft.getInstance());

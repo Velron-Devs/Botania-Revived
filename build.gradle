@@ -175,12 +175,12 @@ repositories {
 dependencies {
     implementation "vazkii.patchouli:patchouli-neoforge:${patchouli_version}"
 
-    compileOnly "maven.modrinth:sophisticated-core:${sophisticated_core_version}"
-    compileOnly "maven.modrinth:sophisticated-storage:${sophisticated_storage_version}"
-    compileOnly "maven.modrinth:sophisticated-backpacks:${sophisticated_backpacks_version}"
-    runtimeOnly("maven.modrinth:sophisticated-core:${sophisticated_core_version}") { transitive = false }
-    runtimeOnly("maven.modrinth:sophisticated-storage:${sophisticated_storage_version}") { transitive = false }
-    runtimeOnly("maven.modrinth:sophisticated-backpacks:${sophisticated_backpacks_version}") { transitive = false }
+    compileOnly "curse.maven:sophisticated-core-${sophisticated_core_id}:${sophisticated_core_file_id}"
+    compileOnly "curse.maven:sophisticated-storage-${sophisticated_storage_id}:${sophisticated_storage_file_id}"
+    compileOnly "curse.maven:sophisticated-backpacks-${sophisticated_backpacks_id}:${sophisticated_backpacks_file_id}"
+    runtimeOnly("curse.maven:sophisticated-core-${sophisticated_core_id}:${sophisticated_core_file_id}") { transitive = false }
+    runtimeOnly("curse.maven:sophisticated-storage-${sophisticated_storage_id}:${sophisticated_storage_file_id}") { transitive = false }
+    runtimeOnly("curse.maven:sophisticated-backpacks-${sophisticated_backpacks_id}:${sophisticated_backpacks_file_id}") { transitive = false }
 
     compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
     compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
@@ -314,6 +314,66 @@ jar {
                 'Implementation-Vendor' : 'vazkii',
         ])
     }
+}
+
+sourceSets {
+    coremod
+}
+
+sourceSets.coremod.compileClasspath = sourceSets.main.compileClasspath
+
+def coremodArtifact = 'botania-tank-coremod'
+def coremodFile = "${coremodArtifact}-${mod_version}.jar"
+
+tasks.register('coremodJar', Jar) {
+    dependsOn tasks.named('coremodClasses')
+    from sourceSets.coremod.output
+    archiveBaseName = coremodArtifact
+    archiveVersion = mod_version
+    destinationDirectory = layout.buildDirectory.dir('coremod')
+    manifest {
+        attributes([
+                'FMLModType'            : 'LIBRARY',
+                'Automatic-Module-Name' : 'botania_tank_coremod',
+                'Implementation-Version': mod_version,
+        ])
+    }
+}
+
+tasks.register('coremodMetadata') {
+    def out = layout.buildDirectory.file('coremod/jarjar/metadata.json')
+    def version = mod_version
+    def artifact = coremodArtifact
+    def file = coremodFile
+    inputs.property('version', version)
+    outputs.file(out)
+    doLast {
+        def target = out.get().asFile
+        target.parentFile.mkdirs()
+        def coremodEntry = "{\"identifier\":{\"group\":\"velrondevs.botania\",\"artifact\":\"${artifact}\"},\"version\":{\"range\":\"[${version},)\",\"artifactVersion\":\"${version}\"},\"path\":\"META-INF/jarjar/${file}\",\"isObfuscated\":false}"
+        target.text = "{\"jars\":[${coremodEntry}]}"
+    }
+}
+
+tasks.named('jar') {
+    dependsOn tasks.named('coremodJar'), tasks.named('coremodMetadata')
+    from(tasks.named('coremodJar').flatMap { it.archiveFile }) {
+        into 'META-INF/jarjar'
+    }
+    from(layout.buildDirectory.file('coremod/jarjar/metadata.json')) {
+        into 'META-INF/jarjar'
+    }
+}
+
+tasks.register('prepareCoremodDev', Copy) {
+    dependsOn tasks.named('coremodJar')
+    from tasks.named('coremodJar').flatMap { it.archiveFile }
+    into file('run/mods')
+    rename { 'botania-tank-coremod-dev.jar' }
+}
+
+tasks.matching { it.name in ['runClient', 'runServer', 'runData', 'runGameTestServer'] }.configureEach {
+    dependsOn tasks.named('prepareCoremodDev')
 }
 
 tasks.register('printCompileClasspath') {

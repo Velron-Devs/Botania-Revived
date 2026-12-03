@@ -24,5 +24,8 @@ public final class LibEntityNames {
 	public static final Identifier BABYLON_WEAPON = prefix("babylon_weapon");
 	public static final Identifier FALLING_STAR = prefix("falling_star");
 	public static final Identifier ENDER_AIR = prefix("ender_air");
+	public static final Identifier ENDER_ESSENCE_FLASK = prefix("ender_essence_flask");
+	public static final Identifier PURE_ENDER_ESSENCE_CLOUD = prefix("pure_ender_essence_cloud");
+	public static final Identifier DILUTED_ENDER_ESSENCE_CLOUD = prefix("diluted_ender_essence_cloud");
 
 }

@@ -18,6 +18,8 @@ import velrondevs.botania.common.entity.BabylonWeaponEntity;
 import velrondevs.botania.common.entity.CorporeaSparkEntity;
 import velrondevs.botania.common.entity.EnderAirBottleEntity;
 import velrondevs.botania.common.entity.EnderAirEntity;
+import velrondevs.botania.common.entity.EnderEssenceCloudEntity;
+import velrondevs.botania.common.entity.EnderEssenceFlaskEntity;
 import velrondevs.botania.common.entity.FallingStarEntity;
 import velrondevs.botania.common.entity.FlameRingEntity;
 import velrondevs.botania.common.entity.GaiaGuardianEntity;
@@ -138,6 +140,23 @@ public final class BotaniaEntities {
 			.clientTrackingRange(4)
 			.updateInterval(Integer.MAX_VALUE)
 			.build(ResourceKey.create(Registries.ENTITY_TYPE, LibEntityNames.ENDER_AIR));
+	public static final EntityType<EnderEssenceFlaskEntity> ENDER_ESSENCE_FLASK = EntityType.Builder.<EnderEssenceFlaskEntity>of(EnderEssenceFlaskEntity::new, MobCategory.MISC)
+			.sized(0.25F, 0.25F)
+			.clientTrackingRange(4)
+			.updateInterval(10)
+			.build(ResourceKey.create(Registries.ENTITY_TYPE, LibEntityNames.ENDER_ESSENCE_FLASK));
+	public static final EntityType<EnderEssenceCloudEntity> PURE_ENDER_ESSENCE_CLOUD = EntityType.Builder.<EnderEssenceCloudEntity>of(EnderEssenceCloudEntity::createPure, MobCategory.MISC)
+			.fireImmune()
+			.sized(1, 1)
+			.clientTrackingRange(4)
+			.updateInterval(Integer.MAX_VALUE)
+			.build(ResourceKey.create(Registries.ENTITY_TYPE, LibEntityNames.PURE_ENDER_ESSENCE_CLOUD));
+	public static final EntityType<EnderEssenceCloudEntity> DILUTED_ENDER_ESSENCE_CLOUD = EntityType.Builder.<EnderEssenceCloudEntity>of(EnderEssenceCloudEntity::createDiluted, MobCategory.MISC)
+			.fireImmune()
+			.sized(1, 1)
+			.clientTrackingRange(4)
+			.updateInterval(Integer.MAX_VALUE)
+			.build(ResourceKey.create(Registries.ENTITY_TYPE, LibEntityNames.DILUTED_ENDER_ESSENCE_CLOUD));
 
 	public static void registerEntities(BiConsumer<EntityType<?>, Identifier> r) {
 		r.accept(MANA_BURST, LibEntityNames.MANA_BURST);
@@ -159,6 +178,9 @@ public final class BotaniaEntities {
 		r.accept(BABYLON_WEAPON, LibEntityNames.BABYLON_WEAPON);
 		r.accept(FALLING_STAR, LibEntityNames.FALLING_STAR);
 		r.accept(ENDER_AIR, LibEntityNames.ENDER_AIR);
+		r.accept(ENDER_ESSENCE_FLASK, LibEntityNames.ENDER_ESSENCE_FLASK);
+		r.accept(PURE_ENDER_ESSENCE_CLOUD, LibEntityNames.PURE_ENDER_ESSENCE_CLOUD);
+		r.accept(DILUTED_ENDER_ESSENCE_CLOUD, LibEntityNames.DILUTED_ENDER_ESSENCE_CLOUD);
 	}
 
 	public static void registerAttributes(BiConsumer<EntityType<? extends LivingEntity>, AttributeSupplier.Builder> consumer) {

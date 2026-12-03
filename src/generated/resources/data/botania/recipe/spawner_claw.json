@@ -3,7 +3,7 @@
   "category": "misc",
   "key": {
     "B": "minecraft:blaze_rod",
-    "E": "botania:ender_air_bottle",
+    "E": "#botania:ender_essence_or_air",
     "M": "#botania:manasteel_blocks",
     "P": "minecraft:prismarine_bricks",
     "S": "#botania:elementium_ingots"

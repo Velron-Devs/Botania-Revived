@@ -19,5 +19,7 @@ public final class InventorySorterIntegration {
 	private static void sendImc(InterModEnqueueEvent evt) {
 		InterModComms.sendTo(MOD_ID, "containerblacklist",
 				() -> BuiltInRegistries.MENU.getKey(BotaniaItems.FLOWER_BAG_CONTAINER));
+		InterModComms.sendTo(MOD_ID, "containerblacklist",
+				() -> BuiltInRegistries.MENU.getKey(BotaniaItems.PETAL_POUCH_CONTAINER));
 	}
 }

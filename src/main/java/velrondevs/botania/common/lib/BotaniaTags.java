@@ -15,6 +15,9 @@ import static velrondevs.botania.common.lib.ResourceLocationHelper.prefix;
 public class BotaniaTags {
 	public static class Items {
 		public static final TagKey<Item> DUSTS_MANA = tag("mana_dusts");
+		public static final TagKey<Item> MANA_REPAIRABLE = tag("mana_repairable");
+		public static final TagKey<Item> ENDER_ESSENCES = tag("ender_essences");
+		public static final TagKey<Item> ENDER_ESSENCE_OR_AIR = tag("ender_essence_or_air");
 
 		public static final TagKey<Item> GEMS_DRAGONSTONE = tag("dragonstone_gems");
 		public static final TagKey<Item> GEMS_MANA_DIAMOND = tag("mana_diamond_gems");
@@ -127,6 +130,7 @@ public class BotaniaTags {
 
 	public static class Blocks {
 		public static final TagKey<Block> MYSTICAL_FLOWERS = tag("mystical_flowers");
+		public static final TagKey<Block> SHEARS_VANILLA_DROPS = tag("shears_vanilla_drops");
 		public static final TagKey<Block> SHINY_FLOWERS = tag("shiny_flowers");
 		public static final TagKey<Block> POTTED_MYSTICAL_FLOWERS = tag("potted_mystical_flowers");
 		public static final TagKey<Block> POTTED_SHINY_FLOWERS = tag("potted_shiny_flowers");
@@ -173,7 +177,7 @@ public class BotaniaTags {
 		public static final TagKey<Block> GHOST_RAIL_BARRIER = tag("ghost_rail_barrier");
 		public static final TagKey<Block> FEL_BLAZE_BASE = tag("fel_blaze_base");
 
-		public static final TagKey<Block> ENDER_AIR_CONVERTABLE = tag("ender_air_convertable");
+		public static final TagKey<Block> ENDER_ESSENCE_CONVERTABLE = tag("ender_essence_convertable");
 
 		public static final TagKey<Block> MARIMORPHOSIS_CONVERTABLE = tag("marimorphosis_convertable");
 
@@ -220,6 +224,8 @@ public class BotaniaTags {
 		public static final TagKey<EntityType<?>> DRUM_NO_SHEARING = tag("drum/no_shearing");
 
 		public static final TagKey<EntityType<?>> KEY_IMMUNE = tag("key_immune");
+
+		public static final TagKey<EntityType<?>> ENDER_ESSENCE_CLOUDS = tag("ender_essence_clouds");
 
 		private static TagKey<EntityType<?>> tag(String name) {
 			return TagKey.create(Registries.ENTITY_TYPE, prefix(name));

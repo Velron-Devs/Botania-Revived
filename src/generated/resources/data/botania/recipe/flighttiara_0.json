@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "E": "botania:ender_air_bottle",
+    "E": "#botania:ender_essence_or_air",
     "F": "minecraft:feather",
     "I": "#botania:elementium_ingots",
     "L": "botania:life_essence"

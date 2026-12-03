@@ -78,6 +78,10 @@ public class BlockLootProvider implements LootTableSubProvider {
 			}
 			if (b instanceof SlabBlock) {
 				functionTable.put(b, BlockLootProvider::genSlab);
+			} else if (b instanceof DoorBlock) {
+				functionTable.put(b, BlockLootProvider::genDoor);
+			} else if (b instanceof WallSignBlock || b instanceof WallHangingSignBlock) {
+				functionTable.put(b, SKIP);
 			} else if (b instanceof BotaniaDoubleFlowerBlock) {
 				functionTable.put(b, BlockLootProvider::genDoubleFlower);
 			} else if (b instanceof BotaniaGrassBlock) {
@@ -206,6 +210,14 @@ public class BlockLootProvider implements LootTableSubProvider {
 				.when(ExplosionCondition.survivesExplosion())
 				.when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(b)
 						.setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(TallFlowerBlock.HALF, DoubleBlockHalf.LOWER)));
+		return LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(entry));
+	}
+
+	protected static LootTable.Builder genDoor(Block b) {
+		var entry = LootItem.lootTableItem(b)
+				.when(ExplosionCondition.survivesExplosion())
+				.when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(b)
+						.setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(DoorBlock.HALF, DoubleBlockHalf.LOWER)));
 		return LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(entry));
 	}
 

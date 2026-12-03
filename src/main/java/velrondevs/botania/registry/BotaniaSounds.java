@@ -42,11 +42,14 @@ public final class BotaniaSounds {
 	public static final SoundEvent bifrostRod = makeSoundEvent("bifrost_rod");
 	public static final SoundEvent blackHoleTalismanConfigure = makeSoundEvent("black_hole_talisman_configure");
 	public static final SoundEvent blackLotus = makeSoundEvent("black_lotus");
+	public static final SoundEvent petalPouchConfigure = makeSoundEvent("petal_pouch_configure");
 	public static final SoundEvent dash = makeSoundEvent("dash");
 	public static final SoundEvent diceOfFate = makeSoundEvent("dice_of_fate");
 	public static final SoundEvent divaCharm = makeSoundEvent("diva_charm");
 	public static final SoundEvent divinationRod = makeSoundEvent("divination_rod");
 	public static final SoundEvent enderAirThrow = makeSoundEvent("ender_air_throw");
+	public static final SoundEvent enderEssenceFill = makeSoundEvent("ender_essence_fill");
+	public static final SoundEvent enderEssenceThrow = makeSoundEvent("ender_essence_throw");
 	public static final SoundEvent equipBauble = makeSoundEvent("equip_bauble");
 	public static final SoundEvent equipElementium = makeSoundEvent("equip_elementium");
 	public static final SoundEvent equipManasteel = makeSoundEvent("equip_manasteel");
@@ -106,6 +109,7 @@ public final class BotaniaSounds {
 
 	public static final SoundEvent gaiaMusic1 = makeSoundEvent("music.gaia1");
 	public static final SoundEvent gaiaMusic2 = makeSoundEvent("music.gaia2");
+	public static final SoundEvent ambientMusic = makeSoundEvent("music.ambient");
 	public static final SoundEvent way = makeSoundEvent("way");
 
 	private static SoundEvent makeSoundEvent(String name) {

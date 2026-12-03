@@ -24,6 +24,7 @@ import velrondevs.botania.api.item.AncientWillContainer;
 import velrondevs.botania.api.mana.spark.SparkUpgradeType;
 import velrondevs.botania.api.state.enums.CraftyCratePattern;
 import velrondevs.botania.client.gui.bag.FlowerPouchContainer;
+import velrondevs.botania.client.gui.bag.PetalPouchContainer;
 import velrondevs.botania.client.gui.box.BaubleBoxContainer;
 import velrondevs.botania.common.crafting.recipe.*;
 import velrondevs.botania.common.item.AncientWillItem;
@@ -43,6 +44,7 @@ import velrondevs.botania.common.item.ExtrapolatedBucketItem;
 import velrondevs.botania.common.item.FloralFertilizerItem;
 import velrondevs.botania.common.item.FloralObedienceStickItem;
 import velrondevs.botania.common.item.FlowerPouchItem;
+import velrondevs.botania.common.item.PetalPouchItem;
 import velrondevs.botania.common.item.GrassSeedsItem;
 import velrondevs.botania.common.item.HornItem;
 import velrondevs.botania.common.item.LaputaShardItem;
@@ -151,6 +153,8 @@ public final class BotaniaItems {
 	public static final Item dreamwoodTwig = make(prefix(LibItemNames.DREAMWOOD_TWIG), new BotaniaBannerPatternItem(BotaniaTags.BannerPatterns.PATTERN_ITEM_DREAMWOOD_TWIG, defaultBuilder()));
 	public static final Item gaiaIngot = make(prefix(LibItemNames.GAIA_INGOT), new ManaResourceItem(defaultBuilder().rarity(Rarity.RARE)));
 	public static final Item enderAirBottle = make(prefix(LibItemNames.ENDER_AIR_BOTTLE), new EnderAirItem(defaultBuilder()));
+	public static final Item pureEnderEssence = make(prefix(LibItemNames.PURE_ENDER_ESSENCE), new ThrowableEnderEssenceItem(defaultBuilder()));
+	public static final Item dilutedEnderEssence = make(prefix(LibItemNames.DILUTED_ENDER_ESSENCE), new ThrowableEnderEssenceItem(defaultBuilder()));
 	public static final Item manaString = make(prefix(LibItemNames.MANA_STRING), new Item(defaultBuilder()));
 	public static final Item manasteelNugget = make(prefix(LibItemNames.MANASTEEL_NUGGET), new Item(defaultBuilder()));
 	public static final Item terrasteelNugget = make(prefix(LibItemNames.TERRASTEEL_NUGGET), new Item(defaultBuilder().rarity(Rarity.UNCOMMON)));
@@ -292,6 +296,7 @@ public final class BotaniaItems {
 	public static final Item autocraftingHalo = make(prefix(LibItemNames.AUTOCRAFTING_HALO), new ManufactoryHaloItem(unstackable()));
 	public static final Item spellCloth = make(prefix(LibItemNames.SPELL_CLOTH), new SpellbindingClothItem(XplatAbstractions.INSTANCE.noRepairOnForge(unstackable().durability(35))));
 	public static final Item flowerBag = make(prefix(LibItemNames.FLOWER_BAG), new FlowerPouchItem(unstackable()));
+	public static final Item petalPouch = make(prefix(LibItemNames.PETAL_POUCH), new PetalPouchItem(unstackable()));
 	public static final Item blackHoleTalisman = make(prefix(LibItemNames.BLACK_HOLE_TALISMAN), new BlackHoleTalismanItem(unstackable()));
 	public static final Item temperanceStone = make(prefix(LibItemNames.TEMPERANCE_STONE), new StoneOfTemperanceItem(unstackable()));
 	public static final Item waterBowl = make(prefix(LibItemNames.WATER_BOWL), new WaterBowlItem(unstackable().craftRemainder(Items.BOWL)));
@@ -428,6 +433,7 @@ public final class BotaniaItems {
 
 	public static final MenuType<BaubleBoxContainer> BAUBLE_BOX_CONTAINER = XplatAbstractions.INSTANCE.createMenuType(BaubleBoxContainer::fromNetwork);
 	public static final MenuType<FlowerPouchContainer> FLOWER_BAG_CONTAINER = XplatAbstractions.INSTANCE.createMenuType(FlowerPouchContainer::fromNetwork);
+	public static final MenuType<PetalPouchContainer> PETAL_POUCH_CONTAINER = XplatAbstractions.INSTANCE.createMenuType(PetalPouchContainer::fromNetwork);
 
 	private static <T extends Item> T make(Identifier id, T item) {
 		var old = ALL.put(id, item);
@@ -478,6 +484,7 @@ public final class BotaniaItems {
 	public static void registerMenuTypes(BiConsumer<MenuType<?>, Identifier> consumer) {
 		consumer.accept(BAUBLE_BOX_CONTAINER, prefix(LibItemNames.BAUBLE_BOX));
 		consumer.accept(FLOWER_BAG_CONTAINER, prefix(LibItemNames.FLOWER_BAG));
+		consumer.accept(PETAL_POUCH_CONTAINER, prefix(LibItemNames.PETAL_POUCH));
 	}
 
 	public static void registerRecipeSerializers(BiConsumer<RecipeSerializer<?>, Identifier> r) {

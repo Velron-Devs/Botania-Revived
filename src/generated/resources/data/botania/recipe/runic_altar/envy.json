@@ -4,7 +4,8 @@
     "#botania:mana_diamond_gems",
     "#botania:mana_diamond_gems",
     "botania:rune_winter",
-    "botania:rune_water"
+    "botania:rune_water",
+    "botania:quartz_mana"
   ],
   "mana": 12000,
   "output": {

@@ -4,7 +4,7 @@
   "ingredients": [
     "botania:spark",
     "botania:pixie_dust",
-    "botania:ender_air_bottle"
+    "#botania:ender_essence_or_air"
   ],
   "result": {
     "count": 4,

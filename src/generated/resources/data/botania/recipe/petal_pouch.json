@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "D": "#c:dusts/mana",
+    "P": "#botania:petals",
+    "W": "#minecraft:wool"
+  },
+  "pattern": [
+    "WPW",
+    "WDW",
+    " W "
+  ],
+  "result": {
+    "id": "botania:petal_pouch"
+  }
+}

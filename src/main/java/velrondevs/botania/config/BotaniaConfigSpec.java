@@ -15,6 +15,8 @@ import velrondevs.botania.module.asgard.AsgardandelionBlockEntity;
 import velrondevs.botania.common.item.equipment.tool.terrasteel.TerraShattererItem;
 import velrondevs.botania.common.lib.LibMisc;
 import velrondevs.botania.compat.masterful.MasterfulBotanyCompat;
+import velrondevs.botania.compat.sophisticated.SophisticatedOptional;
+import velrondevs.botania.compat.sophisticated.storage.BotaniaTankConfigs;
 import velrondevs.botania.module.BotaniaModule;
 import velrondevs.botania.module.BotaniaModules;
 import velrondevs.botania.xplat.BotaniaConfig;
@@ -55,6 +57,7 @@ public final class BotaniaConfigSpec {
 		public final ModConfigSpec.BooleanValue debugInfo;
 		public final ModConfigSpec.BooleanValue referencesEnabled;
 		public final ModConfigSpec.BooleanValue splashesEnabled;
+		public final ModConfigSpec.BooleanValue ambientMusicEnabled;
 
 		public Client(ModConfigSpec.Builder builder) {
 			builder.push("rendering");
@@ -119,6 +122,9 @@ public final class BotaniaConfigSpec {
 			splashesEnabled = builder
 					.comment("Set this to false to disable Botania's splashes in the main menu.")
 					.define("splashes", true);
+			ambientMusicEnabled = builder
+					.comment("Set this to true to add Botania's ambient music tracks to the in-game music rotation.")
+					.define("ambientMusic", false);
 		}
 
 		@Override
@@ -199,6 +205,11 @@ public final class BotaniaConfigSpec {
 		@Override
 		public boolean splashesEnabled() {
 			return safe(splashesEnabled);
+		}
+
+		@Override
+		public boolean ambientMusicEnabled() {
+			return safe(ambientMusicEnabled);
 		}
 
 		@Override
@@ -320,6 +331,11 @@ public final class BotaniaConfigSpec {
 				builder.push(TIERS[i]);
 				storageSlots.put(TIERS[i], builder.defineInRange("inventory_slots", STORAGE_DEFAULT_SLOTS[i], 1, MAX_INVENTORY_SLOTS));
 				storageUpgradeSlots.put(TIERS[i], builder.defineInRange("upgrade_slots", STORAGE_DEFAULT_UPGRADE_SLOTS[i], 0, 10));
+				builder.pop();
+			}
+			if (SophisticatedOptional.storageAvailable()) {
+				builder.push("tanks");
+				BotaniaTankConfigs.define(builder);
 				builder.pop();
 			}
 			builder.pop();
