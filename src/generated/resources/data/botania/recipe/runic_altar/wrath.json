@@ -12,6 +12,9 @@
     },
     {
       "item": "botania:rune_earth"
+    },
+    {
+      "item": "botania:quartz_mana"
     }
   ],
   "mana": 12000,

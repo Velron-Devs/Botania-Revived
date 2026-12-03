@@ -68,6 +68,12 @@ public class BlockTagProvider extends IntrinsicHolderTagsProvider<Block> {
 		tag(BlockTags.WALLS).add(getModBlocks(b -> b instanceof WallBlock));
 		tag(BlockTags.FENCES).add(getModBlocks(b -> b instanceof FenceBlock));
 		tag(BlockTags.WOODEN_FENCES).add(BotaniaBlocks.livingwoodFence, BotaniaBlocks.dreamwoodFence);
+		tag(BlockTags.WOODEN_DOORS).add(BotaniaBlocks.livingwoodDoor, BotaniaBlocks.dreamwoodDoor);
+		tag(BlockTags.DOORS).add(BotaniaBlocks.livingwoodDoor, BotaniaBlocks.dreamwoodDoor);
+		tag(BlockTags.STANDING_SIGNS).add(BotaniaBlocks.livingwoodSign, BotaniaBlocks.dreamwoodSign);
+		tag(BlockTags.WALL_SIGNS).add(BotaniaBlocks.livingwoodWallSign, BotaniaBlocks.dreamwoodWallSign);
+		tag(BlockTags.CEILING_HANGING_SIGNS).add(BotaniaBlocks.livingwoodHangingSign, BotaniaBlocks.dreamwoodHangingSign);
+		tag(BlockTags.WALL_HANGING_SIGNS).add(BotaniaBlocks.livingwoodWallHangingSign, BotaniaBlocks.dreamwoodWallHangingSign);
 		tag(BlockTags.FENCE_GATES).add(getModBlocks(b -> b instanceof FenceGateBlock));
 		tag(BlockTags.DRAGON_IMMUNE).add(BotaniaBlocks.infrangiblePlatform);
 		tag(BlockTags.WITHER_IMMUNE).add(BotaniaBlocks.infrangiblePlatform);
@@ -232,6 +238,7 @@ public class BlockTagProvider extends IntrinsicHolderTagsProvider<Block> {
 		tag(BotaniaTags.Blocks.GHOST_RAIL_BARRIER).addTag(BotaniaTags.Blocks.DREAMWOOD_LOGS);
 
 		tag(BotaniaTags.Blocks.ENDER_AIR_CONVERTABLE).add(Blocks.STONE, Blocks.DEEPSLATE, Blocks.GRANITE, Blocks.DIORITE, Blocks.ANDESITE);
+		tag(BotaniaTags.Blocks.ENDER_ESSENCE_CONVERTABLE).add(Blocks.STONE, Blocks.DEEPSLATE, Blocks.GRANITE, Blocks.DIORITE, Blocks.ANDESITE);
 		tag(BotaniaTags.Blocks.MARIMORPHOSIS_CONVERTABLE).add(Blocks.STONE, Blocks.DEEPSLATE, Blocks.GRANITE, Blocks.DIORITE, Blocks.ANDESITE, Blocks.TUFF);
 
 		tag(BotaniaTags.Blocks.WEIGHT_LENS_WHITELIST);

@@ -62,7 +62,7 @@ public class BotaniaBlockEntities {
 	public static final BlockEntityType<PetalApothecaryBlockEntity> ALTAR = type(prefix(LibBlockNames.ALTAR), PetalApothecaryBlockEntity::new,
 			defaultAltar, forestAltar, plainsAltar, mountainAltar, fungalAltar,
 			swampAltar, desertAltar, taigaAltar, mesaAltar, mossyAltar,
-			livingrockAltar, deepslateAltar
+			livingrockAltar, deepslateAltar, blackstoneAltar, netherBrickAltar, redNetherBrickAltar
 	);
 	public static final BlockEntityType<ManaSpreaderBlockEntity> SPREADER = type(prefix(LibBlockNames.SPREADER), ManaSpreaderBlockEntity::new, nonNull(manaSpreader, redstoneSpreader, elvenSpreader, elementiumSpreader, terrasteelSpreader, gaiaSpreader, alfsteelSpreader));
 	public static final BlockEntityType<ManaPoolBlockEntity> POOL = type(prefix(LibBlockNames.POOL), ManaPoolBlockEntity::create, manaPool, dilutedPool, fabulousPool, creativePool);

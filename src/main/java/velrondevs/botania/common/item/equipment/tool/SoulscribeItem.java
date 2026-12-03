@@ -13,6 +13,8 @@ import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 
 import velrondevs.botania.api.BotaniaAPI;
+import velrondevs.botania.common.block.flower.functional.VinculotusBlockEntity;
+import velrondevs.botania.common.entity.EnderEssenceCloudEntity;
 import velrondevs.botania.common.item.equipment.tool.manasteel.ManasteelSwordItem;
 
 import java.util.function.Consumer;
@@ -33,6 +35,14 @@ public class SoulscribeItem extends ManasteelSwordItem {
 
 		stack.hurtAndBreak(1, attacker, EquipmentSlot.MAINHAND);
 		return true;
+	}
+
+	@Override
+	public void postHurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
+		if (target instanceof EnderMan && target.isDeadOrDying() && !VinculotusBlockEntity.isCaptured(target)) {
+			EnderEssenceCloudEntity.spawnForEnderman(target);
+		}
+		super.postHurtEnemy(stack, target, attacker);
 	}
 
 	@Override

@@ -1,0 +1,38 @@
+{
+  "name": "botania.entry.enderEssence",
+  "category": "botania:ender",
+  "icon": "botania:pure_ender_essence",
+  "priority": true,
+  "pages": [
+    {
+      "type": "text",
+      "text": "botania.page.enderEssenceExtraction"
+    },
+    {
+      "type": "text",
+      "text": "botania.page.enderEssenceFromEndermen"
+    },
+    {
+      "type": "text",
+      "text": "botania.page.enderEssenceFromEndstone"
+    },
+    {
+      "type": "text",
+      "text": "botania.page.enderEssenceCapture"
+    },
+    {
+      "type": "text",
+      "text": "botania.page.enderEssenceStoneConversion"
+    },
+    {
+      "type": "text",
+      "text": "botania.page.enderEssenceGhastIrritation"
+    }
+  ],
+  "extra_recipe_mappings": {
+    "botania:pure_ender_essence": 0,
+    "botania:diluted_ender_essence": 1,
+    "minecraft:end_stone": 2,
+    "minecraft:ghast_tear": 3
+  }
+}

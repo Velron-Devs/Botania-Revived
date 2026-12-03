@@ -53,6 +53,11 @@ public abstract class BotaniaBlockFlammability {
 		b.botania_register(livingwoodWall, nonLogIgnite, nonLogBurn);
 		b.botania_register(livingwoodFence, nonLogIgnite, nonLogBurn);
 		b.botania_register(livingwoodFenceGate, nonLogIgnite, nonLogBurn);
+		b.botania_register(livingwoodDoor, nonLogIgnite, nonLogBurn);
+		b.botania_register(livingwoodSign, nonLogIgnite, nonLogBurn);
+		b.botania_register(livingwoodWallSign, nonLogIgnite, nonLogBurn);
+		b.botania_register(livingwoodHangingSign, nonLogIgnite, nonLogBurn);
+		b.botania_register(livingwoodWallHangingSign, nonLogIgnite, nonLogBurn);
 		b.botania_register(livingwoodStrippedStairs, nonLogIgnite, nonLogBurn);
 		b.botania_register(livingwoodStrippedSlab, nonLogIgnite, nonLogBurn);
 		b.botania_register(livingwoodStrippedWall, nonLogIgnite, nonLogBurn);
@@ -64,6 +69,11 @@ public abstract class BotaniaBlockFlammability {
 		b.botania_register(dreamwoodWall, nonLogIgnite, nonLogBurn);
 		b.botania_register(dreamwoodFence, nonLogIgnite, nonLogBurn);
 		b.botania_register(dreamwoodFenceGate, nonLogIgnite, nonLogBurn);
+		b.botania_register(dreamwoodDoor, nonLogIgnite, nonLogBurn);
+		b.botania_register(dreamwoodSign, nonLogIgnite, nonLogBurn);
+		b.botania_register(dreamwoodWallSign, nonLogIgnite, nonLogBurn);
+		b.botania_register(dreamwoodHangingSign, nonLogIgnite, nonLogBurn);
+		b.botania_register(dreamwoodWallHangingSign, nonLogIgnite, nonLogBurn);
 		b.botania_register(dreamwoodStrippedStairs, nonLogIgnite, nonLogBurn);
 		b.botania_register(dreamwoodStrippedSlab, nonLogIgnite, nonLogBurn);
 		b.botania_register(dreamwoodStrippedWall, nonLogIgnite, nonLogBurn);

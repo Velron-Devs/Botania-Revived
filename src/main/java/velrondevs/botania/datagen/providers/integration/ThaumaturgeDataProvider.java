@@ -200,6 +200,8 @@ public class ThaumaturgeDataProvider extends JsonFileProvider {
 		aspects.put("botania:redstone_root", new String[] {"herba:5", "potentia:5"});
 		aspects.put("botania:living_root", new String[] {"herba:5", "praecantatio:5"});
 		aspects.put("botania:ender_air_bottle", new String[] {"aer:10", "alienis:5", "vitreus:2"});
+		aspects.put("botania:pure_ender_essence", new String[] {"aer:10", "alienis:5", "vitreus:2"});
+		aspects.put("botania:diluted_ender_essence", new String[] {"aer:5", "alienis:2", "vitreus:1"});
 		aspects.put("botania:pebble", new String[] {"terra:1"});
 		aspects.put("botania:livingrock", new String[] {"terra:10", "ordo:3", "praecantatio:3"});
 		aspects.put("botania:livingwood_log", new String[] {"herba:20", "victus:5", "praecantatio:3"});

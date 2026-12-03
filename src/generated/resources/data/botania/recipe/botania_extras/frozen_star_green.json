@@ -13,7 +13,7 @@
       "tag": "c:dyes/green"
     },
     "E": {
-      "item": "botania:ender_air_bottle"
+      "tag": "botania:ender_essence_or_air"
     },
     "G": {
       "item": "minecraft:glowstone_dust"

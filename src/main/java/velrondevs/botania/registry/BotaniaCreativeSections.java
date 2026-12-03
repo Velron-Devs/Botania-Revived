@@ -42,6 +42,7 @@ import velrondevs.botania.common.item.CustomCreativeTabContents;
 import velrondevs.botania.common.item.EnderHandItem;
 import velrondevs.botania.common.item.ExtrapolatedBucketItem;
 import velrondevs.botania.common.item.FlowerPouchItem;
+import velrondevs.botania.common.item.PetalPouchItem;
 import velrondevs.botania.common.item.FloralFertilizerItem;
 import velrondevs.botania.common.item.FloralObedienceStickItem;
 import velrondevs.botania.common.item.GrassSeedsItem;
@@ -74,6 +75,7 @@ import velrondevs.botania.common.item.brew.VialItem;
 import velrondevs.botania.common.item.equipment.bauble.BaubleItem;
 import velrondevs.botania.common.item.lens.LensItem;
 import velrondevs.botania.common.item.material.EnderAirItem;
+import velrondevs.botania.common.item.material.ThrowableEnderEssenceItem;
 import velrondevs.botania.common.item.material.ManaResourceItem;
 import velrondevs.botania.common.item.material.MysticalPetalItem;
 import velrondevs.botania.common.item.material.RuneItem;
@@ -285,7 +287,7 @@ public final class BotaniaCreativeSections {
 				|| item instanceof ThornChakramItem || item instanceof HornItem || item instanceof LivingwoodSlingshotItem
 				|| item instanceof ExtrapolatedBucketItem || item instanceof LifeAggregatorItem || item instanceof EnderHandItem
 				|| item instanceof AssemblyHaloItem || item instanceof ManufactoryHaloItem || item instanceof SpellbindingClothItem
-				|| item instanceof FlowerPouchItem || item instanceof BlackHoleTalismanItem || item instanceof StoneOfTemperanceItem
+				|| item instanceof FlowerPouchItem || item instanceof PetalPouchItem || item instanceof BlackHoleTalismanItem || item instanceof StoneOfTemperanceItem
 				|| item instanceof AstrolabeItem || item instanceof WorldshaperssSextantItem || item instanceof CacophoniumItem
 				|| item instanceof LaputaShardItem) {
 			return GEAR;
@@ -293,7 +295,7 @@ public final class BotaniaCreativeSections {
 		if (item == BotaniaItems.manaCookie) {
 			return MISC;
 		}
-		if (item instanceof ManaResourceItem || item instanceof MysticalPetalItem || item instanceof EnderAirItem
+		if (item instanceof ManaResourceItem || item instanceof MysticalPetalItem || item instanceof EnderAirItem || item instanceof ThrowableEnderEssenceItem
 				|| item instanceof TerrasteelIngotItem || item instanceof GrassSeedsItem || item instanceof VineBallItem
 				|| item instanceof BotaniaBannerPatternItem || item instanceof BlackLotusItem || item instanceof OvergrowthSeedItem
 				|| item instanceof AncientWillItem || item instanceof PhantomInkItem || item instanceof ResoluteIvyItem

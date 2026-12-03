@@ -39,6 +39,8 @@ public class BotaniaSoundDefinitionsProvider extends SoundDefinitionsProvider {
 				.subtitle("botania.subtitle.bifrostRod"));
 		add("black_hole_talisman_configure", definition().with(sound(ResourceLocation.parse("minecraft:entity.experience_orb.pickup"), SoundType.EVENT).volume(0.3).pitch(0.1))
 				.subtitle("botania.subtitle.blackHoleTalismanConfigure"));
+		add("petal_pouch_configure", definition().with(sound(ResourceLocation.parse("minecraft:entity.experience_orb.pickup"), SoundType.EVENT).volume(0.3).pitch(0.1))
+				.subtitle("botania.subtitle.petalPouchConfigure"));
 		add("black_lotus", definition().with(sound(prefix("blacklotus"), SoundType.SOUND).volume(0.5))
 				.subtitle("botania.subtitle.blackLotus"));
 		add("dash", definition().with(sound(prefix("dash"), SoundType.SOUND))
@@ -63,6 +65,10 @@ public class BotaniaSoundDefinitionsProvider extends SoundDefinitionsProvider {
 				.subtitle("botania.subtitle.enchanterForm"));
 		add("ender_air_throw", definition().with(sound(ResourceLocation.parse("minecraft:entity.arrow.shoot"), SoundType.EVENT).volume(0.5))
 				.subtitle("botania.subtitle.enderAirThrow"));
+		add("ender_essence_fill", definition().with(sound(ResourceLocation.parse("minecraft:item.bottle.fill_dragonbreath"), SoundType.EVENT).volume(0.5))
+				.subtitle("botania.subtitle.enderEssenceFill"));
+		add("ender_essence_throw", definition().with(sound(ResourceLocation.parse("minecraft:entity.arrow.shoot"), SoundType.EVENT).volume(0.5))
+				.subtitle("botania.subtitle.enderEssenceThrow"));
 		add("endoflame", definition().with(sound(prefix("endoflame"), SoundType.SOUND).volume(0.2))
 				.subtitle("botania.subtitle.endoflame"));
 		add("entropinnyum_angry", definition().with(sound(ResourceLocation.parse("minecraft:entity.generic.extinguish_fire"), SoundType.EVENT).volume(0.2))
@@ -125,6 +131,9 @@ public class BotaniaSoundDefinitionsProvider extends SoundDefinitionsProvider {
 				.subtitle("botania.subtitle.missileFunny"));
 		add("music.gaia1", definition().with(sound(prefix("music/endureemptiness"), SoundType.SOUND).stream()));
 		add("music.gaia2", definition().with(sound(prefix("music/fightforquiescence"), SoundType.SOUND).stream()));
+		add("music.ambient", definition().with(
+				sound(prefix("music/runes_of_air"), SoundType.SOUND).stream().volume(0.4),
+				sound(prefix("music/runes_of_mana"), SoundType.SOUND).stream().volume(0.4)));
 		add("narslimmus_eat_big", definition().with(sound(ResourceLocation.parse("minecraft:entity.slime.squish"), SoundType.EVENT).pitch(0.02))
 				.subtitle("botania.subtitle.narslimmusEat"));
 		add("narslimmus_eat_small", definition().with(sound(ResourceLocation.parse("minecraft:entity.slime.squish_small"), SoundType.EVENT).pitch(0.02))

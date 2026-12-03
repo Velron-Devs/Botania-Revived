@@ -67,6 +67,7 @@ public final class BotaniaConfigSpec {
 		public final ModConfigSpec.BooleanValue debugInfo;
 		public final ModConfigSpec.BooleanValue referencesEnabled;
 		public final ModConfigSpec.BooleanValue splashesEnabled;
+		public final ModConfigSpec.BooleanValue ambientMusicEnabled;
 
 		public Client(ModConfigSpec.Builder builder) {
 			builder.push("rendering");
@@ -131,6 +132,9 @@ public final class BotaniaConfigSpec {
 			splashesEnabled = builder
 					.comment("Set this to false to disable Botania's splashes in the main menu.")
 					.define("splashes", true);
+			ambientMusicEnabled = builder
+					.comment("Set this to true to add Botania's ambient music tracks to the in-game music rotation.")
+					.define("ambientMusic", false);
 		}
 
 		@Override
@@ -211,6 +215,11 @@ public final class BotaniaConfigSpec {
 		@Override
 		public boolean splashesEnabled() {
 			return safe(splashesEnabled);
+		}
+
+		@Override
+		public boolean ambientMusicEnabled() {
+			return safe(ambientMusicEnabled);
 		}
 
 		@Override

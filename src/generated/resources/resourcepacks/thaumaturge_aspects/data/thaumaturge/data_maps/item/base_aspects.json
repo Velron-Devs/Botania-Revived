@@ -104,6 +104,20 @@
         "aspect": "thaumaturge:praecantatio"
       }
     ],
+    "botania:diluted_ender_essence": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:aer"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:alienis"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:vitreus"
+      }
+    ],
     "botania:dragonstone": [
       {
         "amount": 15,
@@ -300,6 +314,20 @@
       {
         "amount": 5,
         "aspect": "thaumaturge:praecantatio"
+      }
+    ],
+    "botania:pure_ender_essence": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:aer"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:alienis"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:vitreus"
       }
     ],
     "botania:redstone_root": [

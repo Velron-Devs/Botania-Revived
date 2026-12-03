@@ -109,14 +109,14 @@ public class BotaniaExtrasRecipeProvider extends BotaniaRecipeProvider {
 			ItemStack star = FrozenStarItem.forDye(color);
 			star.setCount(3);
 			ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, star)
-					.define('E', BotaniaItems.enderAirBottle)
+					.define('E', BotaniaTags.Items.ENDER_ESSENCE_OR_AIR)
 					.define('G', Items.GLOWSTONE_DUST)
 					.define('D', dyeTag(color))
 					.pattern(" E ")
 					.pattern("GDG")
 					.pattern(" G ")
 					.group("botania:frozen_star")
-					.unlockedBy("has_item", has(BotaniaItems.enderAirBottle))
+					.unlockedBy("has_item", has(BotaniaTags.Items.ENDER_ESSENCE_OR_AIR))
 					.save(output, id("frozen_star_" + (color == null ? "bifrost" : color.getSerializedName())));
 
 			output.accept(id("mana_infusion/" + name(BotaniaExtrasItems.getSeeds(color))),
@@ -361,7 +361,7 @@ public class BotaniaExtrasRecipeProvider extends BotaniaRecipeProvider {
 				.unlockedBy("has_item", has(BotaniaItems.manaString))
 				.save(output, id(name(BotaniaExtrasItems.holySymbol)));
 		ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BotaniaExtrasItems.priestEmblemThor)
-				.define('E', BotaniaItems.enderAirBottle)
+				.define('E', BotaniaTags.Items.ENDER_ESSENCE_OR_AIR)
 				.define('T', BotaniaTags.Items.NUGGETS_TERRASTEEL)
 				.define('G', BotaniaItems.lifeEssence)
 				.define('W', BotaniaItems.runeWrath)

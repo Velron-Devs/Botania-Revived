@@ -39,6 +39,7 @@ import static velrondevs.botania.common.lib.ResourceLocationHelper.prefix;
 public class EntityLootProvider implements LootTableSubProvider {
 	public static final ResourceKey<LootTable> ELEMENTIUM_AXE_BEHEADING = ResourceKey.create(Registries.LOOT_TABLE, prefix("elementium_axe_beheading"));
 	public static final ResourceKey<LootTable> GHAST_ENDER_AIR_CRYING = ResourceKey.create(Registries.LOOT_TABLE, prefix("ghast_ender_air_crying"));
+	public static final ResourceKey<LootTable> GHAST_ENDER_ESSENCE_CRYING = ResourceKey.create(Registries.LOOT_TABLE, prefix("ghast_ender_essence_crying"));
 
 	private final Holder<Enchantment> looting;
 
@@ -69,6 +70,11 @@ public class EntityLootProvider implements LootTableSubProvider {
 						isEntity(BotaniaEntities.DOPPLEGANGER))));
 
 		output.accept(GHAST_ENDER_AIR_CRYING, LootTable.lootTable()
+				.withPool(LootPool.lootPool().name("main").setRolls(ConstantValue.exactly(1))
+						.add(LootItem.lootTableItem(Items.GHAST_TEAR).setWeight(1))
+						.add(EmptyLootItem.emptyItem().setWeight(7))));
+
+		output.accept(GHAST_ENDER_ESSENCE_CRYING, LootTable.lootTable()
 				.withPool(LootPool.lootPool().name("main").setRolls(ConstantValue.exactly(1))
 						.add(LootItem.lootTableItem(Items.GHAST_TEAR).setWeight(1))
 						.add(EmptyLootItem.emptyItem().setWeight(7))));

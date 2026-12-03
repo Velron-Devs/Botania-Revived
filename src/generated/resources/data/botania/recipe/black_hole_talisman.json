@@ -3,7 +3,7 @@
   "category": "equipment",
   "key": {
     "A": {
-      "item": "botania:ender_air_bottle"
+      "tag": "botania:ender_essence_or_air"
     },
     "E": {
       "tag": "botania:elementium_ingots"

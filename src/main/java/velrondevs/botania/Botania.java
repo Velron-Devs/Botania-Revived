@@ -42,6 +42,7 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.ICapabilityProvider;
 import net.neoforged.neoforge.capabilities.ItemCapability;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent;
 import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.util.FakePlayer;
@@ -184,6 +185,7 @@ public class Botania {
 		modBus.addListener(BotaniaPayloads::register);
 		modBus.addListener(BotaniaRegistryCreation::registerRegistry);
 		modBus.addListener(this::registerCapabilities);
+		modBus.addListener(this::addSignBlocks);
 		registerEvents();
 		if (ModList.get().isLoaded("kubejs")) {
 			BotaniaKubeJSIntegration.init(modBus);
@@ -394,7 +396,7 @@ public class Botania {
 			}
 		});
 		bus.addListener((ItemEntityPickupEvent.Pre e) -> {
-			if (FlowerPouchItem.onPickupItem(e.getItemEntity(), e.getPlayer())) {
+			if (FlowerPouchItem.onPickupItem(e.getItemEntity(), e.getPlayer()) || PetalPouchItem.onPickupItem(e.getItemEntity(), e.getPlayer())) {
 				e.setCanPickup(TriState.FALSE);
 			}
 		});
@@ -447,6 +449,8 @@ public class Botania {
 				EnderOverseerBlockEntity.checkLookingAtEnderOverseer(player);
 			}
 		});
+		bus.addListener(ManaRepairHandler::onPlayerTick);
+		bus.addListener(ShearsLootHandler::onBlockDrops);
 		bus.addListener((LivingFallEvent e) -> {
 			if (e.getEntity() instanceof Player player) {
 				e.setDistance(SojournersSashItem.onPlayerFall(player, e.getDistance()));
@@ -511,6 +515,13 @@ public class Botania {
 
 	private static <T> void registerItemCaps(RegisterCapabilitiesEvent e, ItemCapability<T, Void> cap, Map<Item, Function<ItemStack, T>> map) {
 		map.forEach((item, factory) -> e.registerItem(cap, (stack, ctx) -> factory.apply(stack), item));
+	}
+
+	private void addSignBlocks(BlockEntityTypeAddBlocksEvent event) {
+		event.modify(BlockEntityType.SIGN, BotaniaBlocks.livingwoodSign, BotaniaBlocks.livingwoodWallSign,
+				BotaniaBlocks.dreamwoodSign, BotaniaBlocks.dreamwoodWallSign);
+		event.modify(BlockEntityType.HANGING_SIGN, BotaniaBlocks.livingwoodHangingSign, BotaniaBlocks.livingwoodWallHangingSign,
+				BotaniaBlocks.dreamwoodHangingSign, BotaniaBlocks.dreamwoodWallHangingSign);
 	}
 
 	private void registerCapabilities(RegisterCapabilitiesEvent e) {

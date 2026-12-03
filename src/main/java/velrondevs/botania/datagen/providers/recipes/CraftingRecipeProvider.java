@@ -383,12 +383,12 @@ public class CraftingRecipeProvider extends BotaniaRecipeProvider {
 				.define('P', Items.PRISMARINE_BRICKS)
 				.define('B', Items.BLAZE_ROD)
 				.define('S', BotaniaTags.Items.INGOTS_ELEMENTIUM)
-				.define('E', BotaniaItems.enderAirBottle)
+				.define('E', BotaniaTags.Items.ENDER_ESSENCE_OR_AIR)
 				.define('M', BotaniaTags.Items.BLOCKS_MANASTEEL)
 				.pattern("BSB")
 				.pattern("PMP")
 				.pattern("PEP")
-				.unlockedBy("has_item", conditionsFromItem(BotaniaItems.enderAirBottle))
+				.unlockedBy("has_item", conditionsFromTag(BotaniaTags.Items.ENDER_ESSENCE_OR_AIR))
 				.save(consumer);
 		ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, BotaniaBlocks.enderEye)
 				.define('R', Items.REDSTONE)
@@ -436,7 +436,7 @@ public class CraftingRecipeProvider extends BotaniaRecipeProvider {
 				.define('3', BotaniaItems.runeAir)
 				.define('8', BotaniaItems.runeMana)
 				.define('L', Blocks.LAPIS_BLOCK)
-				.define('M', BotaniaTags.Items.BLOCKS_MANASTEEL)
+				.define('M', BotaniaBlocks.manaQuartz)
 				.pattern("LLL")
 				.pattern("0M1")
 				.pattern("283")
@@ -812,8 +812,8 @@ public class CraftingRecipeProvider extends BotaniaRecipeProvider {
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, BotaniaItems.keepIvy)
 				.requires(BotaniaItems.pixieDust)
 				.requires(Items.VINE)
-				.requires(BotaniaItems.enderAirBottle)
-				.unlockedBy("has_item", conditionsFromItem(BotaniaItems.enderAirBottle))
+				.requires(BotaniaTags.Items.ENDER_ESSENCE_OR_AIR)
+				.unlockedBy("has_item", conditionsFromTag(BotaniaTags.Items.ENDER_ESSENCE_OR_AIR))
 				.save(consumer);
 
 	}
@@ -850,6 +850,15 @@ public class CraftingRecipeProvider extends BotaniaRecipeProvider {
 				.unlockedBy("has_item", conditionsFromItem(BotaniaBlocks.livingrock))
 				.save(consumer);
 		petalApothecary(Items.COBBLED_DEEPSLATE, BotaniaBlocks.deepslateAltar)
+				.unlockedBy("has_item", conditionsFromTag(BotaniaTags.Items.PETALS))
+				.save(consumer);
+		petalApothecary(Items.BLACKSTONE, BotaniaBlocks.blackstoneAltar)
+				.unlockedBy("has_item", conditionsFromTag(BotaniaTags.Items.PETALS))
+				.save(consumer);
+		petalApothecary(Items.NETHER_BRICKS, BotaniaBlocks.netherBrickAltar)
+				.unlockedBy("has_item", conditionsFromTag(BotaniaTags.Items.PETALS))
+				.save(consumer);
+		petalApothecary(Items.RED_NETHER_BRICKS, BotaniaBlocks.redNetherBrickAltar)
 				.unlockedBy("has_item", conditionsFromTag(BotaniaTags.Items.PETALS))
 				.save(consumer);
 		for (String metamorphicVariant : LibBlockNames.METAMORPHIC_VARIANTS) {
@@ -1002,7 +1011,7 @@ public class CraftingRecipeProvider extends BotaniaRecipeProvider {
 				.unlockedBy("has_item", conditionsFromTag(BotaniaTags.Items.INGOTS_ELEMENTIUM))
 				.save(consumer);
 		ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, BotaniaItems.spawnerMover)
-				.define('A', BotaniaItems.enderAirBottle)
+				.define('A', BotaniaTags.Items.ENDER_ESSENCE_OR_AIR)
 				.define('D', BotaniaTags.Items.GEMS_DRAGONSTONE)
 				.define('E', BotaniaItems.lifeEssence)
 				.define('I', BotaniaTags.Items.INGOTS_ELEMENTIUM)
@@ -1063,7 +1072,7 @@ public class CraftingRecipeProvider extends BotaniaRecipeProvider {
 				.unlockedBy("has_item", conditionsFromTag(BotaniaTags.Items.INGOTS_TERRASTEEL))
 				.save(consumer);
 		ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, BotaniaItems.starSword)
-				.define('A', BotaniaItems.enderAirBottle)
+				.define('A', BotaniaTags.Items.ENDER_ESSENCE_OR_AIR)
 				.define('D', BotaniaTags.Items.GEMS_DRAGONSTONE)
 				.define('T', BotaniaItems.terraSword)
 				.define('I', BotaniaTags.Items.INGOTS_ELEMENTIUM)
@@ -1074,7 +1083,7 @@ public class CraftingRecipeProvider extends BotaniaRecipeProvider {
 				.unlockedBy("has_terrasteel", conditionsFromTag(BotaniaTags.Items.INGOTS_TERRASTEEL))
 				.save(consumer);
 		ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, BotaniaItems.thunderSword)
-				.define('A', BotaniaItems.enderAirBottle)
+				.define('A', BotaniaTags.Items.ENDER_ESSENCE_OR_AIR)
 				.define('D', BotaniaTags.Items.GEMS_MANA_DIAMOND)
 				.define('T', BotaniaItems.terraSword)
 				.define('I', BotaniaTags.Items.INGOTS_ELEMENTIUM)
@@ -1330,13 +1339,22 @@ public class CraftingRecipeProvider extends BotaniaRecipeProvider {
 				.pattern(" W ")
 				.unlockedBy("has_item", conditionsFromTag(BotaniaTags.Items.MYSTICAL_FLOWERS))
 				.save(consumer);
+		ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, BotaniaItems.petalPouch)
+				.define('P', BotaniaTags.Items.PETALS)
+				.define('D', BotaniaTags.Items.DUSTS_MANA)
+				.define('W', ItemTags.WOOL)
+				.pattern("WPW")
+				.pattern("WDW")
+				.pattern(" W ")
+				.unlockedBy("has_item", conditionsFromTag(BotaniaTags.Items.DUSTS_MANA))
+				.save(consumer);
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.TRANSPORTATION, BotaniaItems.poolMinecart)
 				.requires(Items.MINECART)
 				.requires(BotaniaBlocks.manaPool)
 				.unlockedBy("has_item", conditionsFromItem(Items.MINECART))
 				.save(consumer);
 		ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, BotaniaItems.blackHoleTalisman)
-				.define('A', BotaniaItems.enderAirBottle)
+				.define('A', BotaniaTags.Items.ENDER_ESSENCE_OR_AIR)
 				.define('E', BotaniaTags.Items.INGOTS_ELEMENTIUM)
 				.define('G', BotaniaItems.lifeEssence)
 				.pattern(" G ")
@@ -1518,7 +1536,7 @@ public class CraftingRecipeProvider extends BotaniaRecipeProvider {
 				.unlockedBy("has_item", conditionsFromItem(BotaniaItems.lifeEssence))
 				.save(consumer);
 		ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, BotaniaItems.flightTiara)
-				.define('E', BotaniaItems.enderAirBottle)
+				.define('E', BotaniaTags.Items.ENDER_ESSENCE_OR_AIR)
 				.define('F', Items.FEATHER)
 				.define('I', BotaniaTags.Items.INGOTS_ELEMENTIUM)
 				.define('L', BotaniaItems.lifeEssence)
@@ -1722,18 +1740,18 @@ public class CraftingRecipeProvider extends BotaniaRecipeProvider {
 				.requires(Items.STRING)
 				.requires(Items.REDSTONE_BLOCK)
 				.requires(BotaniaItems.pixieDust)
-				.requires(BotaniaItems.enderAirBottle)
+				.requires(BotaniaTags.Items.ENDER_ESSENCE_OR_AIR)
 				.group("botania:red_string")
-				.unlockedBy("has_item", conditionsFromItem(BotaniaItems.enderAirBottle))
+				.unlockedBy("has_item", conditionsFromTag(BotaniaTags.Items.ENDER_ESSENCE_OR_AIR))
 				.save(consumer);
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, BotaniaItems.redString)
 				.requires(Items.STRING)
 				.requires(Items.REDSTONE_BLOCK)
 				.requires(BotaniaItems.pixieDust)
-				.requires(BotaniaItems.enderAirBottle)
+				.requires(BotaniaTags.Items.ENDER_ESSENCE_OR_AIR)
 				.requires(Items.PUMPKIN)
 				.group("botania:red_string")
-				.unlockedBy("has_item", conditionsFromItem(BotaniaItems.enderAirBottle))
+				.unlockedBy("has_item", conditionsFromTag(BotaniaTags.Items.ENDER_ESSENCE_OR_AIR))
 				.save(consumer, "botania:red_string_alt");
 		registerRedStringBlock(consumer, BotaniaBlocks.redStringDispenser, Ingredient.of(Items.DISPENSER), conditionsFromItem(Items.DISPENSER));
 		registerRedStringBlock(consumer, BotaniaBlocks.redStringFertilizer, Ingredient.of(BotaniaItems.fertilizer), conditionsFromItem(BotaniaItems.fertilizer));
@@ -1743,8 +1761,8 @@ public class CraftingRecipeProvider extends BotaniaRecipeProvider {
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, BotaniaItems.corporeaSpark, 4)
 				.requires(BotaniaItems.spark)
 				.requires(BotaniaItems.pixieDust)
-				.requires(BotaniaItems.enderAirBottle)
-				.unlockedBy("has_item", conditionsFromItem(BotaniaItems.enderAirBottle))
+				.requires(BotaniaTags.Items.ENDER_ESSENCE_OR_AIR)
+				.unlockedBy("has_item", conditionsFromTag(BotaniaTags.Items.ENDER_ESSENCE_OR_AIR))
 				.unlockedBy("has_alt_item", conditionsFromItem(BotaniaItems.pixieDust))
 				.save(consumer);
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, BotaniaItems.corporeaSparkMaster)
@@ -1753,7 +1771,7 @@ public class CraftingRecipeProvider extends BotaniaRecipeProvider {
 				.unlockedBy("has_item", conditionsFromItem(BotaniaItems.corporeaSpark))
 				.save(consumer);
 		ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, BotaniaBlocks.corporeaIndex)
-				.define('A', BotaniaItems.enderAirBottle)
+				.define('A', BotaniaTags.Items.ENDER_ESSENCE_OR_AIR)
 				.define('S', BotaniaItems.corporeaSpark)
 				.define('D', BotaniaTags.Items.GEMS_DRAGONSTONE)
 				.define('O', Items.OBSIDIAN)

@@ -21,6 +21,7 @@
     "CreeperAccessor",
     "CreeperMixin",
     "DispenserBlockAccessor",
+    "EnderManMixin",
     "EntityAccessor",
     "EntityMixin",
     "ExperienceOrbAccessor",

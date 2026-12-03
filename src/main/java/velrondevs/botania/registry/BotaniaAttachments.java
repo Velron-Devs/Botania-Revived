@@ -1,5 +1,7 @@
 package velrondevs.botania.registry;
 
+import com.mojang.serialization.Codec;
+
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
@@ -25,6 +27,7 @@ public final class BotaniaAttachments {
 	public static final AttachmentType<LooniumComponent> LOONIUM_DROP = make(holder -> new LooniumComponent());
 	public static final AttachmentType<NarslimmusComponent> NARSLIMMUS = make(holder -> new NarslimmusComponent());
 	public static final AttachmentType<TigerseyeComponent> TIGERSEYE = make(holder -> new TigerseyeComponent());
+	public static final AttachmentType<Boolean> ENDER_ESSENCE_CAPTURED = AttachmentType.builder(() -> false).serialize(Codec.BOOL).build();
 
 	private static <T extends SerializableComponent> AttachmentType<T> make(Function<IAttachmentHolder, T> factory) {
 		return AttachmentType.builder(factory).serialize(new IAttachmentSerializer<CompoundTag, T>() {
@@ -51,6 +54,7 @@ public final class BotaniaAttachments {
 		r.accept(LOONIUM_DROP, prefix("loonium_drop"));
 		r.accept(NARSLIMMUS, prefix("narslimmus"));
 		r.accept(TIGERSEYE, prefix("tigerseye_pacified"));
+		r.accept(ENDER_ESSENCE_CAPTURED, prefix("ender_essence_captured"));
 	}
 
 	private BotaniaAttachments() {}

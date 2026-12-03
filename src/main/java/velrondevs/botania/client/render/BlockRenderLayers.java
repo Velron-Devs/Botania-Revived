@@ -28,6 +28,11 @@ public final class BlockRenderLayers {
 		consumer.accept(BotaniaBlocks.taigaAltar, RenderType.cutout());
 		consumer.accept(BotaniaBlocks.mesaAltar, RenderType.cutout());
 		consumer.accept(BotaniaBlocks.mossyAltar, RenderType.cutout());
+		consumer.accept(BotaniaBlocks.livingwoodDoor, RenderType.cutout());
+		consumer.accept(BotaniaBlocks.dreamwoodDoor, RenderType.cutout());
+		consumer.accept(BotaniaBlocks.blackstoneAltar, RenderType.cutout());
+		consumer.accept(BotaniaBlocks.netherBrickAltar, RenderType.cutout());
+		consumer.accept(BotaniaBlocks.redNetherBrickAltar, RenderType.cutout());
 		consumer.accept(BotaniaBlocks.ghostRail, RenderType.cutout());
 		consumer.accept(BotaniaBlocks.solidVines, RenderType.cutout());
 

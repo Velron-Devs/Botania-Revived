@@ -12,7 +12,7 @@
       "item": "botania:holy_symbol"
     },
     "E": {
-      "item": "botania:ender_air_bottle"
+      "tag": "botania:ender_essence_or_air"
     },
     "G": {
       "item": "botania:life_essence"

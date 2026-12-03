@@ -6,7 +6,7 @@
       "item": "minecraft:blaze_rod"
     },
     "E": {
-      "item": "botania:ender_air_bottle"
+      "tag": "botania:ender_essence_or_air"
     },
     "M": {
       "tag": "botania:manasteel_blocks"

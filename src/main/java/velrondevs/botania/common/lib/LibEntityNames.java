@@ -24,5 +24,8 @@ public final class LibEntityNames {
 	public static final ResourceLocation BABYLON_WEAPON = prefix("babylon_weapon");
 	public static final ResourceLocation FALLING_STAR = prefix("falling_star");
 	public static final ResourceLocation ENDER_AIR = prefix("ender_air");
+	public static final ResourceLocation ENDER_ESSENCE_FLASK = prefix("ender_essence_flask");
+	public static final ResourceLocation PURE_ENDER_ESSENCE_CLOUD = prefix("pure_ender_essence_cloud");
+	public static final ResourceLocation DILUTED_ENDER_ESSENCE_CLOUD = prefix("diluted_ender_essence_cloud");
 
 }

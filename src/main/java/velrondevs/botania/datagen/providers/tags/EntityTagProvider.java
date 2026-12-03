@@ -21,6 +21,7 @@ public class EntityTagProvider extends IntrinsicHolderTagsProvider<EntityType<?>
 
 	@Override
 	protected void addTags(HolderLookup.Provider provider) {
+		tag(BotaniaTags.Entities.ENDER_ESSENCE_CLOUDS).add(BotaniaEntities.DILUTED_ENDER_ESSENCE_CLOUD, BotaniaEntities.PURE_ENDER_ESSENCE_CLOUD);
 		tag(BotaniaTags.Entities.COCOON_COMMON).add(
 				EntityType.PIG, EntityType.COW, EntityType.CHICKEN, EntityType.RABBIT, EntityType.SHEEP
 		);

@@ -100,11 +100,17 @@ public class AdvancementProvider {
 							.playerKilledEntity(EntityPredicate.Builder.entity().of(BotaniaEntities.DOPPLEGANGER)))
 					.save(consumer, mainId("gaia_guardian_kill"));
 
-			AdvancementHolder enderAirMake = Advancement.Builder.advancement()
+			Advancement.Builder.advancement()
 					.display(simple(BotaniaItems.enderAirBottle, "enderAirMake", AdvancementType.TASK))
 					.parent(elfPortalOpen)
 					.addCriterion("air", onPickup(BotaniaItems.enderAirBottle))
 					.save(consumer, mainId("ender_air_make"));
+
+			AdvancementHolder enderEssenceMake = Advancement.Builder.advancement()
+					.display(simple(BotaniaItems.pureEnderEssence, "enderEssenceMake", AdvancementType.TASK))
+					.parent(elfPortalOpen)
+					.addCriterion("essence", onPickup(BotaniaTags.Items.ENDER_ESSENCES))
+					.save(consumer, mainId("ender_essence_make"));
 
 			Advancement.Builder.advancement()
 					.display(simple(BotaniaItems.lexicon, "lexiconUse", AdvancementType.TASK))
@@ -254,12 +260,12 @@ public class AdvancementProvider {
 
 			Advancement.Builder.advancement()
 					.display(simple(BotaniaBlocks.lightRelayDefault, "luminizerRide", AdvancementType.TASK))
-					.parent(enderAirMake)
+					.parent(enderEssenceMake)
 					.addCriterion("code_triggered", impossible())
 					.save(consumer, mainId("luminizer_ride"));
 			Advancement.Builder.advancement()
 					.display(simple(BotaniaBlocks.corporeaCrystalCube, "corporeaCraft", AdvancementType.TASK))
-					.parent(enderAirMake)
+					.parent(enderEssenceMake)
 					.addCriterion("pickup", onPickup(BotaniaBlocks.corporeaCrystalCube, BotaniaBlocks.corporeaFunnel,
 							BotaniaBlocks.corporeaIndex, BotaniaBlocks.corporeaInterceptor, BotaniaBlocks.corporeaRetainer))
 					.save(consumer, mainId("corporea_craft"));

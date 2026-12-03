@@ -13,7 +13,7 @@
       "item": "botania:pixie_dust"
     },
     {
-      "item": "botania:ender_air_bottle"
+      "tag": "botania:ender_essence_or_air"
     },
     {
       "item": "minecraft:pumpkin"

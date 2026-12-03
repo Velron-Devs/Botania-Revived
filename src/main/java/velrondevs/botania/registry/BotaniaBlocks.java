@@ -12,11 +12,14 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.DoubleHighBlockItem;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.HangingSignItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.SignItem;
 import net.minecraft.world.item.StandingAndWallBlockItem;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
@@ -284,7 +287,10 @@ public final class BotaniaBlocks {
 	public static final Block desertAltar = new PetalApothecaryBlock(PetalApothecaryBlock.Variant.DESERT, BlockBehaviour.Properties.ofFullCopy(defaultAltar).sound(SoundType.DEEPSLATE).mapColor(MapColor.TERRACOTTA_ORANGE));
 	public static final Block taigaAltar = new PetalApothecaryBlock(PetalApothecaryBlock.Variant.TAIGA, BlockBehaviour.Properties.ofFullCopy(defaultAltar).sound(SoundType.DEEPSLATE).mapColor(DyeColor.BLUE));
 	public static final Block mesaAltar = new PetalApothecaryBlock(PetalApothecaryBlock.Variant.MESA, BlockBehaviour.Properties.ofFullCopy(defaultAltar).sound(SoundType.CALCITE).mapColor(MapColor.TERRACOTTA_WHITE));
-	public static final Block[] ALL_APOTHECARIES = new Block[] { defaultAltar, deepslateAltar, livingrockAltar, mossyAltar, forestAltar, plainsAltar, mountainAltar, fungalAltar, swampAltar, desertAltar, taigaAltar, mesaAltar };
+	public static final Block blackstoneAltar = new PetalApothecaryBlock(PetalApothecaryBlock.Variant.BLACKSTONE, BlockBehaviour.Properties.ofFullCopy(defaultAltar).sound(SoundType.GILDED_BLACKSTONE).mapColor(MapColor.COLOR_BLACK));
+	public static final Block netherBrickAltar = new PetalApothecaryBlock(PetalApothecaryBlock.Variant.NETHER_BRICK, BlockBehaviour.Properties.ofFullCopy(defaultAltar).sound(SoundType.NETHER_BRICKS).mapColor(MapColor.NETHER));
+	public static final Block redNetherBrickAltar = new PetalApothecaryBlock(PetalApothecaryBlock.Variant.RED_NETHER_BRICK, BlockBehaviour.Properties.ofFullCopy(defaultAltar).sound(SoundType.NETHER_BRICKS).mapColor(MapColor.NETHER));
+	public static final Block[] ALL_APOTHECARIES = new Block[] { defaultAltar, deepslateAltar, livingrockAltar, mossyAltar, blackstoneAltar, netherBrickAltar, redNetherBrickAltar, forestAltar, plainsAltar, mountainAltar, fungalAltar, swampAltar, desertAltar, taigaAltar, mesaAltar };
 
 	public static final Block livingrock = new BotaniaBlock(BlockBehaviour.Properties.of().strength(2, 10).sound(SoundType.STONE)
 			.instrument(NoteBlockInstrument.BASEDRUM).mapColor(MapColor.TERRACOTTA_WHITE).requiresCorrectToolForDrops());
@@ -476,6 +482,11 @@ public final class BotaniaBlocks {
 	public static final Block livingwoodWall = new WallBlock(BlockBehaviour.Properties.ofFullCopy(livingwood));
 	public static final Block livingwoodFence = new FenceBlock(BlockBehaviour.Properties.ofFullCopy(livingwood));
 	public static final Block livingwoodFenceGate = new FenceGateBlock(BotaniaBlockSetTypes.LIVINGWOOD, BlockBehaviour.Properties.ofFullCopy(livingwood));
+	public static final Block livingwoodDoor = new DoorBlock(BotaniaBlockSetTypes.LIVINGWOOD_BLOCK_SET, BlockBehaviour.Properties.ofFullCopy(livingwoodPlanks).noOcclusion().pushReaction(PushReaction.DESTROY));
+	public static final Block livingwoodSign = new StandingSignBlock(BotaniaBlockSetTypes.LIVINGWOOD, BlockBehaviour.Properties.ofFullCopy(livingwoodPlanks).noCollission().strength(1.0F).forceSolidOn());
+	public static final Block livingwoodWallSign = new WallSignBlock(BotaniaBlockSetTypes.LIVINGWOOD, BlockBehaviour.Properties.ofFullCopy(livingwoodSign).dropsLike(livingwoodSign));
+	public static final Block livingwoodHangingSign = new CeilingHangingSignBlock(BotaniaBlockSetTypes.LIVINGWOOD, BlockBehaviour.Properties.ofFullCopy(livingwoodSign));
+	public static final Block livingwoodWallHangingSign = new WallHangingSignBlock(BotaniaBlockSetTypes.LIVINGWOOD, BlockBehaviour.Properties.ofFullCopy(livingwoodSign).dropsLike(livingwoodHangingSign));
 	public static final Block livingwoodStrippedStairs = new BotaniaStairBlock(livingwoodStripped.defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(livingwood));
 	public static final Block livingwoodStrippedSlab = new SlabBlock(BlockBehaviour.Properties.ofFullCopy(livingwood));
 	public static final Block livingwoodStrippedWall = new WallBlock(BlockBehaviour.Properties.ofFullCopy(livingwood));
@@ -500,6 +511,11 @@ public final class BotaniaBlocks {
 	public static final Block dreamwoodWall = new WallBlock(BlockBehaviour.Properties.ofFullCopy(dreamwood));
 	public static final Block dreamwoodFence = new FenceBlock(BlockBehaviour.Properties.ofFullCopy(dreamwood));
 	public static final Block dreamwoodFenceGate = new FenceGateBlock(BotaniaBlockSetTypes.DREAMWOOD, BlockBehaviour.Properties.ofFullCopy(dreamwood));
+	public static final Block dreamwoodDoor = new DoorBlock(BotaniaBlockSetTypes.DREAMWOOD_BLOCK_SET, BlockBehaviour.Properties.ofFullCopy(dreamwoodPlanks).noOcclusion().pushReaction(PushReaction.DESTROY));
+	public static final Block dreamwoodSign = new StandingSignBlock(BotaniaBlockSetTypes.DREAMWOOD, BlockBehaviour.Properties.ofFullCopy(dreamwoodPlanks).noCollission().strength(1.0F).forceSolidOn());
+	public static final Block dreamwoodWallSign = new WallSignBlock(BotaniaBlockSetTypes.DREAMWOOD, BlockBehaviour.Properties.ofFullCopy(dreamwoodSign).dropsLike(dreamwoodSign));
+	public static final Block dreamwoodHangingSign = new CeilingHangingSignBlock(BotaniaBlockSetTypes.DREAMWOOD, BlockBehaviour.Properties.ofFullCopy(dreamwoodSign));
+	public static final Block dreamwoodWallHangingSign = new WallHangingSignBlock(BotaniaBlockSetTypes.DREAMWOOD, BlockBehaviour.Properties.ofFullCopy(dreamwoodSign).dropsLike(dreamwoodHangingSign));
 	public static final Block dreamwoodStrippedStairs = new BotaniaStairBlock(dreamwoodStripped.defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(dreamwood));
 	public static final Block dreamwoodStrippedSlab = new SlabBlock(BlockBehaviour.Properties.ofFullCopy(dreamwood));
 	public static final Block dreamwoodStrippedWall = new WallBlock(BlockBehaviour.Properties.ofFullCopy(dreamwood));
@@ -739,6 +755,9 @@ public final class BotaniaBlocks {
 		r.accept(mossyAltar, prefix(LibBlockNames.APOTHECARY_PREFIX + PetalApothecaryBlock.Variant.MOSSY.name().toLowerCase(Locale.ROOT)));
 		r.accept(livingrockAltar, prefix(LibBlockNames.APOTHECARY_PREFIX + PetalApothecaryBlock.Variant.LIVINGROCK.name().toLowerCase(Locale.ROOT)));
 		r.accept(deepslateAltar, prefix(LibBlockNames.APOTHECARY_PREFIX + PetalApothecaryBlock.Variant.DEEPSLATE.name().toLowerCase(Locale.ROOT)));
+		r.accept(blackstoneAltar, prefix(LibBlockNames.APOTHECARY_PREFIX + PetalApothecaryBlock.Variant.BLACKSTONE.name().toLowerCase(Locale.ROOT)));
+		r.accept(netherBrickAltar, prefix(LibBlockNames.APOTHECARY_PREFIX + PetalApothecaryBlock.Variant.NETHER_BRICK.name().toLowerCase(Locale.ROOT)));
+		r.accept(redNetherBrickAltar, prefix(LibBlockNames.APOTHECARY_PREFIX + PetalApothecaryBlock.Variant.RED_NETHER_BRICK.name().toLowerCase(Locale.ROOT)));
 
 		r.accept(livingrock, prefix(LibBlockNames.LIVING_ROCK));
 		r.accept(livingrockStairs, prefix(LibBlockNames.LIVING_ROCK + STAIR_SUFFIX));
@@ -779,6 +798,11 @@ public final class BotaniaBlocks {
 		r.accept(livingwoodPlankSlab, prefix(LibBlockNames.LIVING_WOOD_PLANKS + SLAB_SUFFIX));
 		r.accept(livingwoodFence, prefix(LibBlockNames.LIVING_WOOD + FENCE_SUFFIX));
 		r.accept(livingwoodFenceGate, prefix(LibBlockNames.LIVING_WOOD + FENCE_GATE_SUFFIX));
+		r.accept(livingwoodDoor, prefix(LibBlockNames.LIVING_WOOD + DOOR_SUFFIX));
+		r.accept(livingwoodSign, prefix(LibBlockNames.LIVING_WOOD + SIGN_SUFFIX));
+		r.accept(livingwoodWallSign, prefix(LibBlockNames.LIVING_WOOD + "_wall" + SIGN_SUFFIX));
+		r.accept(livingwoodHangingSign, prefix(LibBlockNames.LIVING_WOOD + HANGING_SIGN_SUFFIX));
+		r.accept(livingwoodWallHangingSign, prefix(LibBlockNames.LIVING_WOOD + "_wall" + HANGING_SIGN_SUFFIX));
 		r.accept(livingwoodPlanksMossy, prefix(LibBlockNames.LIVING_WOOD_PLANKS_MOSSY));
 		r.accept(livingwoodFramed, prefix(LibBlockNames.LIVING_WOOD_FRAMED));
 		r.accept(livingwoodPatternFramed, prefix(LibBlockNames.LIVING_WOOD_PATTERN_FRAMED));
@@ -802,6 +826,11 @@ public final class BotaniaBlocks {
 		r.accept(dreamwoodPlankSlab, prefix(LibBlockNames.DREAM_WOOD_PLANKS + SLAB_SUFFIX));
 		r.accept(dreamwoodFence, prefix(LibBlockNames.DREAM_WOOD + FENCE_SUFFIX));
 		r.accept(dreamwoodFenceGate, prefix(LibBlockNames.DREAM_WOOD + FENCE_GATE_SUFFIX));
+		r.accept(dreamwoodDoor, prefix(LibBlockNames.DREAM_WOOD + DOOR_SUFFIX));
+		r.accept(dreamwoodSign, prefix(LibBlockNames.DREAM_WOOD + SIGN_SUFFIX));
+		r.accept(dreamwoodWallSign, prefix(LibBlockNames.DREAM_WOOD + "_wall" + SIGN_SUFFIX));
+		r.accept(dreamwoodHangingSign, prefix(LibBlockNames.DREAM_WOOD + HANGING_SIGN_SUFFIX));
+		r.accept(dreamwoodWallHangingSign, prefix(LibBlockNames.DREAM_WOOD + "_wall" + HANGING_SIGN_SUFFIX));
 		r.accept(dreamwoodPlanksMossy, prefix(LibBlockNames.DREAM_WOOD_PLANKS_MOSSY));
 		r.accept(dreamwoodFramed, prefix(LibBlockNames.DREAM_WOOD_FRAMED));
 		r.accept(dreamwoodPatternFramed, prefix(LibBlockNames.DREAM_WOOD_PATTERN_FRAMED));
@@ -1148,6 +1177,9 @@ public final class BotaniaBlocks {
 		r.accept(new BlockItem(mossyAltar, props), BuiltInRegistries.BLOCK.getKey(mossyAltar));
 		r.accept(new BlockItem(livingrockAltar, props), BuiltInRegistries.BLOCK.getKey(livingrockAltar));
 		r.accept(new BlockItem(deepslateAltar, props), BuiltInRegistries.BLOCK.getKey(deepslateAltar));
+		r.accept(new BlockItem(blackstoneAltar, props), BuiltInRegistries.BLOCK.getKey(blackstoneAltar));
+		r.accept(new BlockItem(netherBrickAltar, props), BuiltInRegistries.BLOCK.getKey(netherBrickAltar));
+		r.accept(new BlockItem(redNetherBrickAltar, props), BuiltInRegistries.BLOCK.getKey(redNetherBrickAltar));
 
 		r.accept(new BlockItem(livingrock, props), BuiltInRegistries.BLOCK.getKey(livingrock));
 		r.accept(new BlockItem(livingrockStairs, props), BuiltInRegistries.BLOCK.getKey(livingrockStairs));
@@ -1188,6 +1220,9 @@ public final class BotaniaBlocks {
 		r.accept(new BlockItem(livingwoodPlankSlab, props), BuiltInRegistries.BLOCK.getKey(livingwoodPlankSlab));
 		r.accept(new BlockItem(livingwoodFence, props), BuiltInRegistries.BLOCK.getKey(livingwoodFence));
 		r.accept(new BlockItem(livingwoodFenceGate, props), BuiltInRegistries.BLOCK.getKey(livingwoodFenceGate));
+		r.accept(new DoubleHighBlockItem(livingwoodDoor, props), BuiltInRegistries.BLOCK.getKey(livingwoodDoor));
+		r.accept(new SignItem(new Item.Properties().stacksTo(16), livingwoodSign, livingwoodWallSign), BuiltInRegistries.BLOCK.getKey(livingwoodSign));
+		r.accept(new HangingSignItem(livingwoodHangingSign, livingwoodWallHangingSign, new Item.Properties().stacksTo(16)), BuiltInRegistries.BLOCK.getKey(livingwoodHangingSign));
 		r.accept(new BlockItem(livingwoodPlanksMossy, props), BuiltInRegistries.BLOCK.getKey(livingwoodPlanksMossy));
 		r.accept(new BlockItem(livingwoodFramed, props), BuiltInRegistries.BLOCK.getKey(livingwoodFramed));
 		r.accept(new BlockItem(livingwoodPatternFramed, props), BuiltInRegistries.BLOCK.getKey(livingwoodPatternFramed));
@@ -1211,6 +1246,9 @@ public final class BotaniaBlocks {
 		r.accept(new BlockItem(dreamwoodPlankSlab, props), BuiltInRegistries.BLOCK.getKey(dreamwoodPlankSlab));
 		r.accept(new BlockItem(dreamwoodFence, props), BuiltInRegistries.BLOCK.getKey(dreamwoodFence));
 		r.accept(new BlockItem(dreamwoodFenceGate, props), BuiltInRegistries.BLOCK.getKey(dreamwoodFenceGate));
+		r.accept(new DoubleHighBlockItem(dreamwoodDoor, props), BuiltInRegistries.BLOCK.getKey(dreamwoodDoor));
+		r.accept(new SignItem(new Item.Properties().stacksTo(16), dreamwoodSign, dreamwoodWallSign), BuiltInRegistries.BLOCK.getKey(dreamwoodSign));
+		r.accept(new HangingSignItem(dreamwoodHangingSign, dreamwoodWallHangingSign, new Item.Properties().stacksTo(16)), BuiltInRegistries.BLOCK.getKey(dreamwoodHangingSign));
 		r.accept(new BlockItem(dreamwoodPlanksMossy, props), BuiltInRegistries.BLOCK.getKey(dreamwoodPlanksMossy));
 		r.accept(new BlockItem(dreamwoodFramed, props), BuiltInRegistries.BLOCK.getKey(dreamwoodFramed));
 		r.accept(new BlockItem(dreamwoodPatternFramed, props), BuiltInRegistries.BLOCK.getKey(dreamwoodPatternFramed));
@@ -1555,6 +1593,9 @@ public final class BotaniaBlocks {
 
 		behavior = DispenserBlock.DISPENSER_REGISTRY.get(Items.GLASS_BOTTLE);
 		DispenserBlock.registerBehavior(Items.GLASS_BOTTLE, new EnderAirBottlingBehavior(behavior));
+
+		behavior = DispenserBlock.DISPENSER_REGISTRY.get(BotaniaItems.flask);
+		DispenserBlock.registerBehavior(BotaniaItems.flask, new EnderEssenceBottlingBehavior(behavior));
 
 		behavior = new GrassSeedsBehavior();
 		Item[] seedItems = {

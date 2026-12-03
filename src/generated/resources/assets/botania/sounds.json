@@ -181,6 +181,26 @@
     ],
     "subtitle": "botania.subtitle.enderAirThrow"
   },
+  "ender_essence_fill": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "item.bottle.fill_dragonbreath",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "botania.subtitle.enderEssenceFill"
+  },
+  "ender_essence_throw": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "entity.arrow.shoot",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "botania.subtitle.enderEssenceThrow"
+  },
   "endoflame": {
     "sounds": [
       {
@@ -453,6 +473,20 @@
     ],
     "subtitle": "botania.subtitle.missileFunny"
   },
+  "music.ambient": {
+    "sounds": [
+      {
+        "name": "botania:music/runes_of_air",
+        "stream": true,
+        "volume": 0.4
+      },
+      {
+        "name": "botania:music/runes_of_mana",
+        "stream": true,
+        "volume": 0.4
+      }
+    ]
+  },
   "music.gaia1": {
     "sounds": [
       {
@@ -497,6 +531,17 @@
       }
     ],
     "subtitle": "botania.subtitle.orechid"
+  },
+  "petal_pouch_configure": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "entity.experience_orb.pickup",
+        "pitch": 0.1,
+        "volume": 0.3
+      }
+    ],
+    "subtitle": "botania.subtitle.petalPouchConfigure"
   },
   "pinkinator": {
     "sounds": [
