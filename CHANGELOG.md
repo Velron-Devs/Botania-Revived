@@ -1,5 +1,21 @@
 # ⚡ Botania Revived — Changelog
 
+## 🚀 [3.0.1-1.21.1] 04/12/2026 17:38
+
+### Additions
+-
+
+### Fixes
+- Red String Dispenser: items can be inserted into the bound Dispenser again (hoppers and pipes did nothing before).
+- Livingwood and Dreamwood doors, signs and hanging signs no longer show the missing texture.
+- Petal Pouch: added its missing item texture.
+
+### Changes
+-
+
+### Lineas de codigo cambiadas
++404 −7
+
 ## 🚀 [3.0.0-1.21.1] 03/12/2026 14:21
 
 ### Additions

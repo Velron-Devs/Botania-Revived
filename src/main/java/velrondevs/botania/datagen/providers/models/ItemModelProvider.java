@@ -21,6 +21,8 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.SignBlock;
 import net.minecraft.world.level.block.IronBarsBlock;
 import net.minecraft.world.level.block.WallBlock;
 
@@ -407,6 +409,10 @@ public class ItemModelProvider implements DataProvider {
 		consumer.accept(ModelLocationUtils.getModelLocation(BotaniaBlocks.dreamwoodFramed.asItem()), new DelegatedModel(prefix("block/framed_dreamwood_horizontal_z")));
 		itemBlocks.remove(BotaniaBlocks.livingwoodFramed.asItem());
 		itemBlocks.remove(BotaniaBlocks.dreamwoodFramed.asItem());
+
+		takeAll(itemBlocks, i -> i.getBlock() instanceof DoorBlock || i.getBlock() instanceof SignBlock).forEach(i -> {
+			ModelTemplates.FLAT_ITEM.create(ModelLocationUtils.getModelLocation(i), TextureMapping.layer0((Item) i), consumer);
+		});
 
 		takeAll(itemBlocks, i -> i.getBlock() instanceof IronBarsBlock).forEach(i -> {
 			String name = BuiltInRegistries.ITEM.getKey(i).getPath();

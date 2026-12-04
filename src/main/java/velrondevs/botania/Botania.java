@@ -557,6 +557,7 @@ public class Botania {
 		}
 
 		e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, BotaniaBlockEntities.RED_STRING_CONTAINER, RedStringContainerCapProvider::getItemHandler);
+		e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, BotaniaBlockEntities.RED_STRING_DISPENSER, RedStringContainerCapProvider::getItemHandler);
 
 		e.registerBlockEntity(BotaniaCapabilities.HOURGLASS_TRIGGER, BotaniaBlockEntities.ANIMATED_TORCH,
 				(be, ctx) -> hourglass -> be.toggle());
