@@ -1,5 +1,19 @@
 # ⚡ Botania Revived — Changelog
 
+## 🚀 [3.0.1-26.1.2] 04/12/2026 17:38
+
+### Additions
+-
+
+### Fixes
+- Red String Dispenser: items can be inserted into the bound Dispenser again (hoppers and pipes did nothing before).
+
+### Changes
+-
+
+### Lineas de codigo cambiadas
++2 −1
+
 ## 🚀 [3.0.0-26.1.2] 03/12/2026 14:22
 
 ### Additions
