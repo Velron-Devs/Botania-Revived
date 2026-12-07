@@ -6,7 +6,7 @@
 -
 
 ### Fixes
-- Red String Dispenser: items can be inserted into the bound Dispenser again (hoppers and pipes did nothing before).
+- Red String Dispenser: items can be inserted into the bound Dispenser again (hoppers and pipes did nothing before). ([#20](https://github.com/Velron-Devs/Botania-Revived/issues/20))
 - Livingwood and Dreamwood doors, signs and hanging signs no longer show the missing texture.
 - Petal Pouch: added its missing item texture.
 
@@ -22,7 +22,7 @@
 - New item tag `botania:mana_repairable`: any damaged item in it (for example a tool added with KubeJS) is repaired with mana from the player, one point of durability per tick for 120 mana, like the Manasteel gear.
 
 ### Fixes
-- Mana Shears and Elementium Shears now work on grass, ferns, vines, leaves, cobwebs and the other plants that only drop with shears (they dropped nothing before). ([#21](https://github.com/Velron-Devs/Botania-Revived/issues/21))
+- Mana Shears and Elementium Shears now work on grass, ferns, vines, leaves, cobwebs and the other plants that only drop with shears (they dropped nothing before). ([#18](https://github.com/Velron-Devs/Botania-Revived/issues/18)) &(https://github.com/Velron-Devs/Botania-Revived/issues/21))
 
 ### Changes
 -
@@ -53,7 +53,7 @@
 -
 
 ### Changes
-- Petal Apothecary: pipes, pumps and backpacks can now fill it with water or lava (fluid handler capability, for example Create's Mechanical Pump or Ultimate Transport System fluid cables). Fluid that arrives in small amounts is stored until it adds up to one bucket and then fills the apothecary, and the stored amount is saved with the block. It can be drained again as long as it holds no petals, so a pipe can't wipe a half-made recipe. Buckets keep working as before.
+- Petal Apothecary: pipes, pumps and backpacks can now fill it with water or lava (fluid handler capability, for example Create's Mechanical Pump or Ultimate Transport System fluid cables). Fluid that arrives in small amounts is stored until it adds up to one bucket and then fills the apothecary, and the stored amount is saved with the block. It can be drained again as long as it holds no petals, so a pipe can't wipe a half-made recipe. Buckets keep working as before. ([#16](https://github.com/Velron-Devs/Botania-Revived/issues/16))
 - Sophisticated Storage: new tanks for every Botania tier (Manasteel, Elementium, Terrasteel, Gaia and, with Masterful Botany, Alfsteel), registered as `botania:<tier>_tank`. They are real Sophisticated tanks: they stack, take upgrades and change tier with the tier upgrade items. Capacity and upgrade slots are in the Botania config. The textures are temporary.
 - Sophisticated Core, Storage and Backpacks development dependencies updated to 1.5.39.2489, 1.6.20.2239 and 3.26.22.2257, now from CurseMaven.
 
