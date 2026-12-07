@@ -6,7 +6,7 @@
 -
 
 ### Fixes
-- Floating flowers are centered on their island again, both placed and in the inventory.
+- Floating flowers are centered on their island again, both placed and in the inventory. ([#22](https://github.com/Velron-Devs/Botania-Revived/issues/22))
 
 ### Changes
 -
@@ -34,7 +34,7 @@
 - New item tag `botania:mana_repairable`: any damaged item in it (for example a tool added with KubeJS) is repaired with mana from the player, one point of durability per tick for 120 mana, like the Manasteel gear.
 
 ### Fixes
-- Mana Shears and Elementium Shears now work on grass, ferns, vines, leaves, cobwebs and the other plants that only drop with shears (they dropped nothing before).
+- Mana Shears and Elementium Shears now work on grass, ferns, vines, leaves, cobwebs and the other plants that only drop with shears (they dropped nothing before). ([#21](https://github.com/Velron-Devs/Botania-Revived/issues/21))
 
 ### Changes
 -
