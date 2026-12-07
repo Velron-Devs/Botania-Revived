@@ -1,5 +1,19 @@
 # ⚡ Botania Revived — Changelog
 
+## 🚀 [3.0.2-1.21.1] 07/12/2026 15:57
+
+### Additions
+-
+
+### Fixes
+-
+
+### Changes
+- Align version with the 26.1.2 release. No changes in this version.
+
+### Lineas de codigo cambiadas
++1 −1
+
 ## 🚀 [3.0.1-1.21.1] 04/12/2026 17:38
 
 ### Additions
