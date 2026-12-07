@@ -1,5 +1,19 @@
 # ⚡ Botania Revived — Changelog
 
+## 🚀 [3.0.2-26.1.2] 07/12/2026 15:53
+
+### Additions
+-
+
+### Fixes
+- Floating flowers are centered on their island again, both placed and in the inventory.
+
+### Changes
+-
+
+### Lineas de codigo cambiadas
++4 −2
+
 ## 🚀 [3.0.1-26.1.2] 04/12/2026 17:38
 
 ### Additions

@@ -47,7 +47,9 @@ public class FloatingFlowerGeometry implements ExtendedUnbakedGeometry {
 
 	@Override
 	public QuadCollection bake(TextureSlots textureSlots, ModelBaker baker, ModelState state, ModelDebugName debugName, ContextMap additionalProperties) {
-		ModelState flowerState = UnbakedElementsHelper.composeRootTransformIntoModelState(state, MOVE_FLOWER);
+		// The helper takes transforms relative to the block corner, MOVE_FLOWER is relative to the block center
+		ModelState flowerState = UnbakedElementsHelper.composeRootTransformIntoModelState(state,
+				MOVE_FLOWER.applyOrigin(new Vector3f(0.5F, 0.5F, 0.5F)));
 		ResolvedModel flower = baker.resolveInlineModel(unbakedFlower, () -> debugName.debugName() + "_flower");
 		return flower.bakeTopGeometry(flower.getTopTextureSlots(), baker, flowerState);
 	}
