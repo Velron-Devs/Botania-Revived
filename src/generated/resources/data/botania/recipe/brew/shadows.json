@@ -1,0 +1,15 @@
+{
+  "type": "botania:brew",
+  "brew": "botania:shadows",
+  "ingredients": [
+    {
+      "item": "minecraft:nether_wart"
+    },
+    {
+      "item": "minecraft:fermented_spider_eye"
+    },
+    {
+      "item": "minecraft:ink_sac"
+    }
+  ]
+}

@@ -67,14 +67,17 @@ public class BlockTagProvider extends IntrinsicHolderTagsProvider<Block> {
 				BotaniaBlocks.shimmerwoodPlankStairs);
 		tag(BlockTags.WALLS).add(getModBlocks(b -> b instanceof WallBlock));
 		tag(BlockTags.FENCES).add(getModBlocks(b -> b instanceof FenceBlock));
-		tag(BlockTags.WOODEN_FENCES).add(BotaniaBlocks.livingwoodFence, BotaniaBlocks.dreamwoodFence);
-		tag(BlockTags.WOODEN_DOORS).add(BotaniaBlocks.livingwoodDoor, BotaniaBlocks.dreamwoodDoor);
-		tag(BlockTags.DOORS).add(BotaniaBlocks.livingwoodDoor, BotaniaBlocks.dreamwoodDoor);
-		tag(BlockTags.STANDING_SIGNS).add(BotaniaBlocks.livingwoodSign, BotaniaBlocks.dreamwoodSign);
-		tag(BlockTags.WALL_SIGNS).add(BotaniaBlocks.livingwoodWallSign, BotaniaBlocks.dreamwoodWallSign);
-		tag(BlockTags.CEILING_HANGING_SIGNS).add(BotaniaBlocks.livingwoodHangingSign, BotaniaBlocks.dreamwoodHangingSign);
-		tag(BlockTags.WALL_HANGING_SIGNS).add(BotaniaBlocks.livingwoodWallHangingSign, BotaniaBlocks.dreamwoodWallHangingSign);
+		tag(BlockTags.WOODEN_FENCES).add(BotaniaBlocks.livingwoodFence, BotaniaBlocks.dreamwoodFence, BotaniaBlocks.shimmerwoodFence);
+		tag(BlockTags.WOODEN_DOORS).add(BotaniaBlocks.livingwoodDoor, BotaniaBlocks.dreamwoodDoor, BotaniaBlocks.shimmerwoodDoor);
+		tag(BlockTags.DOORS).add(BotaniaBlocks.livingwoodDoor, BotaniaBlocks.dreamwoodDoor, BotaniaBlocks.shimmerwoodDoor);
+		tag(BlockTags.STANDING_SIGNS).add(BotaniaBlocks.livingwoodSign, BotaniaBlocks.dreamwoodSign, BotaniaBlocks.shimmerwoodSign);
+		tag(BlockTags.WALL_SIGNS).add(BotaniaBlocks.livingwoodWallSign, BotaniaBlocks.dreamwoodWallSign, BotaniaBlocks.shimmerwoodWallSign);
+		tag(BlockTags.CEILING_HANGING_SIGNS).add(BotaniaBlocks.livingwoodHangingSign, BotaniaBlocks.dreamwoodHangingSign, BotaniaBlocks.shimmerwoodHangingSign);
+		tag(BlockTags.WALL_HANGING_SIGNS).add(BotaniaBlocks.livingwoodWallHangingSign, BotaniaBlocks.dreamwoodWallHangingSign, BotaniaBlocks.shimmerwoodWallHangingSign);
 		tag(BlockTags.FENCE_GATES).add(getModBlocks(b -> b instanceof FenceGateBlock));
+		tag(BlockTags.WOODEN_TRAPDOORS).add(BotaniaBlocks.livingwoodTrapdoor, BotaniaBlocks.dreamwoodTrapdoor, BotaniaBlocks.shimmerwoodTrapdoor);
+		tag(BlockTags.WOODEN_BUTTONS).add(BotaniaBlocks.livingwoodButton, BotaniaBlocks.dreamwoodButton, BotaniaBlocks.shimmerwoodButton);
+		tag(BlockTags.WOODEN_PRESSURE_PLATES).add(BotaniaBlocks.livingwoodPressurePlate, BotaniaBlocks.dreamwoodPressurePlate, BotaniaBlocks.shimmerwoodPressurePlate);
 		tag(BlockTags.DRAGON_IMMUNE).add(BotaniaBlocks.infrangiblePlatform);
 		tag(BlockTags.WITHER_IMMUNE).add(BotaniaBlocks.infrangiblePlatform);
 
@@ -353,6 +356,7 @@ public class BlockTagProvider extends IntrinsicHolderTagsProvider<Block> {
 		var axe = Set.of(
 				alfPortal, turntable, manaBomb, bellows, incensePlate,
 				cacophonium, avatar, root, felPumpkin
+				, runeBox, flowerBox, petalBox
 		);
 		tag(BlockTags.MINEABLE_WITH_AXE).add(
 				getModBlocks(b -> axe.contains(b)
@@ -362,7 +366,7 @@ public class BlockTagProvider extends IntrinsicHolderTagsProvider<Block> {
 						|| b instanceof ManaSpreaderBlock
 						|| BuiltInRegistries.BLOCK.getKey(b).getPath().contains(LibBlockNames.LIVING_WOOD)
 						|| BuiltInRegistries.BLOCK.getKey(b).getPath().contains(LibBlockNames.DREAM_WOOD)
-						|| BuiltInRegistries.BLOCK.getKey(b).getPath().contains(LibBlockNames.SHIMMERWOOD_PLANKS)
+						|| BuiltInRegistries.BLOCK.getKey(b).getPath().contains("shimmerwood")
 				)
 		);
 		tag(BlockTags.MINEABLE_WITH_AXE).addOptional(ResourceLocation.fromNamespaceAndPath("botania", LibBlockNames.SPREADER_ALFSTEEL));

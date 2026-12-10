@@ -14,6 +14,10 @@
       "type": "crafting",
       "text": "botania.page.aesirRing1",
       "recipe": "botania:aesir_ring"
+    },
+    {
+      "type": "text",
+      "text": "botania.page.aesirRing2"
     }
   ],
   "extra_recipe_mappings": {

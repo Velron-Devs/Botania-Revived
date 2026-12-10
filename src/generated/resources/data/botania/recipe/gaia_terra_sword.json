@@ -1,0 +1,19 @@
+{
+  "type": "botania:armor_upgrade",
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "botania:terra_sword"
+    },
+    "G": {
+      "item": "botania:gaia_ingot"
+    }
+  },
+  "pattern": [
+    "GAG"
+  ],
+  "result": {
+    "count": 1,
+    "id": "botania:gaia_terra_sword"
+  }
+}

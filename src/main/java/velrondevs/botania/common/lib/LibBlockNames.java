@@ -119,6 +119,9 @@ public final class LibBlockNames {
 	public static final String CORPOREA_INTERCEPTOR = "corporea_interceptor";
 	public static final String CORPOREA_CRYSTAL_CUBE = "corporea_crystal_cube";
 	public static final String INCENSE_PLATE = "incense_plate";
+	public static final String RUNE_BOX = "rune_box";
+	public static final String FLOWER_BOX = "flower_box";
+	public static final String PETAL_BOX = "petal_box";
 	public static final String HOURGLASS = "hourglass";
 	public static final String GHOST_RAIL = "ghost_rail";
 	public static final String SPARK_CHANGER = "spark_changer";

@@ -451,6 +451,30 @@ public class CraftingRecipeProvider extends BotaniaRecipeProvider {
 				.pattern("SSS")
 				.unlockedBy("has_item", conditionsFromTag(BotaniaTags.Items.INGOTS_MANASTEEL))
 				.save(consumer);
+		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BotaniaBlocks.runeBox)
+				.define('P', BotaniaBlocks.livingwoodPlanks)
+				.define('R', BotaniaItems.runeMana)
+				.pattern("PRP")
+				.pattern("P P")
+				.pattern("PPP")
+				.unlockedBy("has_item", conditionsFromItem(BotaniaItems.runeMana))
+				.save(consumer);
+		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BotaniaBlocks.flowerBox)
+				.define('P', BotaniaBlocks.livingwoodPlanks)
+				.define('F', BotaniaTags.Items.MYSTICAL_FLOWERS)
+				.pattern("PFP")
+				.pattern("P P")
+				.pattern("PPP")
+				.unlockedBy("has_item", conditionsFromTag(BotaniaTags.Items.MYSTICAL_FLOWERS))
+				.save(consumer);
+		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BotaniaBlocks.petalBox)
+				.define('P', BotaniaBlocks.livingwoodPlanks)
+				.define('F', BotaniaTags.Items.PETALS)
+				.pattern("PFP")
+				.pattern("P P")
+				.pattern("PPP")
+				.unlockedBy("has_item", conditionsFromTag(BotaniaTags.Items.PETALS))
+				.save(consumer);
 		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BotaniaBlocks.incensePlate)
 				.define('S', BotaniaBlocks.livingwoodSlab)
 				.define('W', BotaniaTags.Items.LIVINGWOOD_LOGS)
@@ -1348,6 +1372,15 @@ public class CraftingRecipeProvider extends BotaniaRecipeProvider {
 				.pattern(" W ")
 				.unlockedBy("has_item", conditionsFromTag(BotaniaTags.Items.DUSTS_MANA))
 				.save(consumer);
+		ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, BotaniaItems.runePouch)
+				.define('R', BotaniaItems.runeMana)
+				.define('D', BotaniaTags.Items.DUSTS_MANA)
+				.define('W', ItemTags.WOOL)
+				.pattern("WRW")
+				.pattern("WDW")
+				.pattern(" W ")
+				.unlockedBy("has_item", conditionsFromItem(BotaniaItems.runeMana))
+				.save(consumer);
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.TRANSPORTATION, BotaniaItems.poolMinecart)
 				.requires(Items.MINECART)
 				.requires(BotaniaBlocks.manaPool)
@@ -2177,6 +2210,29 @@ public class CraftingRecipeProvider extends BotaniaRecipeProvider {
 		slabShape(BotaniaBlocks.shimmerrockSlab, BotaniaBlocks.shimmerrock).save(consumer);
 		stairs(BotaniaBlocks.shimmerwoodPlankStairs, BotaniaBlocks.shimmerwoodPlanks).save(consumer);
 		slabShape(BotaniaBlocks.shimmerwoodPlankSlab, BotaniaBlocks.shimmerwoodPlanks).save(consumer);
+		woodFittings(consumer, BotaniaBlocks.livingwoodPlanks, BotaniaBlocks.livingwoodTrapdoor, BotaniaBlocks.livingwoodButton, BotaniaBlocks.livingwoodPressurePlate);
+		fitting(RecipeCategory.TOOLS, BotaniaItems.terraShears, 1, BotaniaItems.terrasteel, " #", "# ").save(consumer);
+		gaiaUpgrade(consumer, BotaniaItems.gaiaTerraSword, BotaniaItems.terraSword);
+		// Same shape as the Terra Shatterer, with it in place of the mana tablet
+		ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, BotaniaItems.gaiaTerraPick)
+				.define('I', BotaniaItems.gaiaIngot)
+				.define('T', BotaniaItems.terraPick)
+				.define('L', BotaniaItems.livingwoodTwig)
+				.pattern("ITI")
+				.pattern("ILI")
+				.pattern(" L ")
+				.unlockedBy("has_prev_tier", conditionsFromItem(BotaniaItems.terraPick))
+				.save(WrapperResult.shaped(ArmorUpgradeRecipe::new, consumer));
+		gaiaUpgrade(consumer, BotaniaItems.gaiaTerraAxe, BotaniaItems.terraAxe);
+		gaiaUpgrade(consumer, BotaniaItems.gaiaTerraShears, BotaniaItems.terraShears);
+		woodFittings(consumer, BotaniaBlocks.dreamwoodPlanks, BotaniaBlocks.dreamwoodTrapdoor, BotaniaBlocks.dreamwoodButton, BotaniaBlocks.dreamwoodPressurePlate);
+		woodFittings(consumer, BotaniaBlocks.shimmerwoodPlanks, BotaniaBlocks.shimmerwoodTrapdoor, BotaniaBlocks.shimmerwoodButton, BotaniaBlocks.shimmerwoodPressurePlate);
+		doorAndSigns(consumer, BotaniaBlocks.livingwoodPlanks, BotaniaBlocks.livingwoodLogStripped, BotaniaBlocks.livingwoodDoor, BotaniaBlocks.livingwoodSign, BotaniaBlocks.livingwoodHangingSign);
+		doorAndSigns(consumer, BotaniaBlocks.dreamwoodPlanks, BotaniaBlocks.dreamwoodLogStripped, BotaniaBlocks.dreamwoodDoor, BotaniaBlocks.dreamwoodSign, BotaniaBlocks.dreamwoodHangingSign);
+		// shimmerwood has no log, its hanging sign uses planks
+		doorAndSigns(consumer, BotaniaBlocks.shimmerwoodPlanks, BotaniaBlocks.shimmerwoodPlanks, BotaniaBlocks.shimmerwoodDoor, BotaniaBlocks.shimmerwoodSign, BotaniaBlocks.shimmerwoodHangingSign);
+		fence(BotaniaBlocks.shimmerwoodFence, BotaniaBlocks.shimmerwoodPlanks).save(consumer);
+		fenceGate(BotaniaBlocks.shimmerwoodFenceGate, BotaniaBlocks.shimmerwoodPlanks).save(consumer);
 
 		for (String variant : LibBlockNames.METAMORPHIC_VARIANTS) {
 			registerForMetamorphic(consumer, variant);
@@ -2669,6 +2725,42 @@ public class CraftingRecipeProvider extends BotaniaRecipeProvider {
 				.pattern("BSB");
 	}
 
+	private void woodFittings(RecipeOutput consumer, Block planks, Block trapdoor, Block button, Block plate) {
+		fitting(RecipeCategory.REDSTONE, trapdoor, 2, planks, "###", "###").save(consumer);
+		fitting(RecipeCategory.REDSTONE, button, 1, planks, "#").save(consumer);
+		fitting(RecipeCategory.REDSTONE, plate, 1, planks, "##").save(consumer);
+	}
+
+	private void doorAndSigns(RecipeOutput consumer, Block planks, Block log, Block door, Block sign, Block hangingSign) {
+		fitting(RecipeCategory.REDSTONE, door, 3, planks, "##", "##", "##").save(consumer);
+		fitting(RecipeCategory.DECORATIONS, sign, 3, planks, "###", "###", " X ").define('X', Items.STICK).save(consumer);
+		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, hangingSign, 6)
+				.define('X', Items.CHAIN)
+				.define('#', log)
+				.pattern("X X")
+				.pattern("###")
+				.pattern("###")
+				.unlockedBy("has_item", conditionsFromItem(log))
+				.save(consumer);
+	}
+	private void gaiaUpgrade(RecipeOutput consumer, ItemLike output, ItemLike input) {
+		ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, output)
+				.define('G', BotaniaItems.gaiaIngot)
+				.define('A', input)
+				.pattern("GAG")
+				.unlockedBy("has_prev_tier", conditionsFromItem(input))
+				.save(WrapperResult.shaped(ArmorUpgradeRecipe::new, consumer));
+	}
+
+	private ShapedRecipeBuilder fitting(RecipeCategory category, ItemLike output, int count, ItemLike planks, String... rows) {
+		ShapedRecipeBuilder builder = ShapedRecipeBuilder.shaped(category, output, count)
+				.define('#', planks)
+				.unlockedBy("has_item", conditionsFromItem(planks));
+		for (String row : rows) {
+			builder.pattern(row);
+		}
+		return builder;
+	}
 	protected ShapedRecipeBuilder fenceGate(ItemLike output, ItemLike input) {
 		return ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, output, 1)
 				.unlockedBy("has_item", conditionsFromItem(input))

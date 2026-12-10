@@ -98,9 +98,15 @@ public final class BotaniaItemProperties {
 				(stack, world, entity, seed) -> "the elucidator".equals(stack.getHoverName().getString().toLowerCase(Locale.ROOT).trim()) ? 1 : 0);
 		consumer.accept(BotaniaItems.terraAxe, prefix("active"),
 				(stack, world, entity, seed) -> entity instanceof Player player && !TerraTruncatorItem.shouldBreak(player) ? 0 : 1);
+		consumer.accept(BotaniaItems.gaiaTerraAxe, prefix("active"),
+				(stack, world, entity, seed) -> entity instanceof Player player && !TerraTruncatorItem.shouldBreak(player) ? 0 : 1);
 		consumer.accept(BotaniaItems.terraPick, prefix("tipped"),
 				(stack, world, entity, seed) -> TerraShattererItem.isTipped(stack) ? 1 : 0);
 		consumer.accept(BotaniaItems.terraPick, prefix("active"),
+				(stack, world, entity, seed) -> TerraShattererItem.isEnabled(stack) ? 1 : 0);
+		consumer.accept(BotaniaItems.gaiaTerraPick, prefix("tipped"),
+				(stack, world, entity, seed) -> TerraShattererItem.isTipped(stack) ? 1 : 0);
+		consumer.accept(BotaniaItems.gaiaTerraPick, prefix("active"),
 				(stack, world, entity, seed) -> TerraShattererItem.isEnabled(stack) ? 1 : 0);
 		consumer.accept(BotaniaItems.infiniteFruit, prefix("boot"),
 				(stack, worldIn, entity, seed) -> FruitOfGrisaiaItem.isBoot(stack) ? 1F : 0F);

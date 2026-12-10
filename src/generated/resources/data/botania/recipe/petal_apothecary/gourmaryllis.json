@@ -21,6 +21,9 @@
     },
     {
       "item": "botania:rune_summer"
+    },
+    {
+      "item": "botania:rune_shadow"
     }
   ],
   "output": {

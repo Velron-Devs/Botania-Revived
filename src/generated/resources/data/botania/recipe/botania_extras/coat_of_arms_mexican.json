@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "botania:module_enabled",
+      "module": "botania_extras"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "botania:coat_of_arms",
+  "key": {
+    "G": {
+      "item": "botania:green_iridescent_leaves"
+    },
+    "R": {
+      "item": "botania:red_iridescent_leaves"
+    },
+    "S": {
+      "item": "botania:mana_string"
+    },
+    "W": {
+      "item": "botania:white_iridescent_leaves"
+    }
+  },
+  "pattern": [
+    "GWR",
+    "GSR",
+    "GWR"
+  ],
+  "result": {
+    "count": 1,
+    "id": "botania:coat_of_arms_mexican"
+  }
+}

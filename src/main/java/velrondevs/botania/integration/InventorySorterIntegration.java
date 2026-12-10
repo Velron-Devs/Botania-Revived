@@ -19,5 +19,13 @@ public class InventorySorterIntegration {
 				() -> BuiltInRegistries.MENU.getKey(BotaniaItems.FLOWER_BAG_CONTAINER));
 		InterModComms.sendTo("inventorysorter", "containerblacklist",
 				() -> BuiltInRegistries.MENU.getKey(BotaniaItems.PETAL_POUCH_CONTAINER));
+		InterModComms.sendTo("inventorysorter", "containerblacklist",
+				() -> BuiltInRegistries.MENU.getKey(BotaniaItems.RUNE_BOX_CONTAINER));
+		InterModComms.sendTo("inventorysorter", "containerblacklist",
+				() -> BuiltInRegistries.MENU.getKey(BotaniaItems.FLOWER_BOX_CONTAINER));
+		InterModComms.sendTo("inventorysorter", "containerblacklist",
+				() -> BuiltInRegistries.MENU.getKey(BotaniaItems.PETAL_BOX_CONTAINER));
+		InterModComms.sendTo("inventorysorter", "containerblacklist",
+				() -> BuiltInRegistries.MENU.getKey(BotaniaItems.RUNE_POUCH_CONTAINER));
 	}
 }

@@ -8,6 +8,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 import velrondevs.botania.api.block.WandHUD;
+import velrondevs.botania.common.block.block_entity.RuneBoxBlockEntity;
 import velrondevs.botania.common.block.block_entity.AlfheimPortalBlockEntity;
 import velrondevs.botania.common.block.block_entity.AnimatedTorchBlockEntity;
 import velrondevs.botania.common.block.block_entity.AvatarBlockEntity;
@@ -20,6 +21,8 @@ import velrondevs.botania.common.block.block_entity.CraftyCrateBlockEntity;
 import velrondevs.botania.common.block.block_entity.EnderOverseerBlockEntity;
 import velrondevs.botania.common.block.block_entity.EyeOfTheAncientsBlockEntity;
 import velrondevs.botania.common.block.block_entity.FakeAirBlockEntity;
+import velrondevs.botania.common.block.block_entity.FlowerBoxBlockEntity;
+import velrondevs.botania.common.block.block_entity.PetalBoxBlockEntity;
 import velrondevs.botania.common.block.block_entity.FloatingFlowerBlockEntity;
 import velrondevs.botania.common.block.block_entity.GaiaHeadBlockEntity;
 import velrondevs.botania.common.block.block_entity.HoveringHourglassBlockEntity;
@@ -100,6 +103,9 @@ public class BotaniaBlockEntities {
 	public static final BlockEntityType<CorporeaInterceptorBlockEntity> CORPOREA_INTERCEPTOR = type(prefix(LibBlockNames.CORPOREA_INTERCEPTOR), CorporeaInterceptorBlockEntity::new, corporeaInterceptor);
 	public static final BlockEntityType<CorporeaCrystalCubeBlockEntity> CORPOREA_CRYSTAL_CUBE = type(prefix(LibBlockNames.CORPOREA_CRYSTAL_CUBE), CorporeaCrystalCubeBlockEntity::new, corporeaCrystalCube);
 	public static final BlockEntityType<IncensePlateBlockEntity> INCENSE_PLATE = type(prefix(LibBlockNames.INCENSE_PLATE), IncensePlateBlockEntity::new, incensePlate);
+	public static final BlockEntityType<RuneBoxBlockEntity> RUNE_BOX = type(prefix(LibBlockNames.RUNE_BOX), RuneBoxBlockEntity::new, runeBox);
+	public static final BlockEntityType<FlowerBoxBlockEntity> FLOWER_BOX = type(prefix(LibBlockNames.FLOWER_BOX), FlowerBoxBlockEntity::new, flowerBox);
+	public static final BlockEntityType<PetalBoxBlockEntity> PETAL_BOX = type(prefix(LibBlockNames.PETAL_BOX), PetalBoxBlockEntity::new, petalBox);
 	public static final BlockEntityType<HoveringHourglassBlockEntity> HOURGLASS = type(prefix(LibBlockNames.HOURGLASS), HoveringHourglassBlockEntity::new, hourglass);
 	public static final BlockEntityType<SparkTinkererBlockEntity> SPARK_CHANGER = type(prefix(LibBlockNames.SPARK_CHANGER), SparkTinkererBlockEntity::new, sparkChanger);
 	public static final BlockEntityType<CocoonBlockEntity> COCOON = type(prefix(LibBlockNames.COCOON), CocoonBlockEntity::new, cocoon);

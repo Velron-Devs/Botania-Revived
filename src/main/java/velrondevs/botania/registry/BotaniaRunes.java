@@ -24,6 +24,9 @@ public class BotaniaRunes {
 		event.register(prefix(LibItemNames.RUNE_ENVY), BotaniaItems.runeEnvy);
 		event.register(prefix(LibItemNames.RUNE_PRIDE), BotaniaItems.runePride);
 		event.register(prefix(LibItemNames.RUNE_DECEPTION), BotaniaItems.runeDeception);
+		event.register(prefix(LibItemNames.RUNE_LIGHT), BotaniaItems.runeLight);
+		event.register(prefix(LibItemNames.RUNE_SHADOW), BotaniaItems.runeShadow);
+		event.register(prefix(LibItemNames.RUNE_STORM), BotaniaItems.runeStorm);
 	}
 
 	private BotaniaRunes() {}

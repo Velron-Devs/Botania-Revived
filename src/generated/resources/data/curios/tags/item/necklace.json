@@ -93,6 +93,90 @@
     {
       "id": "botania:coat_of_arms_parisian",
       "required": false
+    },
+    {
+      "id": "botania:coat_of_arms_argentinian",
+      "required": false
+    },
+    {
+      "id": "botania:coat_of_arms_bolivian",
+      "required": false
+    },
+    {
+      "id": "botania:coat_of_arms_brazilian",
+      "required": false
+    },
+    {
+      "id": "botania:coat_of_arms_colombian",
+      "required": false
+    },
+    {
+      "id": "botania:coat_of_arms_costa_rican",
+      "required": false
+    },
+    {
+      "id": "botania:coat_of_arms_cuban",
+      "required": false
+    },
+    {
+      "id": "botania:coat_of_arms_dominican",
+      "required": false
+    },
+    {
+      "id": "botania:coat_of_arms_ecuadorian",
+      "required": false
+    },
+    {
+      "id": "botania:coat_of_arms_salvadoran",
+      "required": false
+    },
+    {
+      "id": "botania:coat_of_arms_guatemalan",
+      "required": false
+    },
+    {
+      "id": "botania:coat_of_arms_honduran",
+      "required": false
+    },
+    {
+      "id": "botania:coat_of_arms_mexican",
+      "required": false
+    },
+    {
+      "id": "botania:coat_of_arms_nicaraguan",
+      "required": false
+    },
+    {
+      "id": "botania:coat_of_arms_panamanian",
+      "required": false
+    },
+    {
+      "id": "botania:coat_of_arms_paraguayan",
+      "required": false
+    },
+    {
+      "id": "botania:coat_of_arms_peruvian",
+      "required": false
+    },
+    {
+      "id": "botania:coat_of_arms_puerto_rican",
+      "required": false
+    },
+    {
+      "id": "botania:coat_of_arms_uruguayan",
+      "required": false
+    },
+    {
+      "id": "botania:coat_of_arms_venezuelan",
+      "required": false
+    },
+    {
+      "id": "botania:coat_of_arms_haitian",
+      "required": false
+    },
+    {
+      "id": "botania:coat_of_arms_equatorial_guinean",
+      "required": false
     }
   ]
 }

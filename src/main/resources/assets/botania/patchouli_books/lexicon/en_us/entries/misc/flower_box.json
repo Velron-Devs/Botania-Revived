@@ -1,0 +1,17 @@
+{
+  "name": "botania.entry.flowerBox",
+  "category": "botania:misc",
+  "icon": "botania:flower_box",
+  "advancement": "botania:main/mana_pool_pickup_lexicon",
+  "pages": [
+    {
+      "type": "text",
+      "text": "botania.page.flowerBox0"
+    },
+    {
+      "type": "crafting",
+      "text": "botania.page.flowerBox_crafting",
+      "recipe": "botania:flower_box"
+    }
+  ]
+}

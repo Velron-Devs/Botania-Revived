@@ -36,6 +36,15 @@
     },
     {
       "item": "minecraft:wither_rose"
+    },
+    {
+      "item": "botania:rune_light"
+    },
+    {
+      "item": "botania:rune_shadow"
+    },
+    {
+      "item": "botania:rune_storm"
     }
   ],
   "output": {

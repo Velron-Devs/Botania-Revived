@@ -33,11 +33,11 @@ public class ItemTagProvider extends ItemTagsProvider {
 
 	@Override
 	protected void addTags(HolderLookup.Provider provider) {
-		this.tag(ItemTags.AXES).add(manasteelAxe, elementiumAxe, terraAxe);
+		this.tag(ItemTags.AXES).add(manasteelAxe, elementiumAxe, terraAxe, gaiaTerraAxe);
 		this.tag(ItemTags.HOES).add(manasteelHoe, elementiumHoe);
-		this.tag(ItemTags.PICKAXES).add(manasteelPick, elementiumPick, terraPick, glassPick);
+		this.tag(ItemTags.PICKAXES).add(manasteelPick, elementiumPick, terraPick, gaiaTerraPick, glassPick);
 		this.tag(ItemTags.SHOVELS).add(manasteelShovel, elementiumShovel);
-		this.tag(ItemTags.SWORDS).add(manasteelSword, elementiumSword, terraSword, thunderSword, starSword);
+		this.tag(ItemTags.SWORDS).add(manasteelSword, elementiumSword, terraSword, gaiaTerraSword, thunderSword, starSword);
 		this.tag(ItemTags.HEAD_ARMOR).add(manasteelHelm, manaweaveHelm, elementiumHelm, terrasteelHelm);
 		this.tag(ItemTags.CHEST_ARMOR).add(manasteelChest, manaweaveChest, elementiumChest, terrasteelChest);
 		this.tag(ItemTags.LEG_ARMOR).add(manasteelLegs, manaweaveLegs, elementiumLegs, terrasteelLegs);
@@ -46,8 +46,8 @@ public class ItemTagProvider extends ItemTagsProvider {
 		this.tag(ItemTags.SWORD_ENCHANTABLE).add(enderDagger);
 		this.tag(ItemTags.SHARP_WEAPON_ENCHANTABLE).add(enderDagger);
 		this.tag(ItemTags.BOW_ENCHANTABLE).add(livingwoodBow, crystalBow);
-		this.tag(ItemTags.MINING_ENCHANTABLE).add(manasteelShears, elementiumShears);
-		this.tag(ItemTags.DURABILITY_ENCHANTABLE).add(livingwoodBow, crystalBow, manasteelShears, elementiumShears, enderDagger);
+		this.tag(ItemTags.MINING_ENCHANTABLE).add(manasteelShears, elementiumShears, terraShears, gaiaTerraShears);
+		this.tag(ItemTags.DURABILITY_ENCHANTABLE).add(livingwoodBow, crystalBow, manasteelShears, elementiumShears, terraShears, gaiaTerraShears, enderDagger);
 
 		this.copy(BlockTags.RAILS, ItemTags.RAILS);
 		this.copy(BlockTags.SLABS, ItemTags.SLABS);
@@ -60,6 +60,9 @@ public class ItemTagProvider extends ItemTagsProvider {
 		this.copy(BlockTags.WOODEN_FENCES, ItemTags.WOODEN_FENCES);
 		this.copy(BlockTags.WOODEN_DOORS, ItemTags.WOODEN_DOORS);
 		this.copy(BlockTags.DOORS, ItemTags.DOORS);
+		this.copy(BlockTags.WOODEN_TRAPDOORS, ItemTags.WOODEN_TRAPDOORS);
+		this.copy(BlockTags.WOODEN_BUTTONS, ItemTags.WOODEN_BUTTONS);
+		this.copy(BlockTags.WOODEN_PRESSURE_PLATES, ItemTags.WOODEN_PRESSURE_PLATES);
 		this.copy(BlockTags.STANDING_SIGNS, ItemTags.SIGNS);
 		this.copy(BlockTags.CEILING_HANGING_SIGNS, ItemTags.HANGING_SIGNS);
 
@@ -97,7 +100,7 @@ public class ItemTagProvider extends ItemTagsProvider {
 		this.tag(ItemTags.PIGLIN_LOVED).add(BotaniaBlocks.alchemyCatalyst.asItem(), divaCharm,
 				BotaniaBlocks.hourglass.asItem(), BotaniaBlocks.manaPylon.asItem(), monocle);
 		this.tag(Tags.Items.MUSIC_DISCS).add(recordGaia1, recordGaia2);
-		this.tag(ItemTags.CLUSTER_MAX_HARVESTABLES).add(manasteelPick, elementiumPick, terraPick, glassPick);
+		this.tag(ItemTags.CLUSTER_MAX_HARVESTABLES).add(manasteelPick, elementiumPick, terraPick, gaiaTerraPick, glassPick);
 		this.tag(ItemTags.LECTERN_BOOKS).add(lexicon);
 		this.tag(ItemTags.BOOKSHELF_BOOKS).add(lexicon);
 
@@ -144,7 +147,7 @@ public class ItemTagProvider extends ItemTagsProvider {
 				runeSpring, runeSummer, runeAutumn, runeWinter,
 				runeMana, runeLust, runeGluttony, runeGreed,
 				runeSloth, runeWrath, runeEnvy, runePride,
-				runeDeception
+				runeDeception, runeLight, runeShadow, runeStorm
 		);
 
 		TagAppender<Item> allPetals = this.tag(BotaniaTags.Items.PETALS);
@@ -231,6 +234,7 @@ public class ItemTagProvider extends ItemTagsProvider {
 				terraAxe,
 				terraPick,
 				terraSword,
+				terraShears, gaiaTerraSword, gaiaTerraPick, gaiaTerraAxe, gaiaTerraShears,
 				terraformRod,
 				terrasteelBoots,
 				terrasteelChest,

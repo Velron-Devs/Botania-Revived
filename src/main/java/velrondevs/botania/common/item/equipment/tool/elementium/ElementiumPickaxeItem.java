@@ -17,7 +17,7 @@ public class ElementiumPickaxeItem extends ManasteelPickaxeItem {
 
 	public static boolean shouldFilterOut(Entity e, ItemStack tool, ItemStack drop) {
 		if (!tool.isEmpty() && (tool.is(BotaniaItems.elementiumPick)
-				|| tool.is(BotaniaItems.terraPick) && TerraShattererItem.isTipped(tool))) {
+				|| tool.getItem() instanceof TerraShattererItem && TerraShattererItem.isTipped(tool))) {
 			return !drop.isEmpty() && (isDisposable(drop) || isSemiDisposable(drop) && !e.isShiftKeyDown());
 		}
 		return false;

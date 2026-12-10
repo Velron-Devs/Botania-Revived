@@ -43,6 +43,7 @@ import velrondevs.botania.common.item.EnderHandItem;
 import velrondevs.botania.common.item.ExtrapolatedBucketItem;
 import velrondevs.botania.common.item.FlowerPouchItem;
 import velrondevs.botania.common.item.PetalPouchItem;
+import velrondevs.botania.common.item.RunePouchItem;
 import velrondevs.botania.common.item.FloralFertilizerItem;
 import velrondevs.botania.common.item.FloralObedienceStickItem;
 import velrondevs.botania.common.item.GrassSeedsItem;
@@ -287,7 +288,7 @@ public final class BotaniaCreativeSections {
 				|| item instanceof ThornChakramItem || item instanceof HornItem || item instanceof LivingwoodSlingshotItem
 				|| item instanceof ExtrapolatedBucketItem || item instanceof LifeAggregatorItem || item instanceof EnderHandItem
 				|| item instanceof AssemblyHaloItem || item instanceof ManufactoryHaloItem || item instanceof SpellbindingClothItem
-				|| item instanceof FlowerPouchItem || item instanceof PetalPouchItem || item instanceof BlackHoleTalismanItem || item instanceof StoneOfTemperanceItem
+				|| item instanceof FlowerPouchItem || item instanceof PetalPouchItem || item instanceof RunePouchItem ||item instanceof BlackHoleTalismanItem || item instanceof StoneOfTemperanceItem
 				|| item instanceof AstrolabeItem || item instanceof WorldshaperssSextantItem || item instanceof CacophoniumItem
 				|| item instanceof LaputaShardItem) {
 			return GEAR;

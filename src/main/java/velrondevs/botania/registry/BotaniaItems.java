@@ -1,6 +1,10 @@
 package velrondevs.botania.registry;
 
 import velrondevs.botania.Botania;
+import velrondevs.botania.common.item.equipment.tool.terrasteel.TerrasteelShearsItem;
+import velrondevs.botania.common.item.equipment.tool.terrasteel.GaiaTerraTruncatorItem;
+import velrondevs.botania.common.item.equipment.tool.terrasteel.GaiaTerraShattererItem;
+import velrondevs.botania.common.item.equipment.tool.terrasteel.GaiaTerraBladeItem;
 import velrondevs.botania.event.BotaniaEvents;
 
 import net.minecraft.ChatFormatting;
@@ -22,6 +26,8 @@ import velrondevs.botania.api.mana.spark.SparkUpgradeType;
 import velrondevs.botania.api.state.enums.CraftyCratePattern;
 import velrondevs.botania.client.gui.bag.FlowerPouchContainer;
 import velrondevs.botania.client.gui.bag.PetalPouchContainer;
+import velrondevs.botania.client.gui.bag.RuneBoxContainer;
+import velrondevs.botania.client.gui.bag.RunePouchContainer;
 import velrondevs.botania.client.gui.box.BaubleBoxContainer;
 import velrondevs.botania.common.crafting.recipe.*;
 import velrondevs.botania.common.item.AncientWillItem;
@@ -42,6 +48,7 @@ import velrondevs.botania.common.item.FloralFertilizerItem;
 import velrondevs.botania.common.item.FloralObedienceStickItem;
 import velrondevs.botania.common.item.FlowerPouchItem;
 import velrondevs.botania.common.item.PetalPouchItem;
+import velrondevs.botania.common.item.RunePouchItem;
 import velrondevs.botania.common.item.GrassSeedsItem;
 import velrondevs.botania.common.item.HornItem;
 import velrondevs.botania.common.item.LaputaShardItem;
@@ -213,6 +220,9 @@ public final class BotaniaItems {
 	public static final Item runeEnvy = new RuneItem(defaultBuilder());
 	public static final Item runePride = new RuneItem(defaultBuilder());
 	public static final Item runeDeception = new RuneItem(defaultBuilder());
+	public static final Item runeLight = new RuneItem(defaultBuilder());
+	public static final Item runeShadow = new RuneItem(defaultBuilder());
+	public static final Item runeStorm = new RuneItem(defaultBuilder());
 
 	public static final Item grassSeeds = make(prefix(LibItemNames.GRASS_SEEDS), new GrassSeedsItem(FloatingFlower.IslandType.GRASS, defaultBuilder()));
 	public static final Item podzolSeeds = make(prefix(LibItemNames.PODZOL_SEEDS), new GrassSeedsItem(FloatingFlower.IslandType.PODZOL, defaultBuilder()));
@@ -265,6 +275,11 @@ public final class BotaniaItems {
 	public static final Item terraPick = make(prefix(LibItemNames.TERRA_PICK), new TerraShattererItem(unstackableCustomDamage().fireResistant().rarity(Rarity.UNCOMMON)));
 	public static final Item terraAxe = make(prefix(LibItemNames.TERRA_AXE), new TerraTruncatorItem(unstackableCustomDamage().fireResistant().rarity(Rarity.UNCOMMON)));
 	public static final Item terraSword = make(prefix(LibItemNames.TERRA_SWORD), new TerraBladeItem(unstackableCustomDamage().fireResistant().rarity(Rarity.UNCOMMON)));
+	public static final Item terraShears = make(prefix(LibItemNames.TERRASTEEL_SHEARS), new TerrasteelShearsItem(unstackableCustomDamage().durability(1000).fireResistant().rarity(Rarity.UNCOMMON), 16, 4));
+	public static final Item gaiaTerraSword = make(prefix(LibItemNames.GAIA_TERRA_SWORD), new GaiaTerraBladeItem(unstackableCustomDamage().fireResistant().rarity(Rarity.RARE)));
+	public static final Item gaiaTerraPick = make(prefix(LibItemNames.GAIA_TERRA_PICK), new GaiaTerraShattererItem(unstackableCustomDamage().fireResistant().rarity(Rarity.RARE)));
+	public static final Item gaiaTerraAxe = make(prefix(LibItemNames.GAIA_TERRA_AXE), new GaiaTerraTruncatorItem(unstackableCustomDamage().fireResistant().rarity(Rarity.RARE)));
+	public static final Item gaiaTerraShears = make(prefix(LibItemNames.GAIA_TERRA_SHEARS), new TerrasteelShearsItem(unstackableCustomDamage().durability(3000).fireResistant().rarity(Rarity.RARE), 32, Integer.MAX_VALUE));
 	public static final Item starSword = make(prefix(LibItemNames.STAR_SWORD), new StarcallerItem(unstackableCustomDamage().rarity(Rarity.UNCOMMON)));
 	public static final Item thunderSword = make(prefix(LibItemNames.THUNDER_SWORD), new ThundercallerItem(unstackableCustomDamage().rarity(Rarity.UNCOMMON)));
 	public static final Item manaweaveHelm = make(prefix(LibItemNames.MANAWEAVE_HELM), new ManaweaveHelmItem(unstackableCustomDamage()));
@@ -295,6 +310,7 @@ public final class BotaniaItems {
 	public static final Item spellCloth = make(prefix(LibItemNames.SPELL_CLOTH), new SpellbindingClothItem(XplatAbstractions.INSTANCE.noRepairOnForge(unstackable().durability(35))));
 	public static final Item flowerBag = make(prefix(LibItemNames.FLOWER_BAG), new FlowerPouchItem(unstackable()));
 	public static final Item petalPouch = make(prefix(LibItemNames.PETAL_POUCH), new PetalPouchItem(unstackable()));
+	public static final Item runePouch = make(prefix(LibItemNames.RUNE_POUCH), new RunePouchItem(unstackable()));
 	public static final Item blackHoleTalisman = make(prefix(LibItemNames.BLACK_HOLE_TALISMAN), new BlackHoleTalismanItem(unstackable()));
 	public static final Item temperanceStone = make(prefix(LibItemNames.TEMPERANCE_STONE), new StoneOfTemperanceItem(unstackable()));
 	public static final Item waterBowl = make(prefix(LibItemNames.WATER_BOWL), new WaterBowlItem(unstackable().craftRemainder(Items.BOWL)));
@@ -432,6 +448,10 @@ public final class BotaniaItems {
 	public static final MenuType<BaubleBoxContainer> BAUBLE_BOX_CONTAINER = XplatAbstractions.INSTANCE.createMenuType(BaubleBoxContainer::fromNetwork);
 	public static final MenuType<FlowerPouchContainer> FLOWER_BAG_CONTAINER = XplatAbstractions.INSTANCE.createMenuType(FlowerPouchContainer::fromNetwork);
 	public static final MenuType<PetalPouchContainer> PETAL_POUCH_CONTAINER = XplatAbstractions.INSTANCE.createMenuType(PetalPouchContainer::fromNetwork);
+	public static final MenuType<RuneBoxContainer> RUNE_BOX_CONTAINER = XplatAbstractions.INSTANCE.createMenuType(RuneBoxContainer::fromNetwork);
+	public static final MenuType<RuneBoxContainer> FLOWER_BOX_CONTAINER = XplatAbstractions.INSTANCE.createMenuType(RuneBoxContainer::flowerBoxFromNetwork);
+	public static final MenuType<RuneBoxContainer> PETAL_BOX_CONTAINER = XplatAbstractions.INSTANCE.createMenuType(RuneBoxContainer::petalBoxFromNetwork);
+	public static final MenuType<RunePouchContainer> RUNE_POUCH_CONTAINER = XplatAbstractions.INSTANCE.createMenuType(RunePouchContainer::fromNetwork);
 
 	private static <T extends Item> T make(ResourceLocation id, T item) {
 		var old = ALL.put(id, item);
@@ -483,6 +503,10 @@ public final class BotaniaItems {
 		consumer.accept(BAUBLE_BOX_CONTAINER, prefix(LibItemNames.BAUBLE_BOX));
 		consumer.accept(FLOWER_BAG_CONTAINER, prefix(LibItemNames.FLOWER_BAG));
 		consumer.accept(PETAL_POUCH_CONTAINER, prefix(LibItemNames.PETAL_POUCH));
+		consumer.accept(RUNE_BOX_CONTAINER, prefix("rune_box"));
+		consumer.accept(FLOWER_BOX_CONTAINER, prefix("flower_box"));
+		consumer.accept(PETAL_BOX_CONTAINER, prefix("petal_box"));
+		consumer.accept(RUNE_POUCH_CONTAINER, prefix(LibItemNames.RUNE_POUCH));
 	}
 
 	public static void registerRecipeSerializers(BiConsumer<RecipeSerializer<?>, ResourceLocation> r) {

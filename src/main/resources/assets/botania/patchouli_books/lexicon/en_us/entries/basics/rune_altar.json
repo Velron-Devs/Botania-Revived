@@ -120,6 +120,21 @@
       "type": "botania:runic_altar",
       "text": "botania.page.runeAltar23",
       "recipe": "botania:runic_altar/deception"
+    },
+    {
+      "type": "botania:runic_altar",
+      "text": "botania.page.runeAltarLight",
+      "recipe": "botania:runic_altar/light"
+    },
+    {
+      "type": "botania:runic_altar",
+      "text": "botania.page.runeAltarShadow",
+      "recipe": "botania:runic_altar/shadow"
+    },
+    {
+      "type": "botania:runic_altar",
+      "text": "botania.page.runeAltarStorm",
+      "recipe": "botania:runic_altar/storm"
     }
   ]
 }

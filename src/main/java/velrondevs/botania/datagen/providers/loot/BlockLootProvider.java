@@ -103,6 +103,9 @@ public class BlockLootProvider implements LootTableSubProvider {
 		functionTable.put(BotaniaBlocks.root, BlockLootProvider::genRoot);
 		functionTable.put(BotaniaBlocks.solidVines, BlockLootProvider::genSolidVine);
 		functionTable.put(BotaniaBlocks.tinyPotato, BlockLootProvider::genTinyPotato);
+		functionTable.put(BotaniaBlocks.runeBox, BlockLootProvider::genItemBox);
+		functionTable.put(BotaniaBlocks.flowerBox, BlockLootProvider::genItemBox);
+		functionTable.put(BotaniaBlocks.petalBox, BlockLootProvider::genItemBox);
 
 		functionTable.put(BotaniaFlowerBlocks.gourmaryllis, BlockLootProvider::genCopyBlockEntityData);
 		functionTable.put(BotaniaFlowerBlocks.gourmaryllisFloating, BlockLootProvider::genCopyBlockEntityData);
@@ -157,6 +160,16 @@ public class BlockLootProvider implements LootTableSubProvider {
 		LootPoolEntryContainer.Builder<?> silk = LootItem.lootTableItem(b)
 				.when(silkTouch);
 		return LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(silk));
+	}
+
+	// The contents stay inside the item, like a shulker box
+	protected static LootTable.Builder genItemBox(Block b) {
+		LootPoolEntryContainer.Builder<?> entry = LootItem.lootTableItem(b)
+				.apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
+						.include(DataComponents.CONTAINER));
+		LootPool.Builder pool = LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(entry)
+				.when(ExplosionCondition.survivesExplosion());
+		return LootTable.lootTable().withPool(pool);
 	}
 
 	protected static LootTable.Builder genTinyPotato(Block b) {

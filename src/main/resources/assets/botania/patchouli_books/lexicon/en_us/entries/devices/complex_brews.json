@@ -49,6 +49,24 @@
       "text": "botania.page.complexBrews7a",
       "flavor": "botania.page.complexBrews7b",
       "recipe": "botania:brew/clear"
+    },
+    {
+      "type": "botania:brew",
+      "text": "botania.page.complexBrews8a",
+      "flavor": "botania.page.complexBrews8b",
+      "recipe": "botania:brew/shadows"
+    },
+    {
+      "type": "botania:brew",
+      "text": "botania.page.complexBrews9a",
+      "flavor": "botania.page.complexBrews9b",
+      "recipe": "botania:brew/vigor"
+    },
+    {
+      "type": "botania:brew",
+      "text": "botania.page.complexBrews10a",
+      "flavor": "botania.page.complexBrews10b",
+      "recipe": "botania:brew/leaping"
     }
   ]
 }

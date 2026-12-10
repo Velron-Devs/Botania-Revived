@@ -18,6 +18,9 @@
     },
     {
       "item": "botania:rune_gluttony"
+    },
+    {
+      "item": "botania:rune_light"
     }
   ],
   "output": {

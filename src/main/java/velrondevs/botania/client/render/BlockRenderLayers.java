@@ -30,6 +30,10 @@ public final class BlockRenderLayers {
 		consumer.accept(BotaniaBlocks.mossyAltar, RenderType.cutout());
 		consumer.accept(BotaniaBlocks.livingwoodDoor, RenderType.cutout());
 		consumer.accept(BotaniaBlocks.dreamwoodDoor, RenderType.cutout());
+		consumer.accept(BotaniaBlocks.shimmerwoodDoor, RenderType.cutout());
+		consumer.accept(BotaniaBlocks.livingwoodTrapdoor, RenderType.cutout());
+		consumer.accept(BotaniaBlocks.dreamwoodTrapdoor, RenderType.cutout());
+		consumer.accept(BotaniaBlocks.shimmerwoodTrapdoor, RenderType.cutout());
 		consumer.accept(BotaniaBlocks.blackstoneAltar, RenderType.cutout());
 		consumer.accept(BotaniaBlocks.netherBrickAltar, RenderType.cutout());
 		consumer.accept(BotaniaBlocks.redNetherBrickAltar, RenderType.cutout());

@@ -1,6 +1,7 @@
 package velrondevs.botania.common.item.equipment.tool.terrasteel;
 
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.item.Tier;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
@@ -38,6 +39,23 @@ public class TerraBladeItem extends ManasteelSwordItem implements LensEffectItem
 		super(BotaniaAPI.instance().getTerrasteelItemTier(), props);
 	}
 
+	protected TerraBladeItem(Tier tier, Properties props) {
+		super(tier, props);
+	}
+
+	/** Mana carried by the beam, every hit takes a third of the base amount. */
+	protected int burstMana() {
+		return MANA_PER_DAMAGE;
+	}
+
+	protected float burstDamage() {
+		return 4F + getTier().getAttackDamageBonus();
+	}
+
+	protected boolean burstPierces() {
+		return false;
+	}
+
 	public static void leftClick(ItemStack stack) {
 		if (!stack.isEmpty() && stack.getItem() instanceof TerraBladeItem) {
 			ClientXplatAbstractions.INSTANCE.sendToServer(LeftClickPacket.INSTANCE);
@@ -58,7 +76,7 @@ public class TerraBladeItem extends ManasteelSwordItem implements LensEffectItem
 	public static void trySpawnBurst(Player player, float attackStrength) {
 		if (!player.isSpectator()
 				&& !player.getMainHandItem().isEmpty()
-				&& player.getMainHandItem().is(BotaniaItems.terraSword)
+				&& player.getMainHandItem().getItem() instanceof TerraBladeItem
 				&& attackStrength == 1) {
 			ManaBurstEntity burst = getBurst(player, player.getMainHandItem());
 			player.level().addFreshEntity(burst);
@@ -78,8 +96,9 @@ public class TerraBladeItem extends ManasteelSwordItem implements LensEffectItem
 		float motionModifier = 7F;
 
 		burst.setColor(0x20FF20);
-		burst.setMana(MANA_PER_DAMAGE);
-		burst.setStartingMana(MANA_PER_DAMAGE);
+		int beamMana = stack.getItem() instanceof TerraBladeItem blade ? blade.burstMana() : MANA_PER_DAMAGE;
+		burst.setMana(beamMana);
+		burst.setStartingMana(beamMana);
 		burst.setMinManaLoss(40);
 		burst.setManaLossPerTick(4F);
 		burst.setGravity(0F);
@@ -115,7 +134,7 @@ public class TerraBladeItem extends ManasteelSwordItem implements LensEffectItem
 				int mana = burst.getMana();
 				if (mana >= cost) {
 					burst.setMana(mana - cost);
-					float damage = 4F + BotaniaAPI.instance().getTerrasteelItemTier().getAttackDamageBonus();
+					float damage = burstDamage();
 					if (!burst.isFake() && !entity.level().isClientSide) {
 						DamageSource source = living.damageSources().magic();
 						if (thrower instanceof Player player) {
@@ -124,8 +143,10 @@ public class TerraBladeItem extends ManasteelSwordItem implements LensEffectItem
 							source = livingEntity.damageSources().mobAttack(livingEntity);
 						}
 						living.hurt(source, damage);
-						entity.discard();
-						break;
+						if (!burstPierces()) {
+							entity.discard();
+							break;
+						}
 					}
 				}
 			}

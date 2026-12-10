@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "botania:module_enabled",
+      "module": "botania_extras"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "botania:coat_of_arms",
+  "key": {
+    "B": {
+      "item": "botania:blue_iridescent_leaves"
+    },
+    "I": {
+      "item": "botania:lime_iridescent_leaves"
+    },
+    "S": {
+      "item": "botania:mana_string"
+    },
+    "W": {
+      "item": "botania:white_iridescent_leaves"
+    }
+  },
+  "pattern": [
+    "BBB",
+    "WSI",
+    "BBB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "botania:coat_of_arms_salvadoran"
+  }
+}

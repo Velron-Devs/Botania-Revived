@@ -1,5 +1,6 @@
 package velrondevs.botania.datagen.providers.recipes;
 
+import com.mojang.authlib.properties.Property;
 import com.mojang.authlib.properties.PropertyMap;
 
 import net.minecraft.core.HolderLookup;
@@ -24,6 +25,7 @@ import velrondevs.botania.registry.BotaniaItems;
 
 import java.util.Arrays;
 import java.util.Optional;
+import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
 import static velrondevs.botania.common.lib.ResourceLocationHelper.prefix;
@@ -87,12 +89,12 @@ public class PetalApothecaryProvider extends BotaniaRecipeProvider {
 
 		make(consumer, BotaniaFlowerBlocks.endoflame, brown, brown, red, lightGray);
 		make(consumer, BotaniaFlowerBlocks.hydroangeas, blue, blue, cyan, cyan);
-		make(consumer, BotaniaFlowerBlocks.thermalily, red, orange, orange, runeEarth, runeFire);
+		make(consumer, BotaniaFlowerBlocks.thermalily, red, orange, orange, runeEarth, runeFire, Ingredient.of(BotaniaItems.runeStorm));
 		make(consumer, BotaniaFlowerBlocks.rosaArcana, pink, pink, purple, purple, lime, runeMana);
-		make(consumer, BotaniaFlowerBlocks.munchdew, lime, lime, red, red, green, runeGluttony);
+		make(consumer, BotaniaFlowerBlocks.munchdew, lime, lime, red, red, green, runeGluttony, Ingredient.of(BotaniaItems.runeLight));
 		make(consumer, BotaniaFlowerBlocks.entropinnyum, red, red, gray, gray, white, white, runeWrath, runeFire);
 		make(consumer, BotaniaFlowerBlocks.kekimurus, white, white, orange, orange, brown, brown, runeGluttony, pixieDust);
-		make(consumer, BotaniaFlowerBlocks.gourmaryllis, lightGray, lightGray, yellow, yellow, red, runeFire, runeSummer);
+		make(consumer, BotaniaFlowerBlocks.gourmaryllis, lightGray, lightGray, yellow, yellow, red, runeFire, runeSummer, Ingredient.of(BotaniaItems.runeShadow));
 		make(consumer, BotaniaFlowerBlocks.narslimmus, lime, lime, green, green, black, runeSummer, runeWater);
 		make(consumer, BotaniaFlowerBlocks.spectrolus, red, red, green, green, blue, blue, white, white, runeWinter, runeAir, pixieDust);
 		make(consumer, BotaniaFlowerBlocks.rafflowsia, purple, purple, green, green, black, runeEarth, runePride, pixieDust);
@@ -135,8 +137,14 @@ public class PetalApothecaryProvider extends BotaniaRecipeProvider {
 		make(consumer, BotaniaBlocks.motifDaybloom, yellow, yellow, orange, lightBlue);
 		make(consumer, BotaniaBlocks.motifNightshade, black, black, purple, gray);
 
+		// A name-only profile is looked up while the recipe loads, which can fail with "No executor"
+		PropertyMap properties = new PropertyMap();
+		properties.put("textures", new Property("textures",
+				"ewogICJ0aW1lc3RhbXAiIDogMTc5NjkzMDM0NzY1MiwKICAicHJvZmlsZUlkIiA6ICI4YzgyNmYzNDExM2I0MjM4YTE3MzQ0NjM5YzUzYjZlNiIsCiAgInByb2ZpbGVOYW1lIiA6ICJWYXpraWkiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjNlYjc5MzkxNDVmOWQ5ZDczMWNlNTY4NjU3MDBlYTFiNGY2ODEwZmFmYTY4NmM0ODY2MzRjNzc5YTNmNjMyOCIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9LAogICAgIkNBUEUiIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzIzNDBjMGUwM2RkMjRhMTFiMTVhOGIzM2MyYTdlOWUzMmFiYjIwNTFiMjQ4MWQwYmE3ZGVmZDYzNWNhN2E5MzMiCiAgICB9CiAgfQp9",
+				"k3bkjFBSAFwur8MVXPF87HJHXRbFyMRYAlDi5wS9UXN7GFMzyqMSOFvUO7e2ozVWlFLI6xN7g5WdJp7xwcv7+Z+mqM7o3CAbExcLvYZ6lyPSAj/f3n5FRfmtSuSeEm0Uarc3qfR5Ou3XECzUdphdJEjAZFBYixCaPYXx7gEOx9DJBi8csZOuyPf/Xhr7+9Qodtnzm90pxpz3SGw7bdOZ0IC1cmJPnP61vKNyJahdJ6jNatcMgJOI1fExRnx6d33lZZ7xLzTOEsvBT1tVHj7JnwFWrU/c+pAMQkQM1dbRi5KG5sfGyHOYKsb//74F6Cz6k1mW1LhKDqGjnopHqiSIpitZ/lcgvXd2ZR84i1JrTn7Wyixctx2MRtXLThyqeBfSwQi5xVYMI6gjuNiHIYS1W3x5blFz/AWTRxaQ5UVOp9Agkkyfxkezu4wOo/urDGBS1wUtFbEyV0wYt3ougGcwHoUMDDKV57Z/jAO9+Ydoy+IqkM03CzY6Y2QaS9UaHwQ47g6DzfsOravgQ61BG+1VfYZ8fP+vppPpE+gj3Kpo5zZOKGsahiKZOiXwNnrfj6e8cg3C2dYfk1q5knc8H36b55B7vuOGu8Yn7gEpOVImmB/7Do+RUjP1fCWJSnWP1g9FrCKNAyA6Qs5jcFC2mELtSYWyeGUM14N8y8iBxSY3MTw="));
 		ItemStack stack = new ItemStack(Items.PLAYER_HEAD);
-		stack.set(DataComponents.PROFILE, new ResolvableProfile(Optional.of("Vazkii"), Optional.empty(), new PropertyMap()));
+		stack.set(DataComponents.PROFILE, new ResolvableProfile(Optional.of("Vazkii"),
+				Optional.of(UUID.fromString("8c826f34-113b-4238-a173-44639c53b6e6")), properties));
 		Ingredient[] inputs = new Ingredient[16];
 		Arrays.fill(inputs, pink);
 		consumer.accept(idFor(prefix("vazkii_head")), new PetalsRecipe(stack, DEFAULT_REAGENT, inputs), null);
@@ -147,7 +155,7 @@ public class PetalApothecaryProvider extends BotaniaRecipeProvider {
 	}
 
 	private static Ingredient[] witherManaRoseInputs(Ingredient black) {
-		Ingredient[] inputs = new Ingredient[WITHER_MANA_ROSE_BLACK_PETALS + WITHER_MANA_ROSE_NETHER_STARS + WITHER_MANA_ROSE_WITHER_ROSES];
+		Ingredient[] inputs = new Ingredient[WITHER_MANA_ROSE_BLACK_PETALS + WITHER_MANA_ROSE_NETHER_STARS + WITHER_MANA_ROSE_WITHER_ROSES + 3];
 		int i = 0;
 		for (int n = 0; n < WITHER_MANA_ROSE_BLACK_PETALS; n++) {
 			inputs[i++] = black;
@@ -158,6 +166,9 @@ public class PetalApothecaryProvider extends BotaniaRecipeProvider {
 		for (int n = 0; n < WITHER_MANA_ROSE_WITHER_ROSES; n++) {
 			inputs[i++] = Ingredient.of(Items.WITHER_ROSE);
 		}
+		inputs[i++] = Ingredient.of(BotaniaItems.runeLight);
+		inputs[i++] = Ingredient.of(BotaniaItems.runeShadow);
+		inputs[i++] = Ingredient.of(BotaniaItems.runeStorm);
 		return inputs;
 	}
 

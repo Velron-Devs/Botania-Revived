@@ -28,6 +28,11 @@
       "type": "crafting",
       "text": "botania.page.terraPick5",
       "recipe": "botania:terra_pick"
+    },
+    {
+      "type": "crafting",
+      "text": "botania.page.gaiaTerraPick",
+      "recipe": "botania:gaia_terra_pick"
     }
   ]
 }

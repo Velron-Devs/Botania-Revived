@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "botania:module_enabled",
+      "module": "botania_extras"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "botania:coat_of_arms",
+  "key": {
+    "C": {
+      "item": "botania:cyan_iridescent_leaves"
+    },
+    "S": {
+      "item": "botania:mana_string"
+    },
+    "W": {
+      "item": "botania:white_iridescent_leaves"
+    }
+  },
+  "pattern": [
+    "CCC",
+    "WSW",
+    "CCC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "botania:coat_of_arms_honduran"
+  }
+}

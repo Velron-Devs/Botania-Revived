@@ -53,7 +53,20 @@
   "output": {
     "components": {
       "minecraft:profile": {
-        "name": "Vazkii"
+        "id": [
+          -1937608908,
+          289096248,
+          -1586281373,
+          -1672235290
+        ],
+        "name": "Vazkii",
+        "properties": [
+          {
+            "name": "textures",
+            "signature": "k3bkjFBSAFwur8MVXPF87HJHXRbFyMRYAlDi5wS9UXN7GFMzyqMSOFvUO7e2ozVWlFLI6xN7g5WdJp7xwcv7+Z+mqM7o3CAbExcLvYZ6lyPSAj/f3n5FRfmtSuSeEm0Uarc3qfR5Ou3XECzUdphdJEjAZFBYixCaPYXx7gEOx9DJBi8csZOuyPf/Xhr7+9Qodtnzm90pxpz3SGw7bdOZ0IC1cmJPnP61vKNyJahdJ6jNatcMgJOI1fExRnx6d33lZZ7xLzTOEsvBT1tVHj7JnwFWrU/c+pAMQkQM1dbRi5KG5sfGyHOYKsb//74F6Cz6k1mW1LhKDqGjnopHqiSIpitZ/lcgvXd2ZR84i1JrTn7Wyixctx2MRtXLThyqeBfSwQi5xVYMI6gjuNiHIYS1W3x5blFz/AWTRxaQ5UVOp9Agkkyfxkezu4wOo/urDGBS1wUtFbEyV0wYt3ougGcwHoUMDDKV57Z/jAO9+Ydoy+IqkM03CzY6Y2QaS9UaHwQ47g6DzfsOravgQ61BG+1VfYZ8fP+vppPpE+gj3Kpo5zZOKGsahiKZOiXwNnrfj6e8cg3C2dYfk1q5knc8H36b55B7vuOGu8Yn7gEpOVImmB/7Do+RUjP1fCWJSnWP1g9FrCKNAyA6Qs5jcFC2mELtSYWyeGUM14N8y8iBxSY3MTw=",
+            "value": "ewogICJ0aW1lc3RhbXAiIDogMTc5NjkzMDM0NzY1MiwKICAicHJvZmlsZUlkIiA6ICI4YzgyNmYzNDExM2I0MjM4YTE3MzQ0NjM5YzUzYjZlNiIsCiAgInByb2ZpbGVOYW1lIiA6ICJWYXpraWkiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjNlYjc5MzkxNDVmOWQ5ZDczMWNlNTY4NjU3MDBlYTFiNGY2ODEwZmFmYTY4NmM0ODY2MzRjNzc5YTNmNjMyOCIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9LAogICAgIkNBUEUiIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzIzNDBjMGUwM2RkMjRhMTFiMTVhOGIzM2MyYTdlOWUzMmFiYjIwNTFiMjQ4MWQwYmE3ZGVmZDYzNWNhN2E5MzMiCiAgICB9CiAgfQp9"
+          }
+        ]
       }
     },
     "count": 1,

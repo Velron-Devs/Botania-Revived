@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": {
+      "tag": "botania:petals"
+    },
+    "P": {
+      "item": "botania:livingwood_planks"
+    }
+  },
+  "pattern": [
+    "PFP",
+    "P P",
+    "PPP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "botania:petal_box"
+  }
+}

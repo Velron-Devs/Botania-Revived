@@ -1,6 +1,7 @@
 package velrondevs.botania.client.integration.jei;
 
 import net.minecraft.world.item.Item;
+
 import net.minecraft.world.item.ItemStack;
 
 import velrondevs.botania.common.helper.ItemNBTHelper;
@@ -40,6 +41,13 @@ public final class BotaniaSubtypes {
 		map.put(BotaniaItems.terraPick, (stack, recipe) -> {
 			if (recipe) {
 				return String.valueOf(TerraShattererItem.isTipped(stack));
+			}
+			return String.valueOf(TerraShattererItem.getMana_(stack)) + TerraShattererItem.isTipped(stack);
+		});
+		map.put(BotaniaItems.gaiaTerraPick, (stack, recipe) -> {
+			// Every variant shares the one crafting recipe
+			if (recipe) {
+				return "";
 			}
 			return String.valueOf(TerraShattererItem.getMana_(stack)) + TerraShattererItem.isTipped(stack);
 		});

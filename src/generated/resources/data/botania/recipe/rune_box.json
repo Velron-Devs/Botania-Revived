@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "botania:livingwood_planks"
+    },
+    "R": {
+      "item": "botania:rune_mana"
+    }
+  },
+  "pattern": [
+    "PRP",
+    "P P",
+    "PPP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "botania:rune_box"
+  }
+}

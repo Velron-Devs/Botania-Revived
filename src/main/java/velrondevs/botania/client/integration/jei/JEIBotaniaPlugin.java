@@ -31,6 +31,7 @@ import org.apache.commons.lang3.ObjectUtils;
 import org.jetbrains.annotations.NotNull;
 
 import velrondevs.botania.api.recipe.*;
+import net.minecraft.network.chat.Component;
 import velrondevs.botania.client.core.handler.CorporeaInputHandler;
 import velrondevs.botania.client.gui.crafting.AssemblyHaloContainer;
 import velrondevs.botania.client.integration.jei.crafting.AncientWillRecipeWrapper;
@@ -107,6 +108,7 @@ public class JEIBotaniaPlugin implements IModPlugin {
 	@Override
 	public void registerRecipes(@NotNull IRecipeRegistration registry) {
 		registry.addRecipes(BreweryRecipeCategory.TYPE, sortRecipes(BotaniaRecipeTypes.BREW_TYPE, BY_ID));
+		registry.addIngredientInfo(new ItemStack(BotaniaItems.aesirRing), VanillaTypes.ITEM_STACK, Component.translatable("botania.page.aesirRing2"));
 		registry.addRecipes(PureDaisyRecipeCategory.TYPE, sortRecipes(BotaniaRecipeTypes.PURE_DAISY_TYPE, BY_ID));
 		registry.addRecipes(PetalApothecaryRecipeCategory.TYPE, sortRecipes(BotaniaRecipeTypes.PETAL_TYPE, BY_ID));
 		registry.addRecipes(ElvenTradeRecipeCategory.TYPE, sortRecipes(BotaniaRecipeTypes.ELVEN_TRADE_TYPE, BY_ID));

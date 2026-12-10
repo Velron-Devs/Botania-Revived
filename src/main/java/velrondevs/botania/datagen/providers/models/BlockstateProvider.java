@@ -256,6 +256,13 @@ public class BlockstateProvider implements DataProvider {
 				this.modelOutput));
 		remainingBlocks.remove(forestEye);
 
+		singleVariantBlockState(runeBox, prefix("block/rune_box"));
+		remainingBlocks.remove(runeBox);
+		singleVariantBlockState(flowerBox, prefix("block/flower_box"));
+		remainingBlocks.remove(flowerBox);
+		singleVariantBlockState(petalBox, prefix("block/petal_box"));
+		remainingBlocks.remove(petalBox);
+
 		var plateFile = getModelLocation(incensePlate);
 		this.blockstates.add(MultiVariantGenerator.multiVariant(incensePlate, Variant.variant().with(VariantProperties.MODEL, plateFile))
 				.with(BlockModelGeneratorsAccessor.horizontalDispatch()));
@@ -370,6 +377,8 @@ public class BlockstateProvider implements DataProvider {
 		fenceGateBlock(remainingBlocks, dreamwoodFenceGate, getBlockTexture(dreamwoodPlanks));
 		fenceBlock(remainingBlocks, livingwoodFence, getBlockTexture(livingwoodPlanks));
 		fenceGateBlock(remainingBlocks, livingwoodFenceGate, getBlockTexture(livingwoodPlanks));
+		fenceBlock(remainingBlocks, shimmerwoodFence, getBlockTexture(shimmerwoodPlanks));
+		fenceGateBlock(remainingBlocks, shimmerwoodFenceGate, getBlockTexture(shimmerwoodPlanks));
 
 		rotatedMirrored(remainingBlocks, livingrock, getBlockTexture(livingrock));
 
@@ -792,7 +801,7 @@ public class BlockstateProvider implements DataProvider {
 			wallBlock(new HashSet<>(), wallBlock, baseTexture);
 		});
 
-		takeAll(remainingBlocks, b -> b instanceof DoorBlock || b instanceof SignBlock || b instanceof WallSignBlock || b instanceof CeilingHangingSignBlock || b instanceof WallHangingSignBlock);
+		takeAll(remainingBlocks, b -> b instanceof TrapDoorBlock || b instanceof ButtonBlock || b instanceof PressurePlateBlock || b instanceof DoorBlock || b instanceof SignBlock || b instanceof WallSignBlock || b instanceof CeilingHangingSignBlock || b instanceof WallHangingSignBlock);
 
 		remainingBlocks.forEach(this::cubeAllNoRemove);
 	}

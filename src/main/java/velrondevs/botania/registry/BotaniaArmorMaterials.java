@@ -39,6 +39,8 @@ public final class BotaniaArmorMaterials {
 			() -> Ingredient.of(BotaniaItems.elementium));
 	public static final Tier TERRASTEEL_TIER = new SimpleTier(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 2300, 9, 4, 26,
 			() -> Ingredient.of(BotaniaItems.terrasteel));
+	public static final Tier GAIA_TIER = new SimpleTier(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 4600, 14, 8, 30,
+			() -> Ingredient.of(BotaniaItems.gaiaIngot));
 
 	public static int durabilityMultiplier(Holder<ArmorMaterial> material) {
 		if (material == MANASTEEL) {

@@ -1,6 +1,7 @@
 package velrondevs.botania.common.item.equipment.tool;
 
 import net.minecraft.core.BlockPos;
+import velrondevs.botania.registry.BotaniaArmorMaterials;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Vec3i;
 import net.minecraft.core.registries.Registries;
@@ -118,9 +119,12 @@ public final class ToolCommons {
 		if (material == BotaniaAPI.instance().getTerrasteelItemTier()) {
 			materialLevel = 20;
 		}
+		if (material == BotaniaArmorMaterials.GAIA_TIER) {
+			materialLevel = 30;
+		}
 
 		int modifier = 0;
-		if (stack.is(BotaniaItems.terraPick)) {
+		if (stack.getItem() instanceof TerraShattererItem) {
 			modifier = TerraShattererItem.getLevel(stack);
 		}
 

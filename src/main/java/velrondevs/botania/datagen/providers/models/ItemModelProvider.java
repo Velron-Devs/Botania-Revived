@@ -22,6 +22,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.PressurePlateBlock;
+import net.minecraft.world.level.block.ButtonBlock;
+import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.SignBlock;
 import net.minecraft.world.level.block.IronBarsBlock;
 import net.minecraft.world.level.block.WallBlock;
@@ -186,7 +189,7 @@ public class ItemModelProvider implements DataProvider {
 
 		takeAll(items, cobbleRod, dirtRod, diviningRod, elementiumAxe, elementiumPick, elementiumShovel, elementiumHoe, elementiumSword,
 				exchangeRod, fireRod, glassPick, gravityRod, manasteelAxe, manasteelPick, manasteelShears, manasteelShovel, manasteelHoe,
-				missileRod, obedienceStick, rainbowRod, smeltRod, starSword, terraSword, terraformRod, thunderSword, waterRod,
+				missileRod, obedienceStick, rainbowRod, smeltRod, starSword, terraSword, gaiaTerraSword, terraShears, gaiaTerraShears, terraformRod, thunderSword, waterRod,
 				kingKey, skyDirtRod).forEach(i -> ModelTemplates.FLAT_HANDHELD_ITEM.create(ModelLocationUtils.getModelLocation(i), TextureMapping.layer0(i), consumer));
 
 		takeAll(items, i -> true).forEach(i -> ModelTemplates.FLAT_ITEM.create(ModelLocationUtils.getModelLocation(i), TextureMapping.layer0(i), consumer));
@@ -306,6 +309,9 @@ public class ItemModelProvider implements DataProvider {
 		singleHandheldSuffixOverride(terraAxe, "_active", prefix("active"), 1.0, consumer);
 		items.remove(terraAxe);
 
+		singleHandheldSuffixOverride(gaiaTerraAxe, "_active", prefix("active"), 1.0, consumer);
+		items.remove(gaiaTerraAxe);
+
 		singleGeneratedSuffixOverride(autocraftingHalo, "_active", prefix("active"), 1.0, consumer);
 		items.remove(autocraftingHalo);
 
@@ -326,6 +332,24 @@ public class ItemModelProvider implements DataProvider {
 						.add(tippedEnabledModel, Pair.of(prefix("tipped"), 1.0), Pair.of(prefix("active"), 1.0)),
 				consumer);
 		items.remove(terraPick);
+
+		ResourceLocation gaiaEnabledModel = ModelLocationUtils.getModelLocation(gaiaTerraPick, "_active");
+		ModelTemplates.FLAT_HANDHELD_ITEM.create(gaiaEnabledModel, TextureMapping.layer0(gaiaEnabledModel), consumer);
+
+		ResourceLocation gaiaTippedModel = ModelLocationUtils.getModelLocation(gaiaTerraPick, "_tipped");
+		ModelTemplates.FLAT_HANDHELD_ITEM.create(gaiaTippedModel, TextureMapping.layer0(gaiaTippedModel), consumer);
+
+		ResourceLocation gaiaTippedEnabledModel = ModelLocationUtils.getModelLocation(gaiaTerraPick, "_tipped_active");
+		ModelTemplates.FLAT_HANDHELD_ITEM.create(gaiaTippedEnabledModel, TextureMapping.layer0(gaiaTippedEnabledModel), consumer);
+
+		HANDHELD_OVERRIDES.create(ModelLocationUtils.getModelLocation(gaiaTerraPick),
+				TextureMapping.layer0(gaiaTerraPick),
+				new OverrideHolder()
+						.add(gaiaEnabledModel, Pair.of(prefix("active"), 1.0))
+						.add(gaiaTippedModel, Pair.of(prefix("tipped"), 1.0))
+						.add(gaiaTippedEnabledModel, Pair.of(prefix("tipped"), 1.0), Pair.of(prefix("active"), 1.0)),
+				consumer);
+		items.remove(gaiaTerraPick);
 
 		singleHandheldSuffixOverride(tornadoRod, "_active", prefix("active"), 1.0, consumer);
 		items.remove(tornadoRod);
@@ -509,6 +533,11 @@ public class ItemModelProvider implements DataProvider {
 		ModelTemplates.FENCE_INVENTORY.create(ModelLocationUtils.getModelLocation(BotaniaBlocks.livingwoodFence.asItem()),
 				TextureMapping.defaultTexture(BotaniaBlocks.livingwoodPlanks), consumer);
 		itemBlocks.remove(BotaniaBlocks.livingwoodFence.asItem());
+		ModelTemplates.FENCE_INVENTORY.create(ModelLocationUtils.getModelLocation(BotaniaBlocks.shimmerwoodFence.asItem()),
+				TextureMapping.defaultTexture(BotaniaBlocks.shimmerwoodPlanks), consumer);
+		itemBlocks.remove(BotaniaBlocks.shimmerwoodFence.asItem());
+		// Hand written in src/main/resources
+		takeAll(itemBlocks, i -> i.getBlock() instanceof TrapDoorBlock || i.getBlock() instanceof ButtonBlock || i.getBlock() instanceof PressurePlateBlock);
 
 		consumer.accept(ModelLocationUtils.getModelLocation(BotaniaBlocks.elfGlass.asItem()), new DelegatedModel(prefix("block/elf_glass_0")));
 		itemBlocks.remove(BotaniaBlocks.elfGlass.asItem());

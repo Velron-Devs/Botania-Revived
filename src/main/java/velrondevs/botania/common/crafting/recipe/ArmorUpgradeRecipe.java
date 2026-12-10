@@ -21,7 +21,7 @@ public class ArmorUpgradeRecipe extends ShapedRecipe {
 		ItemStack out = super.assemble(inv, registries);
 		for (int i = 0; i < inv.size(); i++) {
 			ItemStack stack = inv.getItem(i);
-			if (!stack.getComponentsPatch().isEmpty() && stack.getItem() instanceof ArmorItem) {
+			if (!stack.getComponentsPatch().isEmpty() && (stack.getItem() instanceof ArmorItem || stack.isDamageableItem())) {
 				out.applyComponents(stack.getComponentsPatch());
 				break;
 			}

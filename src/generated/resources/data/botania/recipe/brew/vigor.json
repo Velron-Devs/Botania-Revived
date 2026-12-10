@@ -1,0 +1,18 @@
+{
+  "type": "botania:brew",
+  "brew": "botania:vigor",
+  "ingredients": [
+    {
+      "item": "minecraft:nether_wart"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:gold_nugget"
+    },
+    {
+      "item": "minecraft:redstone"
+    }
+  ]
+}

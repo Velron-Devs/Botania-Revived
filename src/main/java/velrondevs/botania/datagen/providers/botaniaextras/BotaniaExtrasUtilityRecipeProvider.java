@@ -10,6 +10,7 @@ import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.SpecialRecipeBuilder;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.level.ItemLike;
@@ -99,5 +100,60 @@ public class BotaniaExtrasUtilityRecipeProvider extends BotaniaRecipeProvider {
 					.unlockedBy("has_item", has(leaves))
 					.save(output, id(name(coat)));
 		}
+		flagCoats(output);
+	}
+
+	// Eight iridescent leaves in the colours of the flag: top row, both sides, bottom row
+	private void flagCoats(RecipeOutput output) {
+		flagCoat(output, "argentinian", "LLLWWLLL");
+		flagCoat(output, "bolivian", "RRRYYGGG");
+		flagCoat(output, "brazilian", "GYGBYGYG");
+		flagCoat(output, "colombian", "YYYBBRRR");
+		flagCoat(output, "costa_rican", "BWBRRBWB");
+		flagCoat(output, "cuban", "RBBRWRBB");
+		flagCoat(output, "dominican", "BWRWWRWB");
+		flagCoat(output, "ecuadorian", "YMYBBRRR");
+		flagCoat(output, "salvadoran", "BBBWIBBB");
+		flagCoat(output, "guatemalan", "LWLLLLWL");
+		flagCoat(output, "honduran", "CCCWWCCC");
+		flagCoat(output, "mexican", "GWRGRGWR");
+		flagCoat(output, "nicaraguan", "BBBWYBBB");
+		flagCoat(output, "panamanian", "WWRWRBBW");
+		flagCoat(output, "paraguayan", "RRRWWBBB");
+		flagCoat(output, "peruvian", "RWRRRRWR");
+		flagCoat(output, "puerto_rican", "RRRLWRRR");
+		flagCoat(output, "uruguayan", "YWWBBWWW");
+		flagCoat(output, "venezuelan", "YYYBWRRR");
+		flagCoat(output, "haitian", "BWBBBRRR");
+		flagCoat(output, "equatorial_guinean", "BGGBWBRR");
+	}
+
+	private void flagCoat(RecipeOutput output, String country, String flag) {
+		ItemLike coat = BotaniaExtrasUtilities.coats().get(CoatOfArmsItem.NAMES.indexOf(country));
+		ShapedRecipeBuilder builder = ShapedRecipeBuilder.shaped(RecipeCategory.MISC, coat)
+				.define('S', BotaniaItems.manaString)
+				.pattern(flag.substring(0, 3))
+				.pattern(flag.charAt(3) + "S" + flag.charAt(4))
+				.pattern(flag.substring(5))
+				.group("botania:coat_of_arms")
+				.unlockedBy("has_item", has(BotaniaItems.manaString));
+		flag.chars().distinct().forEach(key -> builder.define((char) key, flagLeaves((char) key)));
+		builder.save(output, id(name(coat)));
+	}
+
+	private static ItemLike flagLeaves(char key) {
+		DyeColor color = switch (key) {
+			case 'W' -> DyeColor.WHITE;
+			case 'L' -> DyeColor.LIGHT_BLUE;
+			case 'Y' -> DyeColor.YELLOW;
+			case 'I' -> DyeColor.LIME;
+			case 'C' -> DyeColor.CYAN;
+			case 'B' -> DyeColor.BLUE;
+			case 'M' -> DyeColor.BROWN;
+			case 'G' -> DyeColor.GREEN;
+			case 'R' -> DyeColor.RED;
+			default -> throw new IllegalArgumentException("Unknown flag colour: " + key);
+		};
+		return BotaniaExtrasWoods.sets().get(color.ordinal()).leaves();
 	}
 }
