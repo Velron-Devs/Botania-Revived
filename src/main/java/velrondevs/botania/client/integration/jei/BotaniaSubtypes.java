@@ -43,7 +43,14 @@ public final class BotaniaSubtypes {
 			}
 			return String.valueOf(TerraShattererItem.getMana_(stack)) + TerraShattererItem.isTipped(stack);
 		});
-		BiFunction<ItemStack, Boolean, String> wand = (stack, recipe) -> WandOfTheForestItem.getColor1(stack) + ":" + WandOfTheForestItem.getColor2(stack);
+		map.put(BotaniaItems.gaiaTerraPick, (stack, recipe) -> {
+			// Every variant shares the one crafting recipe
+			if (recipe) {
+				return "";
+			}
+			return String.valueOf(TerraShattererItem.getMana_(stack)) + TerraShattererItem.isTipped(stack);
+		});
+		BiFunction<ItemStack, Boolean, String> wand =(stack, recipe) -> WandOfTheForestItem.getColor1(stack) + ":" + WandOfTheForestItem.getColor2(stack);
 		map.put(BotaniaItems.twigWand, wand);
 		map.put(BotaniaItems.dreamwoodWand, wand);
 		map.put(BotaniaItems.manaTablet, (stack, recipe) -> MANA.apply(stack, recipe) + ManaTabletItem.isStackCreative(stack));

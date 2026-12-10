@@ -6,7 +6,8 @@
     "#botania:petals/red",
     "#botania:petals/red",
     "#botania:petals/green",
-    "botania:rune_gluttony"
+    "botania:rune_gluttony",
+    "botania:rune_light"
   ],
   "output": {
     "id": "botania:munchdew"

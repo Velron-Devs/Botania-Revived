@@ -35,7 +35,12 @@ import java.util.List;
 public class CoatOfArmsItem extends BaubleItem implements CosmeticBauble, ClericalColor {
 	public static final List<String> NAMES = List.of("chilean", "french", "japanese", "germanic", "greek", "icelandic",
 			"irish", "israeli", "jamaican", "singaporean", "south_african", "spanish", "swiss", "texan", "ukrainian",
-			"american", "fabulous", "parisian");
+			"american", "fabulous", "parisian",
+			"argentinian", "bolivian", "brazilian", "colombian", "costa_rican",
+			"cuban", "dominican", "ecuadorian", "salvadoran", "guatemalan",
+			"honduran", "mexican", "nicaraguan", "panamanian", "paraguayan",
+			"peruvian", "puerto_rican", "uruguayan", "venezuelan", "haitian",
+			"equatorial_guinean");
 	public static final int FABULOUS = 16;
 	public static final int PARISIAN = 17;
 
@@ -44,7 +49,13 @@ public class CoatOfArmsItem extends BaubleItem implements CosmeticBauble, Cleric
 			0x002EFF, 0x001A8E, 0x009944, 0x003BFF,
 			0x00FF3B, 0xFF003B, 0x603A20, 0xFFFF00,
 			0xFF0015, 0x0048FF, 0xFFD400, 0xFFFFFF,
-			0xFFFFFF, 0xFF0037
+			0xFFFFFF, 0xFF0037,
+			0x6CB4EE, 0xD8102A, 0x007A3D, 0xFCD116,
+			0xD8102A, 0x0038A8, 0x0038A8, 0xFCD116,
+			0x0038A8, 0x6CB4EE, 0x00A3E0, 0x007A3D,
+			0x0038A8, 0xD8102A, 0xD8102A, 0xD8102A,
+			0xD8102A, 0x0038A8, 0xFCD116, 0x00205B,
+			0x4C9A2A
 	};
 
 	private final int index;

@@ -28,6 +28,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.IronBarsBlock;
+import net.minecraft.world.level.block.ButtonBlock;
+import net.minecraft.world.level.block.PressurePlateBlock;
+import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.WallBlock;
 
 import org.jetbrains.annotations.NotNull;
@@ -238,7 +241,7 @@ public class ItemModelProvider implements DataProvider {
 		takeAll(items, cobbleRod, dirtRod, diviningRod, elementiumAxe, elementiumPick, elementiumShovel, elementiumHoe, elementiumSword,
 				exchangeRod, fireRod, glassPick, gravityRod, manasteelAxe, manasteelPick, manasteelShears, manasteelShovel, manasteelHoe,
 				missileRod, obedienceStick, rainbowRod, smeltRod, starSword, terraSword, terraformRod, thunderSword, waterRod,
-				kingKey, skyDirtRod).forEach(i -> ModelTemplates.FLAT_HANDHELD_ITEM.create(ModelLocationUtils.getModelLocation(i), TextureMapping.layer0(i), models::put));
+				kingKey, skyDirtRod, gaiaTerraSword, terraShears, gaiaTerraShears).forEach(i -> ModelTemplates.FLAT_HANDHELD_ITEM.create(ModelLocationUtils.getModelLocation(i), TextureMapping.layer0(i), models::put));
 
 		takeAll(items, i -> true).forEach(i -> ModelTemplates.FLAT_ITEM.create(ModelLocationUtils.getModelLocation(i), TextureMapping.layer0(i), models::put));
 	}
@@ -340,6 +343,9 @@ public class ItemModelProvider implements DataProvider {
 		singleHandheldSuffixOverride(terraAxe, "_active", BotaniaItemProperties.FlagKind.TERRA_AXE_ACTIVE);
 		items.remove(terraAxe);
 
+		singleHandheldSuffixOverride(gaiaTerraAxe, "_active", BotaniaItemProperties.FlagKind.TERRA_AXE_ACTIVE);
+		items.remove(gaiaTerraAxe);
+
 		singleGeneratedSuffixOverride(autocraftingHalo, "_active", BotaniaItemProperties.FlagKind.AUTOCRAFTING_ACTIVE);
 		items.remove(autocraftingHalo);
 
@@ -354,6 +360,18 @@ public class ItemModelProvider implements DataProvider {
 				flag(BotaniaItemProperties.FlagKind.TERRA_PICK_ACTIVE, model(tippedEnabledModel, terraPick), model(tippedModel, terraPick)),
 				flag(BotaniaItemProperties.FlagKind.TERRA_PICK_ACTIVE, model(enabledModel, terraPick), model(terraPickBase, terraPick))));
 		items.remove(terraPick);
+
+		Identifier gaiaActive = ModelLocationUtils.getModelLocation(gaiaTerraPick, "_active");
+		ModelTemplates.FLAT_HANDHELD_ITEM.create(gaiaActive, TextureMapping.layer0(texture(gaiaActive)), models::put);
+		Identifier gaiaTipped = ModelLocationUtils.getModelLocation(gaiaTerraPick, "_tipped");
+		ModelTemplates.FLAT_HANDHELD_ITEM.create(gaiaTipped, TextureMapping.layer0(texture(gaiaTipped)), models::put);
+		Identifier gaiaTippedActive = ModelLocationUtils.getModelLocation(gaiaTerraPick, "_tipped_active");
+		ModelTemplates.FLAT_HANDHELD_ITEM.create(gaiaTippedActive, TextureMapping.layer0(texture(gaiaTippedActive)), models::put);
+		Identifier gaiaBase = ModelTemplates.FLAT_HANDHELD_ITEM.create(ModelLocationUtils.getModelLocation(gaiaTerraPick), TextureMapping.layer0(gaiaTerraPick), models::put);
+		definitions.accept(gaiaTerraPick, flag(BotaniaItemProperties.FlagKind.TERRA_PICK_TIPPED,
+				flag(BotaniaItemProperties.FlagKind.TERRA_PICK_ACTIVE, model(gaiaTippedActive, gaiaTerraPick), model(gaiaTipped, gaiaTerraPick)),
+				flag(BotaniaItemProperties.FlagKind.TERRA_PICK_ACTIVE, model(gaiaActive, gaiaTerraPick), model(gaiaBase, gaiaTerraPick))));
+		items.remove(gaiaTerraPick);
 
 		singleHandheldSuffixOverride(tornadoRod, "_active", BotaniaItemProperties.FlagKind.TORNADO_ACTIVE);
 		items.remove(tornadoRod);
@@ -529,6 +547,11 @@ public class ItemModelProvider implements DataProvider {
 			ModelTemplates.FLAT_ITEM.create(ModelLocationUtils.getModelLocation(i), TextureMapping.layer0(TextureMapping.getItemTexture(i)), models::put);
 		});
 
+		for (Block block : new Block[] { BotaniaBlocks.shimmerwoodDoor, BotaniaBlocks.shimmerwoodSign, BotaniaBlocks.shimmerwoodHangingSign }) {
+			ModelTemplates.FLAT_ITEM.create(ModelLocationUtils.getModelLocation(block.asItem()), TextureMapping.layer0(TextureMapping.getItemTexture(block.asItem())), models::put);
+			itemBlocks.remove(block.asItem());
+		}
+
 		ModelTemplates.FENCE_INVENTORY.create(ModelLocationUtils.getModelLocation(BotaniaBlocks.dreamwoodFence.asItem()),
 				TextureMapping.defaultTexture(BotaniaBlocks.dreamwoodPlanks), models::put);
 		itemBlocks.remove(BotaniaBlocks.dreamwoodFence.asItem());
@@ -536,6 +559,11 @@ public class ItemModelProvider implements DataProvider {
 		ModelTemplates.FENCE_INVENTORY.create(ModelLocationUtils.getModelLocation(BotaniaBlocks.livingwoodFence.asItem()),
 				TextureMapping.defaultTexture(BotaniaBlocks.livingwoodPlanks), models::put);
 		itemBlocks.remove(BotaniaBlocks.livingwoodFence.asItem());
+
+		ModelTemplates.FENCE_INVENTORY.create(ModelLocationUtils.getModelLocation(BotaniaBlocks.shimmerwoodFence.asItem()),
+				TextureMapping.defaultTexture(BotaniaBlocks.shimmerwoodPlanks), models::put);
+		itemBlocks.remove(BotaniaBlocks.shimmerwoodFence.asItem());
+		itemBlocks.removeIf(i -> i.getBlock() instanceof TrapDoorBlock || i.getBlock() instanceof ButtonBlock || i.getBlock() instanceof PressurePlateBlock);
 
 		models.put(ModelLocationUtils.getModelLocation(BotaniaBlocks.elfGlass.asItem()), new DelegatedModel(prefix("block/elf_glass_0")));
 		itemBlocks.remove(BotaniaBlocks.elfGlass.asItem());

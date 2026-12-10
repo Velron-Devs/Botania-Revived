@@ -10,8 +10,8 @@
     "botania:apothecary_livingrock",
     "botania:apothecary_mesa",
     "botania:apothecary_mossy",
-    "botania:apothecary_nether_brick",
     "botania:apothecary_mountain",
+    "botania:apothecary_nether_brick",
     "botania:apothecary_plains",
     "botania:apothecary_red_nether_brick",
     "botania:apothecary_swamp",
@@ -260,6 +260,26 @@
     },
     {
       "id": "botania:shimmer_quartz_stairs",
+      "required": false
+    },
+    {
+      "id": "botania:manasteel_tank",
+      "required": false
+    },
+    {
+      "id": "botania:elementium_tank",
+      "required": false
+    },
+    {
+      "id": "botania:terrasteel_tank",
+      "required": false
+    },
+    {
+      "id": "botania:gaia_tank",
+      "required": false
+    },
+    {
+      "id": "botania:alfsteel_tank",
       "required": false
     }
   ]

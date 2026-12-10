@@ -36,6 +36,8 @@ public final class BotaniaArmorMaterials {
 	public static final ToolMaterial ELEMENTIUM_TIER = new ToolMaterial(BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 720, 6.2F, 2, 20, BotaniaTags.Items.INGOTS_ELEMENTIUM);
 	public static final ToolMaterial TERRASTEEL_TIER = new ToolMaterial(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 2300, 9, 4, 26, BotaniaTags.Items.INGOTS_TERRASTEEL);
 
+	public static final ToolMaterial GAIA_TIER = new ToolMaterial(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 4600, 14, 8, 30, BotaniaTags.Items.INGOTS_GAIA);
+
 	public static int durabilityMultiplier(ArmorMaterial material) {
 		if (material == MANASTEEL) {
 			return MANASTEEL_DURABILITY_MULTIPLIER;

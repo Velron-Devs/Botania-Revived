@@ -8,7 +8,9 @@ import velrondevs.botania.xplat.XplatAbstractions;
 public class BotaniaBlockSetTypes {
 	public static final BlockSetType LIVINGWOOD_BLOCK_SET = XplatAbstractions.INSTANCE.registerWoodBlockSetType("livingwood");
 	public static final BlockSetType DREAMWOOD_BLOCK_SET = XplatAbstractions.INSTANCE.registerWoodBlockSetType("dreamwood");
+	public static final BlockSetType SHIMMERWOOD_BLOCK_SET = XplatAbstractions.INSTANCE.registerWoodBlockSetType("shimmerwood");
 
 	public static final WoodType LIVINGWOOD = XplatAbstractions.INSTANCE.registerWoodType("livingwood", LIVINGWOOD_BLOCK_SET);
 	public static final WoodType DREAMWOOD = XplatAbstractions.INSTANCE.registerWoodType("dreamwood", DREAMWOOD_BLOCK_SET);
+	public static final WoodType SHIMMERWOOD = XplatAbstractions.INSTANCE.registerWoodType("shimmerwood", SHIMMERWOOD_BLOCK_SET);
 }

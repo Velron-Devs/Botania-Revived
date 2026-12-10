@@ -7,6 +7,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.BlockHitResult;
@@ -41,6 +42,18 @@ public class TerraTruncatorItem extends ManasteelAxeItem implements SequentialBr
 		super(BotaniaAPI.instance().getTerrasteelItemTier(), 5.0F, -3.0F, props);
 	}
 
+	protected TerraTruncatorItem(ToolMaterial material, Properties props) {
+		super(material, 5.0F, -3.0F, props);
+	}
+
+	protected int fellingRange() {
+		return BLOCK_RANGE;
+	}
+
+	protected int fellingSpeed() {
+		return BLOCK_SWAP_RATE;
+	}
+
 	public static boolean shouldBreak(Player player) {
 		return !player.isShiftKeyDown() && !StoneOfTemperanceItem.hasTemperanceActive(player);
 	}
@@ -67,7 +80,7 @@ public class TerraTruncatorItem extends ManasteelAxeItem implements SequentialBr
 	@Override
 	public void breakOtherBlock(Player player, ItemStack stack, BlockPos pos, BlockPos originPos, Direction side) {
 		if (shouldBreak(player) && !tickingSwappers) {
-			addBlockSwapper(player.level(), player, stack, pos);
+			addBlockSwapper(player.level(), player, stack, pos, fellingRange(), fellingSpeed());
 		}
 	}
 
@@ -82,13 +95,13 @@ public class TerraTruncatorItem extends ManasteelAxeItem implements SequentialBr
 		}
 	}
 
-	private static void addBlockSwapper(Level world, Player player, ItemStack stack, BlockPos origCoords) {
+	private static void addBlockSwapper(Level world, Player player, ItemStack stack, BlockPos origCoords, int range, int speed) {
 
 		if (world.isClientSide()) {
 			return;
 		}
 
-		BlockSwapper swapper = new BlockSwapper(world, player, stack, origCoords, TerraTruncatorItem.BLOCK_RANGE);
+		BlockSwapper swapper = new BlockSwapper(world, player, stack, origCoords, range, speed);
 
 		ResourceKey<Level> dim = world.dimension();
 		blockSwappers.computeIfAbsent(dim, d -> new HashSet<>()).add(swapper);
@@ -101,12 +114,14 @@ public class TerraTruncatorItem extends ManasteelAxeItem implements SequentialBr
 		private final Level world;
 		private final Player player;
 		private final ItemStack truncator;
+		private final int speed;
 
 		private final PriorityQueue<SwapCandidate> candidateQueue = new PriorityQueue<>();
 
 		private final Set<BlockPos> completedCoords = new HashSet<>();
 
-		public BlockSwapper(Level world, Player player, ItemStack truncator, BlockPos origCoords, int range) {
+		public BlockSwapper(Level world, Player player, ItemStack truncator, BlockPos origCoords, int range, int speed) {
+			this.speed = speed;
 			this.world = world;
 			this.player = player;
 			this.truncator = truncator;
@@ -120,7 +135,7 @@ public class TerraTruncatorItem extends ManasteelAxeItem implements SequentialBr
 				return false;
 			}
 
-			int remainingSwaps = BLOCK_SWAP_RATE;
+			int remainingSwaps = speed;
 			while (remainingSwaps > 0 && !candidateQueue.isEmpty()) {
 				SwapCandidate cand = candidateQueue.poll();
 

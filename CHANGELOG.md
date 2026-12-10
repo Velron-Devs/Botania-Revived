@@ -1,5 +1,26 @@
 # ⚡ Botania Revived — Changelog
 
+## 🚀 [3.0.3-26.1.2] 10/12/2026 20:08
+
+### Additions
+- 21 new Coats of Arms for Latin American and Hispanic countries, each crafted from Iridescent Leaves in the colors of its flag.
+- New runes: Rune of Light, Rune of Shadow and Rune of Storm, used by the Munchdew, Gourmaryllis, Thermalily and Wither Mana Rose recipes.
+- New brews: Shadows (invisibility), Vigor (haste and speed) and Leaping (jump boost).
+- New tools: Terrasteel Shears, and the Gaia Terra Blade, Gaia Shatterer, Gaia Terra Truncator and Gaia Terra Shears.
+- New storage blocks: Rune Box, Flower Box and Petal Box. They keep their contents when broken.
+- New Rune Pouch.
+- Trapdoors, buttons and pressure plates for Livingwood, Dreamwood and Shimmerwood; Shimmerwood fence, fence gate, door, sign and hanging sign.
+- The Ring of the Aesir now explains how to split it, in its tooltip, in JEI and in the Lexica.
+
+### Fixes
+-
+
+### Changes
+- The Munchdew, Gourmaryllis, Thermalily and Wither Mana Rose recipes now need the new runes.
+
+### Lineas de codigo cambiadas
+
+
 ## 🚀 [3.0.2-26.1.2] 07/12/2026 15:53
 
 ### Additions

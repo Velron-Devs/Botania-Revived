@@ -1,0 +1,14 @@
+{
+  "type": "botania:armor_upgrade",
+  "category": "equipment",
+  "key": {
+    "A": "botania:terra_axe",
+    "G": "botania:gaia_ingot"
+  },
+  "pattern": [
+    "GAG"
+  ],
+  "result": {
+    "id": "botania:gaia_terra_axe"
+  }
+}

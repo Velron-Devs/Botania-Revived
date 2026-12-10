@@ -24,6 +24,10 @@ import java.util.List;
 
 public class ElementiumShearsItem extends ManasteelShearsItem {
 
+	protected ElementiumShearsItem(Properties props, String... repairItems) {
+		super(props, repairItems);
+	}
+
 	public ElementiumShearsItem(Properties props) {
 		super(props, LibItemNames.ELEMENTIUM_INGOT, LibItemNames.MANASTEEL_INGOT);
 	}

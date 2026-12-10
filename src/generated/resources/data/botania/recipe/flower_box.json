@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": "#botania:mystical_flowers",
+    "P": "botania:livingwood_planks"
+  },
+  "pattern": [
+    "PFP",
+    "P P",
+    "PPP"
+  ],
+  "result": {
+    "id": "botania:flower_box"
+  }
+}

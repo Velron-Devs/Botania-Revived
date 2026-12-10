@@ -27,6 +27,10 @@ public final class LibItemNames {
 	public static final String RUNE_ENVY = "rune_envy";
 	public static final String RUNE_PRIDE = "rune_pride";
 	public static final String RUNE_DECEPTION = "rune_deception";
+	public static final String RUNE_LIGHT = "rune_light";
+	public static final String RUNE_SHADOW = "rune_shadow";
+	public static final String RUNE_STORM = "rune_storm";
+	public static final String RUNE_POUCH = "rune_pouch";
 
 	public static final String MANA_TABLET = "mana_tablet";
 	public static final String MANA_GUN = "mana_gun";
@@ -64,6 +68,10 @@ public final class LibItemNames {
 	public static final String TERRA_SWORD = "terra_sword";
 	public static final String TERRA_PICK = "terra_pick";
 	public static final String TERRA_AXE = "terra_axe";
+	public static final String TERRASTEEL_SHEARS = "terrasteel_shears";
+	public static final String GAIA_TERRA_SWORD = "gaia_terra_sword";
+	public static final String GAIA_TERRA_AXE = "gaia_terra_axe";
+	public static final String GAIA_TERRA_SHEARS = "gaia_terra_shears";
 	public static final String TINY_PLANET = "tiny_planet";
 	public static final String MANA_RING = "mana_ring";
 	public static final String AURA_RING = "aura_ring";

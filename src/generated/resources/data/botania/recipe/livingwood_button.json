@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "#": "botania:livingwood_planks"
+  },
+  "pattern": [
+    "#"
+  ],
+  "result": {
+    "id": "botania:livingwood_button"
+  }
+}

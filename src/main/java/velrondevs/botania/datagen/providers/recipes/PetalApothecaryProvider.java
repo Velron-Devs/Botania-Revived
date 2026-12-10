@@ -86,12 +86,12 @@ public class PetalApothecaryProvider extends BotaniaRecipeProvider {
 
 		make(consumer, BotaniaFlowerBlocks.endoflame, brown, brown, red, lightGray);
 		make(consumer, BotaniaFlowerBlocks.hydroangeas, blue, blue, cyan, cyan);
-		make(consumer, BotaniaFlowerBlocks.thermalily, red, orange, orange, runeEarth, runeFire);
+		make(consumer, BotaniaFlowerBlocks.thermalily, red, orange, orange, runeEarth, runeFire, Ingredient.of(BotaniaItems.runeStorm));
 		make(consumer, BotaniaFlowerBlocks.rosaArcana, pink, pink, purple, purple, lime, runeMana);
-		make(consumer, BotaniaFlowerBlocks.munchdew, lime, lime, red, red, green, runeGluttony);
+		make(consumer, BotaniaFlowerBlocks.munchdew, lime, lime, red, red, green, runeGluttony, Ingredient.of(BotaniaItems.runeLight));
 		make(consumer, BotaniaFlowerBlocks.entropinnyum, red, red, gray, gray, white, white, runeWrath, runeFire);
 		make(consumer, BotaniaFlowerBlocks.kekimurus, white, white, orange, orange, brown, brown, runeGluttony, pixieDust);
-		make(consumer, BotaniaFlowerBlocks.gourmaryllis, lightGray, lightGray, yellow, yellow, red, runeFire, runeSummer);
+		make(consumer, BotaniaFlowerBlocks.gourmaryllis, lightGray, lightGray, yellow, yellow, red, runeFire, runeSummer, Ingredient.of(BotaniaItems.runeShadow));
 		make(consumer, BotaniaFlowerBlocks.narslimmus, lime, lime, green, green, black, runeSummer, runeWater);
 		make(consumer, BotaniaFlowerBlocks.spectrolus, red, red, green, green, blue, blue, white, white, runeWinter, runeAir, pixieDust);
 		make(consumer, BotaniaFlowerBlocks.rafflowsia, purple, purple, green, green, black, runeEarth, runePride, pixieDust);
@@ -150,7 +150,7 @@ public class PetalApothecaryProvider extends BotaniaRecipeProvider {
 	}
 
 	private static Ingredient[] witherManaRoseInputs(Ingredient black) {
-		Ingredient[] inputs = new Ingredient[WITHER_MANA_ROSE_BLACK_PETALS + WITHER_MANA_ROSE_NETHER_STARS + WITHER_MANA_ROSE_WITHER_ROSES];
+		Ingredient[] inputs = new Ingredient[WITHER_MANA_ROSE_BLACK_PETALS + WITHER_MANA_ROSE_NETHER_STARS + WITHER_MANA_ROSE_WITHER_ROSES + 3];
 		int i = 0;
 		for (int n = 0; n < WITHER_MANA_ROSE_BLACK_PETALS; n++) {
 			inputs[i++] = black;
@@ -161,6 +161,9 @@ public class PetalApothecaryProvider extends BotaniaRecipeProvider {
 		for (int n = 0; n < WITHER_MANA_ROSE_WITHER_ROSES; n++) {
 			inputs[i++] = Ingredient.of(Items.WITHER_ROSE);
 		}
+		inputs[i++] = Ingredient.of(BotaniaItems.runeLight);
+		inputs[i++] = Ingredient.of(BotaniaItems.runeShadow);
+		inputs[i++] = Ingredient.of(BotaniaItems.runeStorm);
 		return inputs;
 	}
 

@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "botania:module_enabled",
+      "module": "botania_extras"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "botania:coat_of_arms",
+  "key": {
+    "B": "botania:blue_iridescent_leaves",
+    "G": "botania:green_iridescent_leaves",
+    "S": "botania:mana_string",
+    "Y": "botania:yellow_iridescent_leaves"
+  },
+  "pattern": [
+    "GYG",
+    "BSY",
+    "GYG"
+  ],
+  "result": {
+    "id": "botania:coat_of_arms_brazilian"
+  }
+}

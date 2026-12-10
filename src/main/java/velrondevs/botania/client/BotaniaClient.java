@@ -48,6 +48,7 @@ import velrondevs.botania.client.gui.ManaBarTooltipComponent;
 import velrondevs.botania.client.gui.TooltipHandler;
 import velrondevs.botania.client.gui.bag.FlowerPouchGui;
 import velrondevs.botania.client.gui.bag.PetalPouchGui;
+import velrondevs.botania.client.gui.bag.RuneBoxGui;
 import velrondevs.botania.client.gui.box.BaubleBoxGui;
 import velrondevs.botania.client.model.BotaniaLayerDefinitions;
 import velrondevs.botania.client.model.FloatingFlowerGeometry;
@@ -87,6 +88,10 @@ public class BotaniaClient {
 	public static void registerMenuScreens(RegisterMenuScreensEvent e) {
 		e.register(BotaniaItems.FLOWER_BAG_CONTAINER, FlowerPouchGui::new);
 		e.register(BotaniaItems.PETAL_POUCH_CONTAINER, PetalPouchGui::new);
+		e.register(BotaniaItems.RUNE_BOX_CONTAINER, RuneBoxGui::new);
+		e.register(BotaniaItems.FLOWER_BOX_CONTAINER, RuneBoxGui::new);
+		e.register(BotaniaItems.PETAL_BOX_CONTAINER, RuneBoxGui::new);
+		e.register(BotaniaItems.RUNE_POUCH_CONTAINER, RuneBoxGui::new);
 		e.register(BotaniaItems.BAUBLE_BOX_CONTAINER, BaubleBoxGui::new);
 	}
 
@@ -101,6 +106,7 @@ public class BotaniaClient {
 		evt.enqueueWork(() -> {
 			Sheets.addWoodType(BotaniaBlockSetTypes.LIVINGWOOD);
 			Sheets.addWoodType(BotaniaBlockSetTypes.DREAMWOOD);
+			Sheets.addWoodType(BotaniaBlockSetTypes.SHIMMERWOOD);
 		});
 
 		BotaniaAPI.LOGGER.debug("Client API instances: {}",

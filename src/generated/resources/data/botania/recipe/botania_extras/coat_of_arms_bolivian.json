@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "botania:module_enabled",
+      "module": "botania_extras"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "botania:coat_of_arms",
+  "key": {
+    "G": "botania:green_iridescent_leaves",
+    "R": "botania:red_iridescent_leaves",
+    "S": "botania:mana_string",
+    "Y": "botania:yellow_iridescent_leaves"
+  },
+  "pattern": [
+    "RRR",
+    "YSY",
+    "GGG"
+  ],
+  "result": {
+    "id": "botania:coat_of_arms_bolivian"
+  }
+}

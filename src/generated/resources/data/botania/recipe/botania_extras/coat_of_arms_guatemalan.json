@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "botania:module_enabled",
+      "module": "botania_extras"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "botania:coat_of_arms",
+  "key": {
+    "L": "botania:light_blue_iridescent_leaves",
+    "S": "botania:mana_string",
+    "W": "botania:white_iridescent_leaves"
+  },
+  "pattern": [
+    "LWL",
+    "LSL",
+    "LWL"
+  ],
+  "result": {
+    "id": "botania:coat_of_arms_guatemalan"
+  }
+}

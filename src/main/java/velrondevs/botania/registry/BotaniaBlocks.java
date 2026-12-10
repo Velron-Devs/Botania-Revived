@@ -37,6 +37,8 @@ import org.jetbrains.annotations.NotNull;
 
 import velrondevs.botania.api.block.PetalApothecary;
 import velrondevs.botania.api.state.BotaniaStateProperties;
+import velrondevs.botania.common.block.ItemBoxBlock;
+import velrondevs.botania.common.block.ItemBoxKind;
 import velrondevs.botania.api.state.enums.AlfheimPortalState;
 import velrondevs.botania.api.state.enums.LuminizerVariant;
 import velrondevs.botania.common.block.AlfheimPortalBlock;
@@ -425,6 +427,9 @@ public final class BotaniaBlocks {
 	public static final Block corporeaBrickWall = new WallBlock(BlockBehaviour.Properties.ofFullCopy(corporeaBrick));
 
 	public static final Block incensePlate = new IncensePlateBlock(BlockBehaviour.Properties.ofFullCopy(livingwood));
+	public static final Block runeBox = new ItemBoxBlock(ItemBoxKind.RUNE, BlockBehaviour.Properties.ofFullCopy(livingwood));
+	public static final Block flowerBox = new ItemBoxBlock(ItemBoxKind.FLOWER, BlockBehaviour.Properties.ofFullCopy(livingwood));
+	public static final Block petalBox = new ItemBoxBlock(ItemBoxKind.PETAL, BlockBehaviour.Properties.ofFullCopy(livingwood));
 	public static final Block hourglass = new HoveringHourglassBlock(BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).strength(2).sound(SoundType.METAL));
 	public static final Block ghostRail = new SpectralRailBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.RAIL));
 	public static final Block lightRelayDefault = new LuminizerBlock(LuminizerVariant.DEFAULT, BlockBehaviour.Properties.of().noCollision());
@@ -718,6 +723,22 @@ public final class BotaniaBlocks {
 
 	public static final Block shimmerwoodPlankSlab = new SlabBlock(BlockBehaviour.Properties.ofFullCopy(shimmerwoodPlanks));
 	public static final Block shimmerwoodPlankStairs = new BotaniaStairBlock(shimmerwoodPlanks.defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(shimmerwoodPlanks));
+	public static final Block shimmerwoodFence = new FenceBlock(BlockBehaviour.Properties.ofFullCopy(shimmerwoodPlanks));
+	public static final Block shimmerwoodFenceGate = new FenceGateBlock(BotaniaBlockSetTypes.SHIMMERWOOD, BlockBehaviour.Properties.ofFullCopy(shimmerwoodPlanks));
+	public static final Block shimmerwoodDoor = new DoorBlock(BotaniaBlockSetTypes.SHIMMERWOOD_BLOCK_SET, BlockBehaviour.Properties.ofFullCopy(shimmerwoodPlanks).noOcclusion().pushReaction(PushReaction.DESTROY));
+	public static final Block shimmerwoodSign = new StandingSignBlock(BotaniaBlockSetTypes.SHIMMERWOOD, BlockBehaviour.Properties.ofFullCopy(shimmerwoodPlanks).noCollision().strength(1.0F).forceSolidOn());
+	public static final Block shimmerwoodWallSign = new WallSignBlock(BotaniaBlockSetTypes.SHIMMERWOOD, BlockBehaviour.Properties.ofFullCopy(shimmerwoodSign).overrideLootTable(lootOf("shimmerwood_sign")));
+	public static final Block shimmerwoodHangingSign = new CeilingHangingSignBlock(BotaniaBlockSetTypes.SHIMMERWOOD, BlockBehaviour.Properties.ofFullCopy(shimmerwoodSign));
+	public static final Block shimmerwoodWallHangingSign = new WallHangingSignBlock(BotaniaBlockSetTypes.SHIMMERWOOD, BlockBehaviour.Properties.ofFullCopy(shimmerwoodSign).overrideLootTable(lootOf("shimmerwood_hanging_sign")));
+	public static final Block livingwoodTrapdoor = new TrapDoorBlock(BotaniaBlockSetTypes.LIVINGWOOD_BLOCK_SET, BlockBehaviour.Properties.ofFullCopy(livingwoodPlanks).noOcclusion().isValidSpawn((state, level, pos, type) -> false));
+	public static final Block livingwoodButton = new ButtonBlock(BotaniaBlockSetTypes.LIVINGWOOD_BLOCK_SET, 30, BlockBehaviour.Properties.of().noCollision().strength(0.5F).pushReaction(PushReaction.DESTROY));
+	public static final Block livingwoodPressurePlate = new PressurePlateBlock(BotaniaBlockSetTypes.LIVINGWOOD_BLOCK_SET, BlockBehaviour.Properties.ofFullCopy(livingwoodPlanks).forceSolidOn().noCollision().strength(0.5F).pushReaction(PushReaction.DESTROY));
+	public static final Block dreamwoodTrapdoor = new TrapDoorBlock(BotaniaBlockSetTypes.DREAMWOOD_BLOCK_SET, BlockBehaviour.Properties.ofFullCopy(dreamwoodPlanks).noOcclusion().isValidSpawn((state, level, pos, type) -> false));
+	public static final Block dreamwoodButton = new ButtonBlock(BotaniaBlockSetTypes.DREAMWOOD_BLOCK_SET, 30, BlockBehaviour.Properties.of().noCollision().strength(0.5F).pushReaction(PushReaction.DESTROY));
+	public static final Block dreamwoodPressurePlate = new PressurePlateBlock(BotaniaBlockSetTypes.DREAMWOOD_BLOCK_SET, BlockBehaviour.Properties.ofFullCopy(dreamwoodPlanks).forceSolidOn().noCollision().strength(0.5F).pushReaction(PushReaction.DESTROY));
+	public static final Block shimmerwoodTrapdoor = new TrapDoorBlock(BotaniaBlockSetTypes.SHIMMERWOOD_BLOCK_SET, BlockBehaviour.Properties.ofFullCopy(shimmerwoodPlanks).noOcclusion().isValidSpawn((state, level, pos, type) -> false));
+	public static final Block shimmerwoodButton = new ButtonBlock(BotaniaBlockSetTypes.SHIMMERWOOD_BLOCK_SET, 30, BlockBehaviour.Properties.of().noCollision().strength(0.5F).pushReaction(PushReaction.DESTROY));
+	public static final Block shimmerwoodPressurePlate = new PressurePlateBlock(BotaniaBlockSetTypes.SHIMMERWOOD_BLOCK_SET, BlockBehaviour.Properties.ofFullCopy(shimmerwoodPlanks).forceSolidOn().noCollision().strength(0.5F).pushReaction(PushReaction.DESTROY));
 
 	public static final Block managlassPane = new BotaniaPaneBlock(BlockBehaviour.Properties.ofFullCopy(manaGlass));
 	public static final Block alfglassPane = new BotaniaPaneBlock(BlockBehaviour.Properties.ofFullCopy(elfGlass));
@@ -920,6 +941,9 @@ public final class BotaniaBlocks {
 		r.accept(corporeaBrickStairs, prefix(LibBlockNames.CORPOREA_BRICK + LibBlockNames.STAIR_SUFFIX));
 		r.accept(corporeaBrickWall, prefix(LibBlockNames.CORPOREA_BRICK + LibBlockNames.WALL_SUFFIX));
 		r.accept(incensePlate, prefix(LibBlockNames.INCENSE_PLATE));
+		r.accept(runeBox, prefix(LibBlockNames.RUNE_BOX));
+		r.accept(flowerBox, prefix(LibBlockNames.FLOWER_BOX));
+		r.accept(petalBox, prefix(LibBlockNames.PETAL_BOX));
 		r.accept(hourglass, prefix(LibBlockNames.HOURGLASS));
 		r.accept(ghostRail, prefix(LibBlockNames.GHOST_RAIL));
 		r.accept(lightRelayDefault, prefix(LibBlockNames.LIGHT_RELAY));
@@ -964,6 +988,22 @@ public final class BotaniaBlocks {
 		r.accept(shimmerwoodPlanks, prefix(LibBlockNames.SHIMMERWOOD_PLANKS));
 		r.accept(shimmerwoodPlankSlab, prefix(LibBlockNames.SHIMMERWOOD_PLANKS + SLAB_SUFFIX));
 		r.accept(shimmerwoodPlankStairs, prefix(LibBlockNames.SHIMMERWOOD_PLANKS + STAIR_SUFFIX));
+		r.accept(shimmerwoodFence, prefix("shimmerwood_fence"));
+		r.accept(shimmerwoodFenceGate, prefix("shimmerwood_fence_gate"));
+		r.accept(shimmerwoodDoor, prefix("shimmerwood_door"));
+		r.accept(shimmerwoodSign, prefix("shimmerwood_sign"));
+		r.accept(shimmerwoodWallSign, prefix("shimmerwood_wall_sign"));
+		r.accept(shimmerwoodHangingSign, prefix("shimmerwood_hanging_sign"));
+		r.accept(shimmerwoodWallHangingSign, prefix("shimmerwood_wall_hanging_sign"));
+		r.accept(livingwoodTrapdoor, prefix("livingwood_trapdoor"));
+		r.accept(livingwoodButton, prefix("livingwood_button"));
+		r.accept(livingwoodPressurePlate, prefix("livingwood_pressure_plate"));
+		r.accept(dreamwoodTrapdoor, prefix("dreamwood_trapdoor"));
+		r.accept(dreamwoodButton, prefix("dreamwood_button"));
+		r.accept(dreamwoodPressurePlate, prefix("dreamwood_pressure_plate"));
+		r.accept(shimmerwoodTrapdoor, prefix("shimmerwood_trapdoor"));
+		r.accept(shimmerwoodButton, prefix("shimmerwood_button"));
+		r.accept(shimmerwoodPressurePlate, prefix("shimmerwood_pressure_plate"));
 		r.accept(dryGrass, prefix(BotaniaGrassBlock.Variant.DRY.name().toLowerCase(Locale.ROOT) + LibBlockNames.ALT_GRASS_SUFFIX));
 		r.accept(goldenGrass, prefix(BotaniaGrassBlock.Variant.GOLDEN.name().toLowerCase(Locale.ROOT) + LibBlockNames.ALT_GRASS_SUFFIX));
 		r.accept(vividGrass, prefix(BotaniaGrassBlock.Variant.VIVID.name().toLowerCase(Locale.ROOT) + LibBlockNames.ALT_GRASS_SUFFIX));
@@ -1337,6 +1377,9 @@ public final class BotaniaBlocks {
 		r.accept(new BlockItem(corporeaBrickStairs, props), BuiltInRegistries.BLOCK.getKey(corporeaBrickStairs));
 		r.accept(new BlockItem(corporeaBrickWall, props), BuiltInRegistries.BLOCK.getKey(corporeaBrickWall));
 		r.accept(new BlockItem(incensePlate, props), BuiltInRegistries.BLOCK.getKey(incensePlate));
+		r.accept(new BlockItem(runeBox, props), BuiltInRegistries.BLOCK.getKey(runeBox));
+		r.accept(new BlockItem(flowerBox, props), BuiltInRegistries.BLOCK.getKey(flowerBox));
+		r.accept(new BlockItem(petalBox, props), BuiltInRegistries.BLOCK.getKey(petalBox));
 		r.accept(new BlockItemWithSpecialRenderer(hourglass, props), BuiltInRegistries.BLOCK.getKey(hourglass));
 		r.accept(new BlockItem(ghostRail, props), BuiltInRegistries.BLOCK.getKey(ghostRail));
 		r.accept(new BlockItem(lightRelayDefault, props), BuiltInRegistries.BLOCK.getKey(lightRelayDefault));
@@ -1378,6 +1421,20 @@ public final class BotaniaBlocks {
 		r.accept(new BlockItem(shimmerwoodPlanks, props), BuiltInRegistries.BLOCK.getKey(shimmerwoodPlanks));
 		r.accept(new BlockItem(shimmerwoodPlankSlab, props), BuiltInRegistries.BLOCK.getKey(shimmerwoodPlankSlab));
 		r.accept(new BlockItem(shimmerwoodPlankStairs, props), BuiltInRegistries.BLOCK.getKey(shimmerwoodPlankStairs));
+		r.accept(new BlockItem(livingwoodTrapdoor, props), BuiltInRegistries.BLOCK.getKey(livingwoodTrapdoor));
+		r.accept(new BlockItem(livingwoodButton, props), BuiltInRegistries.BLOCK.getKey(livingwoodButton));
+		r.accept(new BlockItem(livingwoodPressurePlate, props), BuiltInRegistries.BLOCK.getKey(livingwoodPressurePlate));
+		r.accept(new BlockItem(dreamwoodTrapdoor, props), BuiltInRegistries.BLOCK.getKey(dreamwoodTrapdoor));
+		r.accept(new BlockItem(dreamwoodButton, props), BuiltInRegistries.BLOCK.getKey(dreamwoodButton));
+		r.accept(new BlockItem(dreamwoodPressurePlate, props), BuiltInRegistries.BLOCK.getKey(dreamwoodPressurePlate));
+		r.accept(new BlockItem(shimmerwoodTrapdoor, props), BuiltInRegistries.BLOCK.getKey(shimmerwoodTrapdoor));
+		r.accept(new BlockItem(shimmerwoodButton, props), BuiltInRegistries.BLOCK.getKey(shimmerwoodButton));
+		r.accept(new BlockItem(shimmerwoodPressurePlate, props), BuiltInRegistries.BLOCK.getKey(shimmerwoodPressurePlate));
+		r.accept(new BlockItem(shimmerwoodFence, props), BuiltInRegistries.BLOCK.getKey(shimmerwoodFence));
+		r.accept(new BlockItem(shimmerwoodFenceGate, props), BuiltInRegistries.BLOCK.getKey(shimmerwoodFenceGate));
+		r.accept(new DoubleHighBlockItem(shimmerwoodDoor, props), BuiltInRegistries.BLOCK.getKey(shimmerwoodDoor));
+		r.accept(new SignItem(shimmerwoodSign, shimmerwoodWallSign, BotaniaItems.defaultBuilder().stacksTo(16)), BuiltInRegistries.BLOCK.getKey(shimmerwoodSign));
+		r.accept(new HangingSignItem(shimmerwoodHangingSign, shimmerwoodWallHangingSign, BotaniaItems.defaultBuilder().stacksTo(16)), BuiltInRegistries.BLOCK.getKey(shimmerwoodHangingSign));
 		r.accept(new BlockItem(dryGrass, props), BuiltInRegistries.BLOCK.getKey(dryGrass));
 		r.accept(new BlockItem(goldenGrass, props), BuiltInRegistries.BLOCK.getKey(goldenGrass));
 		r.accept(new BlockItem(vividGrass, props), BuiltInRegistries.BLOCK.getKey(vividGrass));
@@ -1622,6 +1679,8 @@ public final class BotaniaBlocks {
 
 		DispenserBlock.registerBehavior(BotaniaItems.manasteelShears, new ShearsDispenseItemBehavior());
 		DispenserBlock.registerBehavior(BotaniaItems.elementiumShears, new ShearsDispenseItemBehavior());
+		DispenserBlock.registerBehavior(BotaniaItems.terraShears, new ShearsDispenseItemBehavior());
+		DispenserBlock.registerBehavior(BotaniaItems.gaiaTerraShears, new ShearsDispenseItemBehavior());
 		DispenserBlock.registerBehavior(BotaniaItems.vineBall, new ProjectileBehavior() {
 			@NotNull
 			@Override

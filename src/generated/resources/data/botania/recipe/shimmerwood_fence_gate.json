@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "group": "wooden_fence_gate",
+  "key": {
+    "B": "botania:shimmerwood_planks",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "SBS",
+    "SBS"
+  ],
+  "result": {
+    "id": "botania:shimmerwood_fence_gate"
+  }
+}

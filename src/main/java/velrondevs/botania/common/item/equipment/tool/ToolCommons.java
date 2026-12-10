@@ -37,7 +37,7 @@ import velrondevs.botania.api.BotaniaAPI;
 import velrondevs.botania.api.mana.ManaItemHandler;
 import velrondevs.botania.common.item.ItemStackSerialization;
 import velrondevs.botania.common.item.equipment.tool.terrasteel.TerraShattererItem;
-import velrondevs.botania.registry.BotaniaItems;
+import velrondevs.botania.registry.BotaniaArmorMaterials;
 
 import java.util.function.Predicate;
 
@@ -133,8 +133,12 @@ public final class ToolCommons {
 			materialLevel = 20;
 		}
 
+		if (material == BotaniaArmorMaterials.GAIA_TIER) {
+			materialLevel = 30;
+		}
+
 		int modifier = 0;
-		if (stack.is(BotaniaItems.terraPick)) {
+		if (stack.getItem() instanceof TerraShattererItem) {
 			modifier = TerraShattererItem.getLevel(stack);
 		}
 

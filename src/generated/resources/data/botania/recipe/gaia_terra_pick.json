@@ -1,0 +1,17 @@
+{
+  "type": "botania:armor_upgrade",
+  "category": "equipment",
+  "key": {
+    "I": "botania:gaia_ingot",
+    "L": "botania:livingwood_twig",
+    "T": "botania:terra_pick"
+  },
+  "pattern": [
+    "ITI",
+    "ILI",
+    " L "
+  ],
+  "result": {
+    "id": "botania:gaia_terra_pick"
+  }
+}

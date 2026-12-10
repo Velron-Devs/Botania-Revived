@@ -81,6 +81,9 @@ public class RunicAltarProvider extends BotaniaRecipeProvider {
 		rune(consumer, idFor("pride"), new ItemStack(BotaniaItems.runePride), costTier3, manaDiamond, manaDiamond, summer, fire, manaQuartz);
 
 		rune(consumer, idFor("deception"), new ItemStack(BotaniaItems.runeDeception), 20000, spring, water, Ingredient.of(BotaniaItems.pixieDust), Ingredient.of(BotaniaItems.dreamwoodTwig), Ingredient.of(BotaniaBlocks.manaDiamondBlock));
+		rune(consumer, idFor("light"), new ItemStack(BotaniaItems.runeLight), costTier2, Ingredient.of(BotaniaItems.runeMana), Ingredient.of(Items.GLOWSTONE_DUST), Ingredient.of(Items.GLOWSTONE_DUST), manaSteel);
+		rune(consumer, idFor("shadow"), new ItemStack(BotaniaItems.runeShadow), costTier2, Ingredient.of(BotaniaItems.runeMana), Ingredient.of(Items.INK_SAC), Ingredient.of(Items.INK_SAC), manaSteel);
+		rune(consumer, idFor("storm"), new ItemStack(BotaniaItems.runeStorm), costTier3, air, water, Ingredient.of(Items.LIGHTNING_ROD), Ingredient.of(BotaniaItems.manaPearl));
 
 		head(consumer, idFor("head"), new ItemStack(Items.PLAYER_HEAD), 22500, Ingredient.of(Items.SKELETON_SKULL), Ingredient.of(BotaniaItems.pixieDust), Ingredient.of(Items.PRISMARINE_CRYSTALS), Ingredient.of(Items.NAME_TAG, Items.WRITTEN_BOOK), Ingredient.of(Items.GOLDEN_APPLE));
 		rune(consumer, idFor("wither_mana_rose"), new ItemStack(BotaniaFlowerBlocks.witherManaRose), costWitherManaRose,

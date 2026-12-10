@@ -1,0 +1,13 @@
+{
+  "type": "botania:runic_altar",
+  "ingredients": [
+    "botania:rune_mana",
+    "minecraft:glowstone_dust",
+    "minecraft:glowstone_dust",
+    "#botania:manasteel_ingots"
+  ],
+  "mana": 8000,
+  "output": {
+    "id": "botania:rune_light"
+  }
+}

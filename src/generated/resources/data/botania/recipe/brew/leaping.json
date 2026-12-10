@@ -1,0 +1,9 @@
+{
+  "type": "botania:brew",
+  "brew": "botania:leaping",
+  "ingredients": [
+    "minecraft:nether_wart",
+    "minecraft:rabbit_foot",
+    "minecraft:feather"
+  ]
+}

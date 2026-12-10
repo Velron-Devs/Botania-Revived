@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "D": "#botania:mana_dusts",
+    "R": "botania:rune_mana",
+    "W": "#minecraft:wool"
+  },
+  "pattern": [
+    "WRW",
+    "WDW",
+    " W "
+  ],
+  "result": {
+    "id": "botania:rune_pouch"
+  }
+}

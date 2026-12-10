@@ -37,6 +37,9 @@ public class BotaniaBrews {
 	public static final Brew bloodthirst = make(20000, new MobEffectInstance(BotaniaMobEffects.bloodthrst, 7200, 0));
 	public static final Brew overload = new Brew(0x232323, 12000, new MobEffectInstance(MobEffects.STRENGTH, 1800, 3), new MobEffectInstance(MobEffects.SPEED, 1800, 2), new MobEffectInstance(MobEffects.WEAKNESS, 3600, 1), new MobEffectInstance(MobEffects.HUNGER, 200, 2));
 	public static final Brew clear = make(4000, new MobEffectInstance(BotaniaMobEffects.clear, 0, 0));
+	public static final Brew shadows = make(800, new MobEffectInstance(MobEffects.INVISIBILITY, 3600, 0)).setNotBloodPendantInfusable().setNotIncenseInfusable();
+	public static final Brew vigor = new Brew(0xE0B050, 500, new MobEffectInstance(MobEffects.HASTE, 1800, 1), new MobEffectInstance(MobEffects.SPEED, 1800, 0));
+	public static final Brew leaping = make(300, new MobEffectInstance(MobEffects.JUMP_BOOST, 1800, 1));
 
 	public static void submitRegistrations(BiConsumer<Brew, Identifier> r) {
 		r.accept(fallbackBrew, prefix("fallback"));
@@ -60,6 +63,9 @@ public class BotaniaBrews {
 		r.accept(bloodthirst, prefix(LibBrewNames.BLOODTHIRST));
 		r.accept(allure, prefix(LibBrewNames.ALLURE));
 		r.accept(clear, prefix(LibBrewNames.CLEAR));
+		r.accept(shadows, prefix(LibBrewNames.SHADOWS));
+		r.accept(vigor, prefix(LibBrewNames.VIGOR));
+		r.accept(leaping, prefix(LibBrewNames.LEAPING));
 	}
 
 	private static Brew make(int cost, MobEffectInstance... effects) {

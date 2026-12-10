@@ -51,6 +51,9 @@ public class BrewProvider extends BotaniaRecipeProvider {
 		brew(consumer, idFor("bloodthirst"), BotaniaBrews.bloodthirst, Ingredient.of(Items.NETHER_WART), Ingredient.of(Items.FERMENTED_SPIDER_EYE), Ingredient.of(Items.LAPIS_LAZULI), Ingredient.of(Items.FIRE_CHARGE), Ingredient.of(Items.IRON_INGOT));
 		brew(consumer, idFor("allure"), BotaniaBrews.allure, Ingredient.of(Items.NETHER_WART), Ingredient.of(Items.COD), Ingredient.of(Items.QUARTZ), Ingredient.of(Items.GOLDEN_CARROT));
 		brew(consumer, idFor("clear"), BotaniaBrews.clear, Ingredient.of(Items.NETHER_WART), Ingredient.of(Items.QUARTZ), Ingredient.of(Items.EMERALD), Ingredient.of(Items.MELON_SLICE));
+		brew(consumer, idFor("shadows"), BotaniaBrews.shadows, Ingredient.of(Items.NETHER_WART), Ingredient.of(Items.FERMENTED_SPIDER_EYE), Ingredient.of(Items.INK_SAC));
+		brew(consumer, idFor("vigor"), BotaniaBrews.vigor, Ingredient.of(Items.NETHER_WART), Ingredient.of(Items.SUGAR), Ingredient.of(Items.GOLD_NUGGET), Ingredient.of(Items.REDSTONE));
+		brew(consumer, idFor("leaping"), BotaniaBrews.leaping, Ingredient.of(Items.NETHER_WART), Ingredient.of(Items.RABBIT_FOOT), Ingredient.of(Items.FEATHER));
 	}
 
 	private static Identifier idFor(String s) {

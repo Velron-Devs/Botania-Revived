@@ -1,0 +1,13 @@
+{
+  "type": "botania:runic_altar",
+  "ingredients": [
+    "botania:rune_mana",
+    "minecraft:ink_sac",
+    "minecraft:ink_sac",
+    "#botania:manasteel_ingots"
+  ],
+  "mana": 8000,
+  "output": {
+    "id": "botania:rune_shadow"
+  }
+}

@@ -105,7 +105,7 @@ public class ConventionItemTagProvider extends IntrinsicHolderTagsProvider<Item>
 	}
 
 	private void generateToolTags() {
-		this.tag(Tags.Items.TOOLS_SHEAR).add(manasteelShears, elementiumShears);
+		this.tag(Tags.Items.TOOLS_SHEAR).add(manasteelShears, elementiumShears, terraShears, gaiaTerraShears);
 		this.tag(Tags.Items.TOOLS_BOW).add(livingwoodBow, crystalBow);
 	}
 

@@ -411,7 +411,8 @@ public class Botania {
 		});
 		bus.addListener((ItemEntityPickupEvent.Pre e) -> {
 			if (FlowerPouchItem.onPickupItem(e.getItemEntity(), e.getPlayer())
-					|| PetalPouchItem.onPickupItem(e.getItemEntity(), e.getPlayer())) {
+					|| PetalPouchItem.onPickupItem(e.getItemEntity(), e.getPlayer())
+					|| RunePouchItem.onPickupItem(e.getItemEntity(), e.getPlayer())) {
 				e.setCanPickup(TriState.FALSE);
 			}
 		});
@@ -514,7 +515,8 @@ public class Botania {
 			BotaniaItems.manaRing, BandOfManaItem.ManaItemImpl::new,
 			BotaniaItems.manaRingGreater, GreaterBandOfManaItem.GreaterManaItemImpl::new,
 			BotaniaItems.manaTablet, ManaTabletItem.ManaItemImpl::new,
-			BotaniaItems.terraPick, TerraShattererItem.ManaItemImpl::new
+			BotaniaItems.terraPick, TerraShattererItem.ManaItemImpl::new,
+			BotaniaItems.gaiaTerraPick, TerraShattererItem.ManaItemImpl::new
 	));
 
 	private static final Supplier<Map<Item, Function<ItemStack, Relic>>> RELIC = Suppliers.memoize(() -> Map.of(
@@ -534,9 +536,10 @@ public class Botania {
 
 	private void addSignBlocks(BlockEntityTypeAddBlocksEvent event) {
 		event.modify(BlockEntityType.SIGN, BotaniaBlocks.livingwoodSign, BotaniaBlocks.livingwoodWallSign,
-				BotaniaBlocks.dreamwoodSign, BotaniaBlocks.dreamwoodWallSign);
+				BotaniaBlocks.dreamwoodSign, BotaniaBlocks.dreamwoodWallSign, BotaniaBlocks.shimmerwoodSign, BotaniaBlocks.shimmerwoodWallSign);
 		event.modify(BlockEntityType.HANGING_SIGN, BotaniaBlocks.livingwoodHangingSign, BotaniaBlocks.livingwoodWallHangingSign,
-				BotaniaBlocks.dreamwoodHangingSign, BotaniaBlocks.dreamwoodWallHangingSign);
+				BotaniaBlocks.dreamwoodHangingSign, BotaniaBlocks.dreamwoodWallHangingSign,
+				BotaniaBlocks.shimmerwoodHangingSign, BotaniaBlocks.shimmerwoodWallHangingSign);
 	}
 
 	private void registerCapabilities(RegisterCapabilitiesEvent e) {

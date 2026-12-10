@@ -21,6 +21,9 @@ public final class LibBrewNames {
 	public static final String EMPTINESS = "emptiness";
 	public static final String BLOODTHIRST = "bloodthirst";
 	public static final String OVERLOAD = "overload";
+	public static final String SHADOWS = "shadows";
+	public static final String VIGOR = "vigor";
+	public static final String LEAPING = "leaping";
 	public static final String ALLURE = "allure";
 	public static final String CLEAR = "clear";
 

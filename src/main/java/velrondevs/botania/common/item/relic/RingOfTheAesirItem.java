@@ -107,6 +107,7 @@ public class RingOfTheAesirItem extends RingOfLokiItem {
 		tooltip.accept(Component.translatable("botaniamisc.aesirRing.thor").withStyle(ChatFormatting.GREEN));
 		tooltip.accept(Component.translatable("botaniamisc.aesirRing.loki").withStyle(ChatFormatting.BLUE));
 		tooltip.accept(Component.translatable("botaniamisc.aesirRing.odin").withStyle(ChatFormatting.RED));
+		tooltip.accept(Component.translatable("botaniamisc.aesirRing.split").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
 		super.appendHoverText(stack, context, tooltipDisplay, tooltip, flags);
 	}
 }

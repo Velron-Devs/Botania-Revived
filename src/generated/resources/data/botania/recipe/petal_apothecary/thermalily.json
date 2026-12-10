@@ -5,7 +5,8 @@
     "#botania:petals/orange",
     "#botania:petals/orange",
     "botania:rune_earth",
-    "botania:rune_fire"
+    "botania:rune_fire",
+    "botania:rune_storm"
   ],
   "output": {
     "id": "botania:thermalily"

@@ -436,6 +436,30 @@ public class CraftingRecipeProvider extends BotaniaRecipeProvider {
 				.pattern("SSS")
 				.unlockedBy("has_item", conditionsFromTag(BotaniaTags.Items.INGOTS_MANASTEEL))
 				.save(consumer);
+		ShapedRecipeBuilder.shaped(items(), RecipeCategory.DECORATIONS, BotaniaBlocks.runeBox)
+				.define('P', BotaniaBlocks.livingwoodPlanks)
+				.define('R', BotaniaItems.runeMana)
+				.pattern("PRP")
+				.pattern("P P")
+				.pattern("PPP")
+				.unlockedBy("has_item", conditionsFromItem(BotaniaItems.runeMana))
+				.save(consumer);
+		ShapedRecipeBuilder.shaped(items(), RecipeCategory.DECORATIONS, BotaniaBlocks.flowerBox)
+				.define('P', BotaniaBlocks.livingwoodPlanks)
+				.define('F', BotaniaTags.Items.MYSTICAL_FLOWERS)
+				.pattern("PFP")
+				.pattern("P P")
+				.pattern("PPP")
+				.unlockedBy("has_item", conditionsFromTag(BotaniaTags.Items.MYSTICAL_FLOWERS))
+				.save(consumer);
+		ShapedRecipeBuilder.shaped(items(), RecipeCategory.DECORATIONS, BotaniaBlocks.petalBox)
+				.define('P', BotaniaBlocks.livingwoodPlanks)
+				.define('F', BotaniaTags.Items.PETALS)
+				.pattern("PFP")
+				.pattern("P P")
+				.pattern("PPP")
+				.unlockedBy("has_item", conditionsFromTag(BotaniaTags.Items.PETALS))
+				.save(consumer);
 		ShapedRecipeBuilder.shaped(items(), RecipeCategory.DECORATIONS, BotaniaBlocks.incensePlate)
 				.define('S', BotaniaBlocks.livingwoodSlab)
 				.define('W', BotaniaTags.Items.LIVINGWOOD_LOGS)
@@ -1030,6 +1054,24 @@ public class CraftingRecipeProvider extends BotaniaRecipeProvider {
 				conditionsFromTag(BotaniaTags.Items.INGOTS_ELEMENTIUM), BotaniaItems.elementiumSword, BotaniaItems.elementiumPick, BotaniaItems.elementiumAxe,
 				BotaniaItems.elementiumHoe, BotaniaItems.elementiumShovel, BotaniaItems.elementiumShears);
 
+		ShapedRecipeBuilder.shaped(items(), RecipeCategory.TOOLS, BotaniaItems.terraShears)
+				.define('#', BotaniaItems.terrasteel)
+				.pattern(" #")
+				.pattern("# ")
+				.unlockedBy("has_item", conditionsFromItem(BotaniaItems.terrasteel))
+				.save(consumer);
+		for (ItemLike[] pair : new ItemLike[][] {
+				{ BotaniaItems.gaiaTerraSword, BotaniaItems.terraSword },
+				{ BotaniaItems.gaiaTerraAxe, BotaniaItems.terraAxe },
+				{ BotaniaItems.gaiaTerraShears, BotaniaItems.terraShears } }) {
+			ShapedRecipeBuilder.shaped(items(), RecipeCategory.TOOLS, pair[0])
+					.define('G', BotaniaItems.gaiaIngot)
+					.define('A', pair[1])
+					.pattern("GAG")
+					.unlockedBy("has_prev_tier", conditionsFromItem(pair[1]))
+					.save(WrapperResult.shaped(ArmorUpgradeRecipe::new, consumer));
+		}
+
 		ShapedRecipeBuilder.shaped(items(), RecipeCategory.COMBAT, BotaniaItems.terraSword)
 				.define('S', BotaniaItems.livingwoodTwig)
 				.define('I', BotaniaTags.Items.INGOTS_TERRASTEEL)
@@ -1047,6 +1089,15 @@ public class CraftingRecipeProvider extends BotaniaRecipeProvider {
 				.pattern(" L ")
 				.unlockedBy("has_item", conditionsFromTag(BotaniaTags.Items.INGOTS_TERRASTEEL))
 				.save(WrapperResult.shaped(ManaUpgradeRecipe::new, consumer));
+		ShapedRecipeBuilder.shaped(items(), RecipeCategory.TOOLS, BotaniaItems.gaiaTerraPick)
+				.define('T', BotaniaItems.terraPick)
+				.define('I', BotaniaItems.gaiaIngot)
+				.define('L', BotaniaItems.livingwoodTwig)
+				.pattern("ITI")
+				.pattern("ILI")
+				.pattern(" L ")
+				.unlockedBy("has_item", conditionsFromItem(BotaniaItems.terraPick))
+				.save(WrapperResult.shaped(ArmorUpgradeRecipe::new, consumer));
 		ShapedRecipeBuilder.shaped(items(), RecipeCategory.TOOLS, BotaniaItems.terraAxe)
 				.define('S', BotaniaItems.livingwoodTwig)
 				.define('T', BotaniaTags.Items.INGOTS_TERRASTEEL)
@@ -1332,6 +1383,15 @@ public class CraftingRecipeProvider extends BotaniaRecipeProvider {
 				.pattern("WDW")
 				.pattern(" W ")
 				.unlockedBy("has_item", conditionsFromTag(BotaniaTags.Items.DUSTS_MANA))
+				.save(consumer);
+		ShapedRecipeBuilder.shaped(items(), RecipeCategory.TOOLS, BotaniaItems.runePouch)
+				.define('R', BotaniaItems.runeMana)
+				.define('D', BotaniaTags.Items.DUSTS_MANA)
+				.define('W', ItemTags.WOOL)
+				.pattern("WRW")
+				.pattern("WDW")
+				.pattern(" W ")
+				.unlockedBy("has_item", conditionsFromItem(BotaniaItems.runeMana))
 				.save(consumer);
 		ShapelessRecipeBuilder.shapeless(items(), RecipeCategory.TRANSPORTATION, BotaniaItems.poolMinecart)
 				.requires(Items.MINECART)
@@ -2162,6 +2222,28 @@ public class CraftingRecipeProvider extends BotaniaRecipeProvider {
 		slabShape(BotaniaBlocks.shimmerrockSlab, BotaniaBlocks.shimmerrock).save(consumer);
 		stairs(BotaniaBlocks.shimmerwoodPlankStairs, BotaniaBlocks.shimmerwoodPlanks).save(consumer);
 		slabShape(BotaniaBlocks.shimmerwoodPlankSlab, BotaniaBlocks.shimmerwoodPlanks).save(consumer);
+		for (Block[] set : new Block[][] {
+				{ BotaniaBlocks.livingwoodPlanks, BotaniaBlocks.livingwoodTrapdoor, BotaniaBlocks.livingwoodButton, BotaniaBlocks.livingwoodPressurePlate },
+				{ BotaniaBlocks.dreamwoodPlanks, BotaniaBlocks.dreamwoodTrapdoor, BotaniaBlocks.dreamwoodButton, BotaniaBlocks.dreamwoodPressurePlate },
+				{ BotaniaBlocks.shimmerwoodPlanks, BotaniaBlocks.shimmerwoodTrapdoor, BotaniaBlocks.shimmerwoodButton, BotaniaBlocks.shimmerwoodPressurePlate } }) {
+			ShapedRecipeBuilder.shaped(items(), RecipeCategory.REDSTONE, set[1], 2).define('#', set[0]).pattern("###").pattern("###")
+					.unlockedBy("has_item", conditionsFromItem(set[0])).save(consumer);
+			ShapedRecipeBuilder.shaped(items(), RecipeCategory.REDSTONE, set[2]).define('#', set[0]).pattern("#")
+					.unlockedBy("has_item", conditionsFromItem(set[0])).save(consumer);
+			ShapedRecipeBuilder.shaped(items(), RecipeCategory.REDSTONE, set[3]).define('#', set[0]).pattern("##")
+					.unlockedBy("has_item", conditionsFromItem(set[0])).save(consumer);
+		}
+		fence(BotaniaBlocks.shimmerwoodFence, BotaniaBlocks.shimmerwoodPlanks).save(consumer);
+		fenceGate(BotaniaBlocks.shimmerwoodFenceGate, BotaniaBlocks.shimmerwoodPlanks).save(consumer);
+		ShapedRecipeBuilder.shaped(items(), RecipeCategory.REDSTONE, BotaniaBlocks.shimmerwoodDoor, 3).group("wooden_door")
+				.define('#', BotaniaBlocks.shimmerwoodPlanks).pattern("##").pattern("##").pattern("##")
+				.unlockedBy("has_item", conditionsFromItem(BotaniaBlocks.shimmerwoodPlanks)).save(consumer);
+		ShapedRecipeBuilder.shaped(items(), RecipeCategory.MISC, BotaniaBlocks.shimmerwoodSign, 3).group("wooden_sign")
+				.define('#', BotaniaBlocks.shimmerwoodPlanks).define('X', Items.STICK).pattern("###").pattern("###").pattern(" X ")
+				.unlockedBy("has_item", conditionsFromItem(BotaniaBlocks.shimmerwoodPlanks)).save(consumer);
+		ShapedRecipeBuilder.shaped(items(), RecipeCategory.MISC, BotaniaBlocks.shimmerwoodHangingSign, 6).group("hanging_sign")
+				.define('#', BotaniaBlocks.shimmerwoodPlanks).define('X', Items.IRON_CHAIN).pattern("X X").pattern("###").pattern("###")
+				.unlockedBy("has_item", conditionsFromItem(BotaniaBlocks.shimmerwoodPlanks)).save(consumer);
 
 		for (String variant : LibBlockNames.METAMORPHIC_VARIANTS) {
 			registerForMetamorphic(consumer, variant);

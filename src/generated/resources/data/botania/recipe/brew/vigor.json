@@ -1,0 +1,10 @@
+{
+  "type": "botania:brew",
+  "brew": "botania:vigor",
+  "ingredients": [
+    "minecraft:nether_wart",
+    "minecraft:sugar",
+    "minecraft:gold_nugget",
+    "minecraft:redstone"
+  ]
+}

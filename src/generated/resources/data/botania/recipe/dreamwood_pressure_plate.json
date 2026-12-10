@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "#": "botania:dreamwood_planks"
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "id": "botania:dreamwood_pressure_plate"
+  }
+}

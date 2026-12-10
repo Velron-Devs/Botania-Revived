@@ -20,6 +20,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.*;
+import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
@@ -75,6 +76,15 @@ public class TerraShattererItem extends ManasteelPickaxeItem implements Sequenti
 
 	public TerraShattererItem(Properties props) {
 		super(BotaniaAPI.instance().getTerrasteelItemTier(), props, -2.8F);
+	}
+
+	protected TerraShattererItem(ToolMaterial material, Properties props) {
+		super(material, props, -2.8F);
+	}
+
+	/** Extra levels of mining area on top of the mana rank. */
+	protected int areaBonus() {
+		return 0;
 	}
 
 	@Override
@@ -212,7 +222,7 @@ public class TerraShattererItem extends ManasteelPickaxeItem implements Sequenti
 		boolean doZ = thor || side.getStepZ() == 0;
 
 		int origLevel = getLevel(stack);
-		int level = origLevel + (thor ? 1 : 0);
+		int level = origLevel + (thor ? 1 : 0) + areaBonus();
 		if (StoneOfTemperanceItem.hasTemperanceActive(player) && level > 2) {
 			level = 2;
 		}

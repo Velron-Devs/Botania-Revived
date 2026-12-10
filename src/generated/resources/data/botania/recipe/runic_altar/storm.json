@@ -1,0 +1,13 @@
+{
+  "type": "botania:runic_altar",
+  "ingredients": [
+    "botania:rune_air",
+    "botania:rune_water",
+    "minecraft:lightning_rod",
+    "botania:mana_pearl"
+  ],
+  "mana": 12000,
+  "output": {
+    "id": "botania:rune_storm"
+  }
+}
