@@ -1,12 +1,12 @@
 # Botania Revived (NeoForge)
 
-This is an unofficial, modified port of [Botania](https://www.curseforge.com/minecraft/mc-mods/botania) to NeoForge, based on the original by [Vazkii](https://www.curseforge.com/members/vazkii/projects) and the Botania contributors. The current release **Minecraft 1.21.1**.
+This is an unofficial, modified port of [Botania](https://www.curseforge.com/minecraft/mc-mods/botania) to NeoForge, based on the original by [Vazkii](https://www.curseforge.com/members/vazkii/projects) and the Botania contributors. It is available for **Minecraft 1.21.1** and **Minecraft 26.1.2**.
 
 Botania is distributed under the [Botania License](https://botaniamod.net/license.html), which permits the use, sharing and adaptation of the mod subject to its license terms: credit to Vazkii as the creator, indicating that this is an altered version, no charging for the distribution, and keeping the project open source. This project follows those terms and is not affiliated with or endorsed by Vazkii or the Botania team.
 
 Botania is a tech mod themed around natural magic: you grow flowers that generate and process mana, move that mana around with spreaders and sparks, and use it in mana pools, runic altars, elven trade, terrestrial agglomeration and the fight against the Gaia Guardian. Everything is documented in an in-game book, the Lexica Botania (Patchouli).
 
-The current build is for **Minecraft 1.21.1 on NeoForge (21.1.240 or newer)**; a Minecraft 26.1.2 (NeoForge) port is planned. It was ported and adapted to the NeoForge APIs by VelronDevs. The content is still Botania: this port keeps the namespace `botania` and the mod id `botania`.
+Builds are available for **Minecraft 1.21.1 on NeoForge (21.1.240 or newer)** and **Minecraft 26.1.2 on NeoForge (26.1.2.100 or newer)**. It was ported and adapted to the NeoForge APIs by VelronDevs. The content is still Botania: this port keeps the namespace `botania` and the mod id `botania`.
 
 ## Important notes
 
@@ -16,9 +16,9 @@ The current build is for **Minecraft 1.21.1 on NeoForge (21.1.240 or newer)**; a
 
 ## Features
 
-The feature list below was checked against the Minecraft 1.21.1 (NeoForge) build.
+The feature list below was checked against the Minecraft 1.21.1 (NeoForge) build. On 26.1.2, the Ars Nouveau, Botany Pots and EMI integrations are not available.
 
-*   Port of Botania to NeoForge: Minecraft 1.21.1 (NeoForge 21.1.240). A Minecraft 26.1.2 (NeoForge) port is planned.
+*   Port of Botania to NeoForge for Minecraft 1.21.1 (NeoForge 21.1.240) and Minecraft 26.1.2 (NeoForge 26.1.2.100).
     
 *   In-game Lexica Botania built with Patchouli, with all of its text available in English and Spanish.
     
@@ -54,7 +54,7 @@ The feature list below was checked against the Minecraft 1.21.1 (NeoForge) build
 
 ## Supported versions and requirements
 
-Available now: Minecraft 1.21.1 (NeoForge). Planned: Minecraft 26.1.2 (NeoForge).
+Available now: Minecraft 1.21.1 and Minecraft 26.1.2 (NeoForge).
 
 **Minecraft 1.21.1 build**
 
@@ -63,9 +63,12 @@ Available now: Minecraft 1.21.1 (NeoForge). Planned: Minecraft 26.1.2 (NeoForge)
 *   Java 21
 *   [Patchouli](https://www.curseforge.com/minecraft/mc-mods/patchouli) for 1.21.1 (build 1.21.1-93 or newer, required)
 
-**Minecraft 26.1.2 build (planned, not released)**
+**Minecraft 26.1.2 build**
 
-*   Not released yet. Its requirements will be listed on its file page once it is published; the versions listed above apply to the 1.21.1 build only.
+*   Minecraft 26.1.2
+*   NeoForge 26.1.2.100 or newer
+*   Java 25
+*   [Patchouli](https://www.curseforge.com/minecraft/mc-mods/patchouli) for 26.1 (build 26.1-94 or newer, required)
 
 ## License and attribution
 
