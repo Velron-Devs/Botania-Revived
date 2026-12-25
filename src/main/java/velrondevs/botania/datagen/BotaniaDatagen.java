@@ -19,6 +19,19 @@ import velrondevs.botania.datagen.providers.integration.PatchouliBookProvider;
 import velrondevs.botania.datagen.providers.integration.QuarkAttributeTooltipProvider;
 import velrondevs.botania.datagen.providers.integration.ThaumaturgeDataProvider;
 import velrondevs.botania.datagen.providers.lang.BotaniaLanguageProvider;
+import velrondevs.botania.datagen.providers.lang.languages.BrazilianPortugueseLanguageProvider;
+import velrondevs.botania.datagen.providers.lang.languages.BritishEnglishLanguageProvider;
+import velrondevs.botania.datagen.providers.lang.languages.DutchLanguageProvider;
+import velrondevs.botania.datagen.providers.lang.languages.FrenchLanguageProvider;
+import velrondevs.botania.datagen.providers.lang.languages.GermanLanguageProvider;
+import velrondevs.botania.datagen.providers.lang.languages.JapaneseLanguageProvider;
+import velrondevs.botania.datagen.providers.lang.languages.KoreanLanguageProvider;
+import velrondevs.botania.datagen.providers.lang.languages.RussianLanguageProvider;
+import velrondevs.botania.datagen.providers.lang.languages.SimplifiedChineseLanguageProvider;
+import velrondevs.botania.datagen.providers.lang.languages.SpanishLanguageProvider;
+import velrondevs.botania.datagen.providers.lang.languages.TraditionalChineseLanguageProvider;
+import velrondevs.botania.datagen.providers.lang.languages.TurkishLanguageProvider;
+import velrondevs.botania.datagen.providers.lang.languages.UkrainianLanguageProvider;
 import velrondevs.botania.datagen.providers.loot.BotaniaLootTableProvider;
 import velrondevs.botania.datagen.providers.models.BlockShapeModelProvider;
 import velrondevs.botania.datagen.providers.models.BlockstateProvider;
@@ -113,22 +126,22 @@ public class BotaniaDatagen {
         
 		// Langs
 		generator.addProvider(client, new BotaniaLanguageProvider(output)); // Default (en_us)
-		generator.addProvider(client, new BotaniaLanguageProvider.DEDE(output)); // German
-		generator.addProvider(client, new BotaniaLanguageProvider.ENGB(output)); // British English
-		generator.addProvider(client, new BotaniaLanguageProvider.ESAR(output)); // Argentine Spanish
-		generator.addProvider(client, new BotaniaLanguageProvider.ESCL(output)); // Chilean Spanish
-		generator.addProvider(client, new BotaniaLanguageProvider.ESES(output)); // Spain Spanish
-		generator.addProvider(client, new BotaniaLanguageProvider.ESMX(output)); // Mexican Spanish
-		generator.addProvider(client, new BotaniaLanguageProvider.FRFR(output)); // French
-		generator.addProvider(client, new BotaniaLanguageProvider.JAJP(output)); // Japanese
-		generator.addProvider(client, new BotaniaLanguageProvider.KOKR(output)); // Korean
-		generator.addProvider(client, new BotaniaLanguageProvider.NLNL(output)); // Dutch
-		generator.addProvider(client, new BotaniaLanguageProvider.PTBR(output)); // Brazilian Portuguese
-		generator.addProvider(client, new BotaniaLanguageProvider.RURU(output)); // Russian
-		generator.addProvider(client, new BotaniaLanguageProvider.TRTR(output)); // Turkish
-		generator.addProvider(client, new BotaniaLanguageProvider.UKUA(output)); // Ukrainian
-		generator.addProvider(client, new BotaniaLanguageProvider.ZHCN(output)); // Chinese Simplified
-		generator.addProvider(client, new BotaniaLanguageProvider.ZHTW(output)); // Chinese Traditional
+		generator.addProvider(client, new GermanLanguageProvider(output)); // German
+		generator.addProvider(client, new BritishEnglishLanguageProvider(output)); // British English
+		generator.addProvider(client, new SpanishLanguageProvider(output, SpanishLanguageProvider.ARGENTINA)); // Argentine Spanish
+		generator.addProvider(client, new SpanishLanguageProvider(output, SpanishLanguageProvider.CHILE)); // Chilean Spanish
+		generator.addProvider(client, new SpanishLanguageProvider(output, SpanishLanguageProvider.SPAIN)); // Spain Spanish
+		generator.addProvider(client, new SpanishLanguageProvider(output, SpanishLanguageProvider.MEXICO)); // Mexican Spanish
+		generator.addProvider(client, new FrenchLanguageProvider(output)); // French
+		generator.addProvider(client, new JapaneseLanguageProvider(output)); // Japanese
+		generator.addProvider(client, new KoreanLanguageProvider(output)); // Korean
+		generator.addProvider(client, new DutchLanguageProvider(output)); // Dutch
+		generator.addProvider(client, new BrazilianPortugueseLanguageProvider(output)); // Brazilian Portuguese
+		generator.addProvider(client, new RussianLanguageProvider(output)); // Russian
+		generator.addProvider(client, new TurkishLanguageProvider(output)); // Turkish
+		generator.addProvider(client, new UkrainianLanguageProvider(output)); // Ukrainian
+		generator.addProvider(client, new SimplifiedChineseLanguageProvider(output)); // Chinese Simplified
+		generator.addProvider(client, new TraditionalChineseLanguageProvider(output)); // Chinese Traditional
 
 		BotaniaModules.gatherData(evt, lookup);
 	}
