@@ -158,6 +158,54 @@ Botania Extras, Exploration, Creative Crafting and Asgard are enabled by default
 
 With a module disabled its blocks, items, recipes, loot and client rendering are not registered at all. Every module has its own key in the same section (`modules.botania_extras` for Botania Extras, `modules.skybox` for Skybox, `modules.exploration` for Exploration, `modules.creative` for Creative Crafting, `modules.asg` for Asgard, and so on for future modules).
 
+## Adding or changing a translation
+
+The files in `src/generated/resources/assets/botania/lang/` are generated, so do not edit them: change the classes in `src/main/java/velrondevs/botania/datagen/providers/lang/` instead. English is in `BotaniaLanguageProvider`, and each other language has its own class in `languages/`.
+
+**To change a language that is already there**, edit its class and go to step 3.
+
+**To add a new one**, Polish for example:
+
+1. Create `languages/PolishLanguageProvider.java`, with the [code of the language](https://minecraft.wiki/w/Language) in lowercase:
+
+   ```java
+   package velrondevs.botania.datagen.providers.lang.languages;
+
+   import net.minecraft.data.PackOutput;
+
+   import velrondevs.botania.common.lib.LibMisc;
+   import velrondevs.botania.datagen.providers.lang.OrderedLanguageProvider;
+
+   /** Polish. */
+   public class PolishLanguageProvider extends OrderedLanguageProvider {
+   	public PolishLanguageProvider(PackOutput output) {
+   		super(output, LibMisc.MOD_ID, "pl_pl");
+   	}
+
+   	@Override
+   	protected void addTranslations() {
+   		add("itemGroup.botania", "Botania");
+   		add("itemGroup.botania.accessories", "Akcesoria");
+   		gap();
+   		add("18stones.enabled", "...");
+   	}
+   }
+   ```
+
+   - The keys are those of `BotaniaLanguageProvider`. Keep its order and its `gap()` calls (blank lines), because the file is written in the order of the class.
+   - Leave out what you do not translate, and the game shows it in English. Do not copy the English text: it would not change when the original does.
+   - Keep the codes inside the texts, such as `%s` or `$(item)`.
+
+2. Register it in `BotaniaDatagen`, under `// Langs`:
+
+   ```java
+   evt.addProvider(new PolishLanguageProvider(output)); // Polish
+   ```
+
+3. Run `./gradlew runClientData`, which writes `pl_pl.json`.
+4. Commit the class, `BotaniaDatagen` and the generated file. If other generated files change too, leave them out.
+
+**To add a variant of Spanish**, add its code to `SpanishLanguageProvider` with a method like `changeForMexico()`, which only lists what differs from Spain: `replace("key", "text");`, and register it in `BotaniaDatagen` like the others. Argentina and Chile use Spain's texts for now.
 ## Reporting issues
 
 Please report bugs and suggestions on this [Github issues](https://github.com/Velron-Devs/Botania-Revived) and include your logs. Do not contact Vazkii or the official Botania team about problems in this port.
