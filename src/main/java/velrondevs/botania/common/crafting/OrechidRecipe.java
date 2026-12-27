@@ -23,12 +23,18 @@ public class OrechidRecipe implements velrondevs.botania.api.recipe.OrechidRecip
 	private final StateIngredient input;
 	private final StateIngredient output;
 	private final int weight;
+	private final Optional<CacheableFunction> preUpdateFunction;
 	private final Optional<CacheableFunction> successFunction;
 
 	public OrechidRecipe(StateIngredient input, StateIngredient output, int weight, Optional<CacheableFunction> successFunction) {
+		this(input, output, weight, Optional.empty(), successFunction);
+	}
+
+	public OrechidRecipe(StateIngredient input, StateIngredient output, int weight, Optional<CacheableFunction> preUpdateFunction, Optional<CacheableFunction> successFunction) {
 		this.input = input;
 		this.output = output;
 		this.weight = weight;
+		this.preUpdateFunction = preUpdateFunction;
 		this.successFunction = successFunction;
 	}
 
@@ -45,6 +51,11 @@ public class OrechidRecipe implements velrondevs.botania.api.recipe.OrechidRecip
 	@Override
 	public int getWeight() {
 		return weight;
+	}
+
+	@Override
+	public Optional<CacheableFunction> getPreUpdateFunction() {
+		return this.preUpdateFunction;
 	}
 
 	@Override
@@ -68,13 +79,14 @@ public class OrechidRecipe implements velrondevs.botania.api.recipe.OrechidRecip
 				StateIngredientHelper.NON_AIR_CODEC.fieldOf("input").forGetter(OrechidRecipe::getInput),
 				StateIngredientHelper.NON_AIR_CODEC.fieldOf("output").forGetter(OrechidRecipe::getOutput),
 				Codec.INT.fieldOf("weight").forGetter(OrechidRecipe::getWeight),
+				CacheableFunction.CODEC.optionalFieldOf("pre_update_function").forGetter(OrechidRecipe::getPreUpdateFunction),
 				CacheableFunction.CODEC.optionalFieldOf("success_function").forGetter(OrechidRecipe::getSuccessFunction)
 		).apply(instance, OrechidRecipe::new));
 		public static final StreamCodec<RegistryFriendlyByteBuf, OrechidRecipe> STREAM_CODEC = StreamCodec.composite(
 				StateIngredientHelper.STREAM_CODEC, OrechidRecipe::getInput,
 				StateIngredientHelper.STREAM_CODEC, OrechidRecipe::getOutput,
 				ByteBufCodecs.VAR_INT, OrechidRecipe::getWeight,
-				(input, output, weight) -> new OrechidRecipe(input, output, weight, Optional.empty()));
+				(input, output, weight) -> new OrechidRecipe(input, output, weight, Optional.empty(), Optional.empty()));
 
 		@Override
 		public MapCodec<OrechidRecipe> codec() {

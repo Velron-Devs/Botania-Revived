@@ -157,6 +157,15 @@ public class BreweryBlockEntity extends SimpleInventoryBlockEntity implements Ma
 					level.addFreshEntity(outputItem);
 					level.blockEvent(worldPosition, BotaniaBlocks.brewery, CRAFT_EFFECT_EVENT, self.recipe.getBrew().getColor(output));
 
+					// consumed ingredients leave their crafting remainder (buckets, bottles, ...)
+					for (ItemStack remainingStack : self.recipe.getRemainingItems(new ContainerRecipeInput(self.getItemHandler()))) {
+						if (remainingStack.isEmpty()) {
+							continue;
+						}
+						ItemEntity remainder = new ItemEntity(level, worldPosition.getX() + 0.5, worldPosition.getY() + 1.5, worldPosition.getZ() + 0.5, remainingStack.copy());
+						level.addFreshEntity(remainder);
+					}
+
 					for (int i = 0; i < self.inventorySize(); i++) {
 						self.getItemHandler().setItem(i, ItemStack.EMPTY);
 					}

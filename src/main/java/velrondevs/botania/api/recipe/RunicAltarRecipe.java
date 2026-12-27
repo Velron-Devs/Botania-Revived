@@ -10,6 +10,8 @@ import org.jetbrains.annotations.NotNull;
 import velrondevs.botania.api.BotaniaAPI;
 import velrondevs.botania.registry.BotaniaBlocks;
 
+import java.util.List;
+
 public interface RunicAltarRecipe extends RecipeWithReagent {
 	Identifier TYPE_ID = Identifier.fromNamespaceAndPath(BotaniaAPI.MODID, "runic_altar");
 
@@ -19,6 +21,14 @@ public interface RunicAltarRecipe extends RecipeWithReagent {
 	}
 
 	int getManaUsage();
+
+	/**
+	 * Ingredients that have to be present in the altar but are not consumed: they are returned unchanged
+	 * (dropped as items) when the craft completes. They are also part of {@link #getIngredients()}.
+	 */
+	default List<Ingredient> getCatalysts() {
+		return List.of();
+	}
 
 	default boolean returnsRunes() {
 		return true;

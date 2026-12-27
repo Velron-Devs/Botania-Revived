@@ -20,16 +20,17 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
 import velrondevs.botania.common.helper.ItemNBTHelper;
+import velrondevs.botania.common.lib.BotaniaTags;
 import velrondevs.botania.common.item.equipment.tool.manasteel.ManasteelPickaxeItem;
 import velrondevs.botania.xplat.XplatAbstractions;
 
 public class VitreousPickaxeItem extends ManasteelPickaxeItem implements BlockStartBreakItem {
 	private static final String TAG_SILK_HACK = "botania:silk_hack";
 	private static final int MANA_PER_DAMAGE = 160;
-	private static final ToolMaterial MATERIAL = new ToolMaterial(BlockTags.INCORRECT_FOR_WOODEN_TOOL, 125, 4.8F, 0, 10, Tags.Items.GLASS_BLOCKS_COLORLESS);
+	private static final ToolMaterial MATERIAL = new ToolMaterial(BlockTags.INCORRECT_FOR_WOODEN_TOOL, 125, 3.9F, 0, 10, Tags.Items.GLASS_BLOCKS_COLORLESS);
 
 	public VitreousPickaxeItem(Properties props) {
-		super(MATERIAL, props, -1);
+		super(MATERIAL, props, -1, BotaniaTags.Blocks.MINEABLE_WITH_VITREOUS_PICKAXE);
 	}
 
 	@Override

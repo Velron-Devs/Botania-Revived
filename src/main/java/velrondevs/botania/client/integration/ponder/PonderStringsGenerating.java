@@ -20,7 +20,7 @@ final class PonderStringsGenerating {
 				"Each drink keeps it working for 2 seconds and gives about 13 Mana. Rain makes it 50% faster",
 				"A lone source block is drunk and disappears. Sources touching two or more other water blocks stay, so a 2x2 pool feeds it forever",
 				"It only stores 150 Mana and makes very little, so bind it to a Spreader and plant several of them",
-				"After one hour it withers and turns into a Dead Bush. Overgrowth Seeds do not speed it up"));
+				"After one hour it withers and turns into a Dead Bush"));
 		scenes.put("flower_thermalily", List.of(
 				"Burning Lava with the Thermalily",
 				"The Thermalily drinks Lava source blocks in the 8 blocks around it, on its own level. The Lava is consumed",

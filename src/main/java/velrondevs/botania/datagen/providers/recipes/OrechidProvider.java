@@ -1,5 +1,6 @@
 package velrondevs.botania.datagen.providers.recipes;
 
+import net.minecraft.commands.CacheableFunction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
@@ -9,6 +10,8 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+
+import org.jetbrains.annotations.Nullable;
 
 import velrondevs.botania.api.recipe.StateIngredient;
 import velrondevs.botania.common.crafting.MarimorphosisRecipe;
@@ -89,6 +92,15 @@ public class OrechidProvider extends BotaniaRecipeProvider {
 
 	protected void biomeStone(RecipeOutput consumer, Block output, TagKey<Biome> biome) {
 		consumer.accept(key(marimorphosisId(output)), new MarimorphosisRecipe(forTag(BotaniaTags.Blocks.MARIMORPHOSIS_CONVERTABLE), forBlock(output), 1, Optional.empty(), 11, biome), null);
+	}
+
+	/**
+	 * Orechid recipe with optional pre-update (run before the ore is placed) and success (run after) functions.
+	 */
+	protected void orechid(RecipeOutput consumer, Identifier id, StateIngredient input, StateIngredient output, int weight, @Nullable Identifier preUpdateFunction, @Nullable Identifier successFunction) {
+		consumer.accept(key(id), new OrechidRecipe(input, output, weight,
+				Optional.ofNullable(preUpdateFunction).map(CacheableFunction::new),
+				Optional.ofNullable(successFunction).map(CacheableFunction::new)), null);
 	}
 
 	protected static StateIngredient forBlock(Block block) {

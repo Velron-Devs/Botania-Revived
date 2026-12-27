@@ -2,6 +2,7 @@ package velrondevs.botania.common.block.flower.functional;
 
 import velrondevs.botania.common.block.RecipeLookup;
 
+import net.minecraft.commands.CacheableFunction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
@@ -29,6 +30,7 @@ import velrondevs.botania.xplat.XplatAbstractions;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.function.Predicate;
 import java.util.function.ToIntFunction;
 
@@ -86,6 +88,7 @@ public class OrechidBlockEntity extends FunctionalFlowerBlockEntity {
 		}
 
 		BlockState state = recipe.getOutput(level, coords).pick(level.getRandom());
+		executeFunction(coords, recipe.getPreUpdateFunction());
 		if (getLevel().setBlockAndUpdate(coords, state)) {
 			if (BotaniaConfig.common().blockBreakParticles()) {
 				getLevel().levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, coords, Block.getId(state));
@@ -94,17 +97,21 @@ public class OrechidBlockEntity extends FunctionalFlowerBlockEntity {
 			addMana(-getCost());
 			getLevel().gameEvent(null, GameEvent.BLOCK_CHANGE, coords);
 
-			var serverLevel = (ServerLevel) this.level;
-			var server = serverLevel.getServer();
-			recipe.getSuccessFunction().flatMap(function -> function.get(server.getFunctions())).ifPresent(command -> {
-				var context = server.getFunctions().getGameLoopSender()
-						.withLevel(serverLevel)
-						.withPosition(Vec3.atBottomCenterOf(coords));
-				server.getFunctions().execute(command, context);
-			});
+			executeFunction(coords, recipe.getSuccessFunction());
 
 			sync();
 		}
+	}
+
+	private void executeFunction(BlockPos coords, Optional<CacheableFunction> function) {
+		var serverLevel = (ServerLevel) this.level;
+		var server = serverLevel.getServer();
+		function.flatMap(f -> f.get(server.getFunctions())).ifPresent(command -> {
+			var context = server.getFunctions().getGameLoopSender()
+					.withLevel(serverLevel)
+					.withPosition(Vec3.atBottomCenterOf(coords));
+			server.getFunctions().execute(command, context);
+		});
 	}
 
 	private BlockPos getCoordsToPut() {

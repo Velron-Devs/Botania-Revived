@@ -8,7 +8,7 @@
       "tints": [
         {
           "type": "botania:tint",
-          "kind": "block"
+          "kind": "mana_pool"
         }
       ]
     },
@@ -18,7 +18,7 @@
       "tints": [
         {
           "type": "botania:tint",
-          "kind": "block"
+          "kind": "mana_pool"
         }
       ]
     },

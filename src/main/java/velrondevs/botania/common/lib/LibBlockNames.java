@@ -106,7 +106,6 @@ public final class LibBlockNames {
 	public static final String FLOATING_SPECIAL_FLOWER = "floating_special_flower";
 	public static final String MANA_FLAME = "mana_flame";
 	public static final String PRISM = "prism";
-	public static final String ENCHANTED_SOIL = "enchanted_soil";
 	public static final String PETAL_BLOCK_SUFFIX = "_petal_block";
 	public static final String CORPOREA_INDEX = "corporea_index";
 	public static final String CORPOREA_FUNNEL = "corporea_funnel";
@@ -165,6 +164,8 @@ public final class LibBlockNames {
 	public static final String FENCE_SUFFIX = "_fence";
 	public static final String FENCE_GATE_SUFFIX = "_fence_gate";
 	public static final String DOOR_SUFFIX = "_door";
+	public static final String BUTTON_SUFFIX = "_button";
+	public static final String PRESSURE_PLATE_SUFFIX = "_pressure_plate";
 	public static final String SIGN_SUFFIX = "_sign";
 	public static final String HANGING_SIGN_SUFFIX = "_hanging_sign";
 	public static final String POTTED_PREFIX = "potted_";

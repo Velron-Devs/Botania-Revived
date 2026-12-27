@@ -391,9 +391,6 @@ public class BotaniaRrvPlugin implements ReliableRecipeViewerClientPlugin {
 		seeds.forEach((seed, grass) -> list.add(new WorldInteractionClientRecipe(
 				BuiltInRegistries.ITEM.getKey(seed).withPrefix("world/grass_conversion/"), SlotContent.of(dirt), of(seed), of(grass))));
 
-		list.add(new WorldInteractionClientRecipe(prefix("world/grass_conversion/enchanted_soil"),
-				of(Blocks.GRASS_BLOCK), of(BotaniaItems.overgrowthSeed), of(BotaniaBlocks.enchantedSoil)));
-
 		Map<Item, SlotContent> rods = new LinkedHashMap<>();
 		rods.put(BotaniaItems.dirtRod, of(Blocks.DIRT));
 		rods.put(BotaniaItems.skyDirtRod, of(Blocks.DIRT));

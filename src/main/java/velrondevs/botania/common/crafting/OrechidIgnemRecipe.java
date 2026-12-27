@@ -21,8 +21,12 @@ public class OrechidIgnemRecipe extends OrechidRecipe {
 		super(input, output, weight, successFunction);
 	}
 
+	public OrechidIgnemRecipe(StateIngredient input, StateIngredient output, int weight, Optional<CacheableFunction> preUpdateFunction, Optional<CacheableFunction> successFunction) {
+		super(input, output, weight, preUpdateFunction, successFunction);
+	}
+
 	private OrechidIgnemRecipe(OrechidRecipe recipe) {
-		this(recipe.getInput(), recipe.getOutput(), recipe.getWeight(), recipe.getSuccessFunction());
+		this(recipe.getInput(), recipe.getOutput(), recipe.getWeight(), recipe.getPreUpdateFunction(), recipe.getSuccessFunction());
 	}
 
 	@NotNull

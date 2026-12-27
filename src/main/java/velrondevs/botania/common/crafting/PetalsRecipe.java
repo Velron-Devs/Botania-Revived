@@ -77,6 +77,15 @@ public class PetalsRecipe implements PetalApothecaryRecipe {
 		return ingredientsMissing.isEmpty();
 	}
 
+	/**
+	 * Consumed ingredients leave their crafting remainder (buckets, bottles, ...).
+	 */
+	@NotNull
+	@Override
+	public NonNullList<ItemStack> getRemainingItems(@NotNull RecipeInput inv) {
+		return RecipeUtils.getRemainingItemsSub(inv, stack -> null);
+	}
+
 	@NotNull
 	@Override
 	public final ItemStack getResultItem(@NotNull HolderLookup.Provider registries) {

@@ -1,6 +1,8 @@
 package velrondevs.botania.common.item.equipment.tool.manasteel;
 
 import org.jetbrains.annotations.Nullable;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
@@ -14,6 +16,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
 import org.jetbrains.annotations.NotNull;
@@ -44,7 +47,14 @@ public class ManasteelPickaxeItem extends Item implements CustomDamageItem, Sort
 	}
 
 	public ManasteelPickaxeItem(ToolMaterial mat, Properties props, float attackSpeed) {
-		super(props.pickaxe(mat, 1, attackSpeed));
+		this(mat, props, attackSpeed, BlockTags.MINEABLE_WITH_PICKAXE);
+	}
+
+	/**
+	 * @param mineable blocks the pickaxe mines efficiently (and counts as the correct tool for)
+	 */
+	protected ManasteelPickaxeItem(ToolMaterial mat, Properties props, float attackSpeed, TagKey<Block> mineable) {
+		super(props.tool(mat, mineable, 1, attackSpeed, 0.0F));
 		this.material = mat;
 	}
 

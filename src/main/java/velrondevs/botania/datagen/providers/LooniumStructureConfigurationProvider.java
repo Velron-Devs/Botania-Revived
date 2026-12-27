@@ -108,6 +108,7 @@ public class LooniumStructureConfigurationProvider implements DataProvider {
 
 		configs.put(BuiltinStructures.STRONGHOLD.identifier(), getConfigStronghold(defaultConfigId));
 		configs.put(BuiltinStructures.TRAIL_RUINS.identifier(), getConfigTrailRuins(defaultConfigId));
+		configs.put(BuiltinStructures.TRIAL_CHAMBERS.identifier(), getConfigTrialChamber(defaultConfigId));
 
 		Identifier villageId = prefix("village");
 		configs.put(villageId, LooniumStructureConfiguration.forParent(defaultConfigId)
@@ -139,6 +140,8 @@ public class LooniumStructureConfigurationProvider implements DataProvider {
 						LooniumMobSpawnData.entityWeight(EntityType.ZOMBIE, 423)
 								.equipmentTable(BotaniaLootTables.LOONIUM_WEAPON_SWORD).build(),
 						LooniumMobSpawnData.entityWeight(EntityType.STRAY, 59)
+								.equipmentTable(BotaniaLootTables.LOONIUM_WEAPON_BOW).build(),
+						LooniumMobSpawnData.entityWeight(EntityType.BOGGED, 40)
 								.equipmentTable(BotaniaLootTables.LOONIUM_WEAPON_BOW).build(),
 						LooniumMobSpawnData.entityWeight(EntityType.SKELETON, 529)
 								.equipmentTable(BotaniaLootTables.LOONIUM_WEAPON_BOW).build(),
@@ -554,6 +557,29 @@ public class LooniumStructureConfigurationProvider implements DataProvider {
 						.equipmentTable(BotaniaLootTables.LOONIUM_SKELETON_TRAIL_RUINS).build(),
 				LooniumMobSpawnData.entityWeight(EntityType.CAVE_SPIDER, 59).build(),
 				LooniumMobSpawnData.entityWeight(EntityType.SPIDER, 529).build()
+		).build();
+	}
+
+	public static LooniumStructureConfiguration getConfigTrialChamber(Identifier parentId) {
+		return LooniumStructureConfiguration.forParent(parentId).spawnedMobs(
+				LooniumMobSpawnData.entityWeight(EntityType.ENDERMAN, 40).build(),
+				getCreeperSpawnData(195, false, getCreeperEffects(false)),
+				getCreeperSpawnData(1, true, getCreeperEffects(false)),
+				LooniumMobSpawnData.entityWeight(EntityType.HUSK, 106)
+						.equipmentTable(BotaniaLootTables.LOONIUM_ZOMBIE_TRIAL_CHAMBER).build(),
+				LooniumMobSpawnData.entityWeight(EntityType.DROWNED, 59)
+						.equipmentTable(BotaniaLootTables.LOONIUM_DROWNED_TRIAL_CHAMBER).build(),
+				LooniumMobSpawnData.entityWeight(EntityType.ZOMBIE, 423)
+						.equipmentTable(BotaniaLootTables.LOONIUM_ZOMBIE_TRIAL_CHAMBER).build(),
+				LooniumMobSpawnData.entityWeight(EntityType.STRAY, 49)
+						.equipmentTable(BotaniaLootTables.LOONIUM_SKELETON_TRIAL_CHAMBER).build(),
+				LooniumMobSpawnData.entityWeight(EntityType.BOGGED, 49)
+						.equipmentTable(BotaniaLootTables.LOONIUM_SKELETON_TRIAL_CHAMBER).build(),
+				LooniumMobSpawnData.entityWeight(EntityType.SKELETON, 509)
+						.equipmentTable(BotaniaLootTables.LOONIUM_SKELETON_TRIAL_CHAMBER).build(),
+				LooniumMobSpawnData.entityWeight(EntityType.CAVE_SPIDER, 59).build(),
+				LooniumMobSpawnData.entityWeight(EntityType.SPIDER, 529).build(),
+				LooniumMobSpawnData.entityWeight(EntityType.BREEZE, 200).build()
 		).build();
 	}
 

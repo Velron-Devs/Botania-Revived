@@ -11,13 +11,12 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import velrondevs.botania.common.block.BotaniaGrassBlock;
-import velrondevs.botania.common.block.EnchantedSoilBlock;
 
 @Mixin(VegetationBlock.class)
 public class BushBlockMixin {
 	@Inject(at = @At("HEAD"), method = "mayPlaceOn", cancellable = true)
 	private void canPlant(BlockState floor, BlockGetter world, BlockPos pos, CallbackInfoReturnable<Boolean> cir) {
-		if (floor.getBlock() instanceof EnchantedSoilBlock || floor.getBlock() instanceof BotaniaGrassBlock) {
+		if (floor.getBlock() instanceof BotaniaGrassBlock) {
 			cir.setReturnValue(true);
 		}
 	}

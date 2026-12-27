@@ -29,10 +29,16 @@ import velrondevs.botania.common.helper.ColorHelper;
 import velrondevs.botania.common.helper.DelayHelper;
 import velrondevs.botania.registry.BotaniaFlowerBlocks;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Random;
 import java.util.function.Predicate;
 
 public class SpectrolusBlockEntity extends GeneratingFlowerBlockEntity {
 	public static final String TAG_NEXT_COLOR = "nextColor";
+	/** Written by every flower placed after the seed-order upgrade. Flowers saved without it keep the legacy WHITE to BLACK order. */
+	public static final String TAG_SEED_ORDER = "seedOrder";
 	private static final int WOOL_GEN = 1200;
 	private static final int SHEEP_GEN = 5000;
 	private static final int BABY_SHEEP_GEN = 1;
@@ -40,6 +46,9 @@ public class SpectrolusBlockEntity extends GeneratingFlowerBlockEntity {
 	private static final int RANGE = 1;
 
 	private DyeColor nextColor = DyeColor.WHITE;
+	// A freshly constructed flower uses the seed order; loading NBT without TAG_SEED_ORDER (old flower) switches to legacy.
+	private boolean seedOrder = true;
+	private boolean colorInitialized = false;
 
 	public SpectrolusBlockEntity(BlockPos pos, BlockState state) {
 		super(BotaniaFlowerBlocks.SPECTROLUS, pos, state);
@@ -51,6 +60,14 @@ public class SpectrolusBlockEntity extends GeneratingFlowerBlockEntity {
 
 		if (getLevel().isClientSide()) {
 			return;
+		}
+
+		if (!colorInitialized) {
+			colorInitialized = true;
+			if (seedOrder && getLevel() instanceof ServerLevel serverLevel) {
+				nextColor = seedSequence(serverLevel.getSeed()).get(0);
+			}
+			sync();
 		}
 
 		var sheeps = getLevel().getEntitiesOfClass(Sheep.class, new AABB(getEffectivePos()), Entity::isAlive);
@@ -94,8 +111,23 @@ public class SpectrolusBlockEntity extends GeneratingFlowerBlockEntity {
 
 	private void addManaAndCycle(int toAdd) {
 		addMana(toAdd);
-		nextColor = nextColor == DyeColor.BLACK ? DyeColor.WHITE : DyeColor.byId(nextColor.getId() + 1);
+		nextColor = computeNext(nextColor);
 		sync();
+	}
+
+	private DyeColor computeNext(DyeColor current) {
+		if (seedOrder && getLevel() instanceof ServerLevel serverLevel) {
+			List<DyeColor> order = seedSequence(serverLevel.getSeed());
+			return order.get((order.indexOf(current) + 1) % order.size());
+		}
+		return current == DyeColor.BLACK ? DyeColor.WHITE : DyeColor.byId(current.getId() + 1);
+	}
+
+	/** Deterministic shuffled order of the 16 dye colours derived from the world seed. */
+	public static List<DyeColor> seedSequence(long worldSeed) {
+		List<DyeColor> order = new ArrayList<>(List.of(DyeColor.values()));
+		Collections.shuffle(order, new Random(worldSeed));
+		return order;
 	}
 
 	@Override
@@ -141,17 +173,25 @@ public class SpectrolusBlockEntity extends GeneratingFlowerBlockEntity {
 	@Override
 	public void writeToPacketNBT(CompoundTag cmp, HolderLookup.Provider registries) {
 		super.writeToPacketNBT(cmp, registries);
-		cmp.putInt(TAG_NEXT_COLOR, nextColor.ordinal());
+		cmp.putBoolean(TAG_SEED_ORDER, seedOrder);
+		if (colorInitialized) {
+			cmp.putInt(TAG_NEXT_COLOR, nextColor.ordinal());
+		}
 	}
 
 	@Override
 	public void readFromPacketNBT(CompoundTag cmp, HolderLookup.Provider registries) {
 		super.readFromPacketNBT(cmp, registries);
-		nextColor = DyeColor.byId(cmp.getIntOr(TAG_NEXT_COLOR, 0));
+		// Missing flag means the flower was saved before the seed order existed: keep the legacy order.
+		seedOrder = cmp.contains(TAG_SEED_ORDER) && cmp.getBooleanOr(TAG_SEED_ORDER, false);
+		if (cmp.contains(TAG_NEXT_COLOR)) {
+			nextColor = DyeColor.byId(cmp.getIntOr(TAG_NEXT_COLOR, 0));
+			colorInitialized = true;
+		}
 	}
 
 	@Override
 	protected String[] itemDataKeys() {
-		return new String[] { TAG_NEXT_COLOR };
+		return new String[] { TAG_NEXT_COLOR, TAG_SEED_ORDER };
 	}
 }

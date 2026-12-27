@@ -5,6 +5,7 @@ import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.EnchantmentTags;
@@ -28,11 +29,14 @@ import velrondevs.botania.mixin.ExperienceOrbAccessor;
 import velrondevs.botania.registry.BotaniaFlowerBlocks;
 import velrondevs.botania.registry.BotaniaSounds;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class RosaArcanaBlockEntity extends GeneratingFlowerBlockEntity {
 	private static final int MANA_PER_XP = 50;
 	private static final int RANGE = 1;
+	/** Ticks players in range are kept from picking up XP orbs. */
+	public static final int PLAYER_TAKE_XP_DELAY = 10;
 
 	public RosaArcanaBlockEntity(BlockPos pos, BlockState state) {
 		super(BotaniaFlowerBlocks.ROSA_ARCANA, pos, state);
@@ -47,18 +51,6 @@ public class RosaArcanaBlockEntity extends GeneratingFlowerBlockEntity {
 		}
 
 		AABB effectBounds = new AABB(Vec3.atLowerCornerOf(getEffectivePos().offset(-RANGE, -RANGE, -RANGE)), Vec3.atLowerCornerOf(getEffectivePos().offset(RANGE + 1, RANGE + 1, RANGE + 1)));
-
-		List<Player> players = getLevel().getEntitiesOfClass(Player.class, effectBounds);
-		for (Player player : players) {
-
-			if ((player.experienceLevel > 0 || player.experienceProgress > 0)
-					&& player.onGround()) {
-				player.giveExperiencePoints(-1);
-				addMana(MANA_PER_XP);
-				sync();
-				return;
-			}
-		}
 
 		List<ExperienceOrb> orbs = getLevel().getEntitiesOfClass(ExperienceOrb.class, effectBounds);
 		for (ExperienceOrb orb : orbs) {
@@ -101,6 +93,32 @@ public class RosaArcanaBlockEntity extends GeneratingFlowerBlockEntity {
 				}
 			}
 		}
+
+		drainPlayerXp(effectBounds);
+	}
+
+	/**
+	 * Players in range can not pick up XP orbs (the flower is meant to get them) and have their own XP extracted as
+	 * small orbs, which the flower then consumes. Orb size is 1 to 3 on average 2 per two ticks, so about 1 XP per tick.
+	 */
+	private void drainPlayerXp(AABB effectBounds) {
+		List<Player> players = new ArrayList<>();
+		// cheaper than an entity search, which selects subchunks assuming all entities are ghast-sized
+		for (Player player : level.players()) {
+			if (player.isAlive() && !player.isSpectator() && player.getBoundingBox().intersects(effectBounds)) {
+				players.add(player);
+				player.takeXpDelay = Math.max(PLAYER_TAKE_XP_DELAY, player.takeXpDelay);
+			}
+		}
+		// totalExperience can be zero while the level is above zero, so check level and progress separately
+		players.removeIf(player -> player.experienceProgress == 0 && player.experienceLevel == 0);
+		if (players.isEmpty() || !(level instanceof ServerLevel serverLevel)) {
+			return;
+		}
+		Player player = players.get(level.getRandom().nextInt(players.size()));
+		int drainAmount = player.experienceLevel > 0 && level.getRandom().nextBoolean() ? 3 : 1;
+		player.giveExperiencePoints(-drainAmount);
+		ExperienceOrb.award(serverLevel, player.position().add(0, 0.5 * player.getEyeHeight(), 0), drainAmount);
 	}
 
 	private static int getEnchantmentXpValue(ItemStack stack) {

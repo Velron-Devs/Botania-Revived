@@ -148,6 +148,7 @@ public final class ColorHandler {
 		WAND_FIRST("wand_first"),
 		WAND_SECOND("wand_second"),
 		BLOCK("block"),
+		MANA_POOL("mana_pool"),
 		MANA_FILL("mana_fill"),
 		SPELL_CLOTH("spell_cloth"),
 		BREW("brew"),
@@ -202,6 +203,18 @@ public final class ColorHandler {
 					return source != null ? source.color(state) : -1;
 				}
 				return -1;
+			}
+			case MANA_POOL: {
+				// mana pools: same base color as the block, multiplied by the dye color stored on the item (if any)
+				if (!(s.getItem() instanceof BlockItem blockItem)) {
+					return -1;
+				}
+				BlockState state = blockItem.getBlock().defaultBlockState();
+				BlockTintSource source = Minecraft.getInstance().getBlockColors().getTintSource(state, 0);
+				int base = source != null ? source.color(state) : -1;
+				return ManaPoolBlock.getItemColor(s).map(MysticalPetalItem::getPetalLikeColor)
+						.map(dyed -> base == -1 ? dyed : velrondevs.botania.common.helper.MathHelper.multiplyColor(base, dyed))
+						.orElse(base);
 			}
 			case MANA_FILL: {
 				var manaItem = XplatAbstractions.INSTANCE.findManaItem(s);

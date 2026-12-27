@@ -36,7 +36,6 @@ import velrondevs.botania.common.block.decor.FloatingFlowerBlock;
 import velrondevs.botania.common.lib.BotaniaTags;
 import velrondevs.botania.integration.thaumaturge.NodeBoostApi;
 import velrondevs.botania.integration.thaumaturge.NodeBoostTracker;
-import velrondevs.botania.registry.BotaniaBlocks;
 
 public abstract class SpecialFlowerBlockEntity extends BlockEntity implements FloatingFlowerProvider {
 	public static final int PODZOL_DELAY = 5;
@@ -167,11 +166,8 @@ public abstract class SpecialFlowerBlockEntity extends BlockEntity implements Fl
 	}
 
 	public boolean isOnSpecialSoil() {
-		if (isFloating()) {
-			return false;
-		} else {
-			return level.getBlockState(worldPosition.below()).is(BotaniaBlocks.enchantedSoil);
-		}
+		// Enchanted Soil (and the Overgrowth Seed) were removed, so there is no special soil anymore.
+		return false;
 	}
 
 	public final BlockPos getEffectivePos() {

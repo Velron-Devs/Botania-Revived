@@ -31,6 +31,7 @@ public final class BotaniaAttachments {
 	public static final AttachmentType<NarslimmusComponent> NARSLIMMUS = make(holder -> new NarslimmusComponent());
 	public static final AttachmentType<TigerseyeComponent> TIGERSEYE = make(holder -> new TigerseyeComponent());
 	public static final AttachmentType<Boolean> ENDER_ESSENCE_CAPTURED = AttachmentType.builder(() -> false).serialize(Codec.BOOL.fieldOf("captured")).build();
+	public static final AttachmentType<Boolean> PHANTOM_INKED = AttachmentType.builder(() -> true).serialize(Codec.BOOL.fieldOf("inked")).build();
 
 	private static <T extends SerializableComponent> AttachmentType<T> make(Function<IAttachmentHolder, T> factory) {
 		return AttachmentType.builder(factory).serialize(new IAttachmentSerializer<T>() {
@@ -62,6 +63,7 @@ public final class BotaniaAttachments {
 		r.accept(NARSLIMMUS, prefix("narslimmus"));
 		r.accept(TIGERSEYE, prefix("tigerseye_pacified"));
 		r.accept(ENDER_ESSENCE_CAPTURED, prefix("ender_essence_captured"));
+		r.accept(PHANTOM_INKED, prefix("phantom_inked"));
 	}
 
 	private BotaniaAttachments() {}

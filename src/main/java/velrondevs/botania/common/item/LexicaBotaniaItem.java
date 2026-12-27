@@ -11,7 +11,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.CreativeModeTab;
@@ -20,14 +19,12 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.entity.BannerPattern;
 import net.minecraft.world.phys.BlockHitResult;
 
 import org.jetbrains.annotations.NotNull;
 
 import velrondevs.botania.common.helper.ItemNBTHelper;
 import velrondevs.botania.common.advancements.UseItemSuccessTrigger;
-import velrondevs.botania.common.lib.BotaniaTags;
 import velrondevs.botania.registry.BotaniaItems;
 import velrondevs.botania.registry.BotaniaSounds;
 import velrondevs.botania.xplat.XplatAbstractions;
@@ -35,7 +32,7 @@ import vazkii.patchouli.api.PatchouliAPI;
 
 import java.util.List;
 
-public class LexicaBotaniaItem extends Item implements ItemWithBannerPattern, CustomCreativeTabContents {
+public class LexicaBotaniaItem extends Item implements CustomCreativeTabContents {
 
 	public static final String TAG_ELVEN_UNLOCK = "botania:elven_unlock";
 
@@ -101,10 +98,5 @@ public class LexicaBotaniaItem extends Item implements ItemWithBannerPattern, Cu
 
 	public static BlockHitResult doRayTrace(Level world, Player player, ClipContext.Fluid fluidMode) {
 		return Item.getPlayerPOVHitResult(world, player, fluidMode);
-	}
-
-	@Override
-	public TagKey<BannerPattern> getBannerPattern() {
-		return BotaniaTags.BannerPatterns.PATTERN_ITEM_LEXICON;
 	}
 }

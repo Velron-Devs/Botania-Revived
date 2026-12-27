@@ -44,7 +44,6 @@ import velrondevs.botania.common.helper.PlayerHelper;
 import velrondevs.botania.integration.thaumaturge.NodeBoostApi;
 import velrondevs.botania.integration.thaumaturge.NodeBoostTracker;
 import velrondevs.botania.common.item.WandOfTheForestItem;
-import velrondevs.botania.common.item.material.RuneItem;
 import velrondevs.botania.common.proxy.Proxy;
 import velrondevs.botania.registry.BotaniaBlockEntities;
 import velrondevs.botania.registry.BotaniaBlocks;
@@ -308,13 +307,17 @@ public class RunicAltarBlockEntity extends SimpleInventoryBlockEntity implements
 				level.blockEvent(getBlockPos(), BotaniaBlocks.runeAltar, CRAFT_EFFECT_EVENT, 0);
 
 				saveLastRecipe();
+				// catalysts (and legacy returned runes) come back unchanged, consumed ingredients leave their crafting remainder (buckets, bottles, ...)
+				boolean creative = player != null && player.getAbilities().instabuild;
+				List<ItemStack> remainingItems = recipe.getRemainingItems(new ContainerRecipeInput(getItemHandler()));
 				for (int i = 0; i < inventorySize(); i++) {
 					ItemStack stack = getItemHandler().getItem(i);
 					if (!stack.isEmpty()) {
-						if (recipe.returnsRunes() && stack.getItem() instanceof RuneItem && (player == null || !player.getAbilities().instabuild)) {
-							ItemEntity outputRune = new ItemEntity(level, getBlockPos().getX() + 0.5, getBlockPos().getY() + 1.5, getBlockPos().getZ() + 0.5, stack.copy());
-							XplatAbstractions.INSTANCE.itemFlagsComponent(outputRune).runicAltarSpawned = true;
-							level.addFreshEntity(outputRune);
+						ItemStack remaining = i < remainingItems.size() ? remainingItems.get(i) : ItemStack.EMPTY;
+						if (!remaining.isEmpty() && !creative) {
+							ItemEntity remainder = new ItemEntity(level, getBlockPos().getX() + 0.5, getBlockPos().getY() + 1.5, getBlockPos().getZ() + 0.5, remaining.copy());
+							XplatAbstractions.INSTANCE.itemFlagsComponent(remainder).runicAltarSpawned = true;
+							level.addFreshEntity(remainder);
 						}
 
 						getItemHandler().setItem(i, ItemStack.EMPTY);

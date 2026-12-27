@@ -1,6 +1,6 @@
 {
   "variants": {
-    "": [
+    "snowy=false": [
       {
         "model": "botania:block/vivid_grass"
       },
@@ -16,6 +16,9 @@
         "model": "botania:block/vivid_grass",
         "y": 270
       }
-    ]
+    ],
+    "snowy=true": {
+      "model": "botania:block/vivid_grass_snow"
+    }
   }
 }

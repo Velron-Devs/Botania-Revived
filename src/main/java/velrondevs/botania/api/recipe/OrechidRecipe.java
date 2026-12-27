@@ -35,5 +35,15 @@ public interface OrechidRecipe extends BotaniaRecipe {
 		return getWeight();
 	}
 
+	/**
+	 * Function executed (at the converted block position) right before the block is replaced.
+	 */
+	default Optional<CacheableFunction> getPreUpdateFunction() {
+		return Optional.empty();
+	}
+
+	/**
+	 * Function executed (at the converted block position) after the block was replaced.
+	 */
 	Optional<CacheableFunction> getSuccessFunction();
 }

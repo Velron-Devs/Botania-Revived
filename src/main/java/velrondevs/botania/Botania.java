@@ -102,6 +102,7 @@ import velrondevs.botania.common.block.flower.functional.TigerseyeBlockEntity;
 import velrondevs.botania.common.block.flower.functional.VinculotusBlockEntity;
 import velrondevs.botania.common.block.mana.DrumBlock;
 import velrondevs.botania.common.block.mana.ManaDetectorBlock;
+import velrondevs.botania.common.block.mana.ManaPoolBlock;
 import velrondevs.botania.common.block.mana.ManaVoidBlock;
 import velrondevs.botania.common.block.red_string.RedStringInterceptorBlock;
 import velrondevs.botania.common.brew.effect.SoulCrossMobEffect;
@@ -209,6 +210,7 @@ public class Botania {
 		if (net.neoforged.fml.ModList.get().isLoaded("fractal")) {
 			evt.enqueueWork(() -> velrondevs.botania.compat.fractal.FractalSubTabs.register());
 		}
+		evt.enqueueWork(() -> ManaPoolBlock.registerCauldronWash(BotaniaBlocks.manaPool, BotaniaBlocks.creativePool, BotaniaBlocks.dilutedPool, BotaniaBlocks.fabulousPool));
 		evt.enqueueWork(() -> {
 			BiConsumer<Identifier, Supplier<? extends Block>> consumer = (resourceLocation, blockSupplier) -> ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(resourceLocation, blockSupplier);
 			BotaniaBlocks.registerFlowerPotPlants(consumer);

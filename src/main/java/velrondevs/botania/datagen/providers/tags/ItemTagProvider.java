@@ -65,6 +65,7 @@ public class ItemTagProvider extends BlockTagCopyingItemTagProvider {
 		this.copy(BlockTags.DOORS, ItemTags.DOORS);
 		this.copy(BlockTags.WOODEN_TRAPDOORS, ItemTags.WOODEN_TRAPDOORS);
 		this.copy(BlockTags.WOODEN_BUTTONS, ItemTags.WOODEN_BUTTONS);
+		this.copy(BlockTags.STONE_BUTTONS, ItemTags.STONE_BUTTONS);
 		this.copy(BlockTags.WOODEN_PRESSURE_PLATES, ItemTags.WOODEN_PRESSURE_PLATES);
 		this.copy(BlockTags.STANDING_SIGNS, ItemTags.SIGNS);
 		this.copy(BlockTags.CEILING_HANGING_SIGNS, ItemTags.HANGING_SIGNS);
@@ -165,7 +166,7 @@ public class ItemTagProvider extends BlockTagCopyingItemTagProvider {
 		});
 
 		this.tag(BotaniaTags.Items.LOONIUM_BLACKLIST)
-				.add(lexicon, overgrowthSeed, blackLotus, blackerLotus)
+				.add(lexicon, blackLotus, blackerLotus)
 				.addOptionalTag(Tags.Items.MUSIC_DISCS);
 		this.tag(ItemTags.ARROWS);
 		this.tag(BotaniaTags.Items.LOONIUM_OFFHAND_EQUIPMENT)

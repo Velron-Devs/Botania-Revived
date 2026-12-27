@@ -4,13 +4,11 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.KeyTagProvider;
-import net.minecraft.tags.BannerPatternTags;
 import net.minecraft.world.level.block.entity.BannerPattern;
 
 import velrondevs.botania.common.lib.LibMisc;
 import velrondevs.botania.common.lib.BotaniaTags;
 
-import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 import static velrondevs.botania.registry.BotaniaBannerPatterns.*;
@@ -22,18 +20,10 @@ public class BannerPatternTagsProvider extends KeyTagProvider<BannerPattern> {
 
 	@Override
 	protected void addTags(HolderLookup.Provider provider) {
-		var noItemRequired = this.tag(BannerPatternTags.NO_ITEM_REQUIRED);
-		for (var t : List.of(FISH, AXE, HOE, PICKAXE, SHOVEL, SWORD)) {
-			noItemRequired.add(t);
-		}
-		this.tag(BotaniaTags.BannerPatterns.PATTERN_ITEM_LIVINGWOOD_TWIG).add(FLOWER);
-		this.tag(BotaniaTags.BannerPatterns.PATTERN_ITEM_LEXICON).add(LEXICON);
-		this.tag(BotaniaTags.BannerPatterns.PATTERN_ITEM_TERRASTEEL).add(LOGO);
-		this.tag(BotaniaTags.BannerPatterns.PATTERN_ITEM_DREAMWOOD_TWIG).add(SAPLING);
-		this.tag(BotaniaTags.BannerPatterns.PATTERN_ITEM_TINY_POTATO).add(TINY_POTATO);
-		this.tag(BotaniaTags.BannerPatterns.PATTERN_ITEM_SPARK_DISPERSIVE).add(SPARK_DISPERSIVE);
-		this.tag(BotaniaTags.BannerPatterns.PATTERN_ITEM_SPARK_DOMINANT).add(SPARK_DOMINANT);
-		this.tag(BotaniaTags.BannerPatterns.PATTERN_ITEM_SPARK_RECESSIVE).add(SPARK_RECESSIVE);
-		this.tag(BotaniaTags.BannerPatterns.PATTERN_ITEM_SPARK_ISOLATED).add(SPARK_ISOLATED);
+		// each tag is the set of patterns offered by one dedicated banner pattern item (see BotaniaItems)
+		this.tag(BotaniaTags.BannerPatterns.PATTERN_ITEM_BOTANIA).add(LEXICON, LOGO, TINY_POTATO);
+		this.tag(BotaniaTags.BannerPatterns.PATTERN_ITEM_MATERIALS).add(FISH, FLOWER, SAPLING);
+		this.tag(BotaniaTags.BannerPatterns.PATTERN_ITEM_SPARK_AUGMENTS).add(SPARK_DISPERSIVE, SPARK_DOMINANT, SPARK_RECESSIVE, SPARK_ISOLATED);
+		this.tag(BotaniaTags.BannerPatterns.PATTERN_ITEM_TOOLS).add(AXE, HOE, PICKAXE, SHOVEL, SWORD);
 	}
 }

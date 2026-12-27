@@ -7,11 +7,7 @@ import com.google.common.collect.ImmutableList;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.advancements.CriteriaTriggers;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
-import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -20,7 +16,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
-import net.minecraft.network.protocol.game.ClientboundRemoveMobEffectPacket;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -30,15 +25,12 @@ import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerEntity;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.*;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.effect.MobEffect;
-import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -51,6 +43,8 @@ import net.minecraft.world.entity.EntityReference;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.ai.targeting.TargetingConditions;
 import net.minecraft.world.entity.monster.skeleton.WitherSkeleton;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -59,6 +53,7 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BeaconBlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -79,6 +74,7 @@ import velrondevs.botania.common.helper.PlayerHelper;
 import velrondevs.botania.common.helper.VecHelper;
 import velrondevs.botania.common.lib.BotaniaTags;
 import velrondevs.botania.common.proxy.Proxy;
+import velrondevs.botania.mixin.BeaconBlockEntityAccessor;
 import velrondevs.botania.network.EffectType;
 import velrondevs.botania.network.clientbound.BotaniaEffectPacket;
 import velrondevs.botania.network.clientbound.SpawnGaiaGuardianPacket;
@@ -98,6 +94,11 @@ import static velrondevs.botania.common.lib.ResourceLocationHelper.prefix;
 public class GaiaGuardianEntity extends Mob {
 	public static final float ARENA_RANGE = 12F;
 	public static final int ARENA_HEIGHT = 5;
+	public static final int ARENA_DEPTH = 2;
+	/** Range around the beacon in which players take part in the fight (and hear the fight music). */
+	public static final float ARENA_PLAYER_RANGE = ARENA_RANGE * 1.25F;
+	/** Scoreboard tag put on mobs spawned by the Guardian, so that their targeting can be limited to the arena. */
+	public static final String ARENA_MOB_TAG = "botania_gaia_arena_mob";
 
 	private static final int SPAWN_TICKS = 160;
 	public static final float MAX_HP = 320F;
@@ -167,12 +168,17 @@ public class GaiaGuardianEntity extends Mob {
 
 	private static final EntityDataAccessor<Integer> INVUL_TIME = SynchedEntityData.defineId(GaiaGuardianEntity.class, EntityDataSerializers.INT);
 
+	private static final int PYLON_OFFSET = 4;
 	private static final List<BlockPos> PYLON_LOCATIONS = ImmutableList.of(
-			new BlockPos(4, 1, 4),
-			new BlockPos(4, 1, -4),
-			new BlockPos(-4, 1, 4),
-			new BlockPos(-4, 1, -4)
+			new BlockPos(PYLON_OFFSET, 1, PYLON_OFFSET),
+			new BlockPos(PYLON_OFFSET, 1, -PYLON_OFFSET),
+			new BlockPos(-PYLON_OFFSET, 1, PYLON_OFFSET),
+			new BlockPos(-PYLON_OFFSET, 1, -PYLON_OFFSET)
 	);
+
+	/** Active fights, used by the music, by the beacon (it is disabled during the fight) and by the arena checks. */
+	private static final Map<GaiaGuardianEntity, GaiaFightData> SERVER_GAIA_FIGHTS = new WeakHashMap<>();
+	private static final Map<GaiaGuardianEntity, GaiaFightData> CLIENT_GAIA_FIGHTS = new WeakHashMap<>();
 
 	private static final List<Identifier> CHEATY_BLOCKS = Arrays.asList(
 			Identifier.fromNamespaceAndPath("openblocks", "beartrap"),
@@ -270,6 +276,8 @@ public class GaiaGuardianEntity extends Mob {
 			e.finalizeSpawn((ServerLevelAccessor) world, ((ServerLevelAccessor) world).getCurrentDifficultyAt(e.blockPosition()), EntitySpawnReason.EVENT, null);
 			world.addFreshEntity(e);
 
+			e.updateGaiaFight();
+
 			for (Player nearbyPlayer : playersAround) {
 				if (nearbyPlayer instanceof ServerPlayer serverPlayer) {
 					CriteriaTriggers.SUMMONED_ENTITY.trigger(serverPlayer, e);
@@ -295,44 +303,80 @@ public class GaiaGuardianEntity extends Mob {
 		return invalidPylonBlocks;
 	}
 
+	/**
+	 * Checks if a block position in the arena must be free of obstructions. The parameters are relative to the block
+	 * position of the beacon.
+	 */
+	private static boolean locationMustBeClear(int relX, int relY, int relZ) {
+		// The beacon block itself is fine
+		if (relX == 0 && relY == 0 && relZ == 0) {
+			return false;
+		}
+
+		// The floor and everything above the maximum height are not checked
+		if (relY < 0 || relY > ARENA_HEIGHT) {
+			return false;
+		}
+
+		// A 3x3 column around each pylon is not checked either, to allow for decorations
+		int pylonDistanceX = Math.abs(Math.abs(relX) - PYLON_OFFSET);
+		int pylonDistanceZ = Math.abs(Math.abs(relZ) - PYLON_OFFSET);
+		if (pylonDistanceX <= 1 && pylonDistanceZ <= 1) {
+			return false;
+		}
+
+		// Positions outside of the circle are not part of the arena
+		return MathHelper.pointDistancePlane(relX, relZ, 0, 0) <= ARENA_RANGE;
+	}
+
+	/**
+	 * Blocks that may be present in the arena even where it must be clear: blacklisted blocks and blocks without collision.
+	 */
+	private static boolean isBlockAllowed(Level world, BlockState state, BlockPos pos) {
+		return state.is(BLACKLIST) || state.getCollisionShape(world, pos).isEmpty();
+	}
+
 	private static List<BlockPos> checkArena(Level world, BlockPos beaconPos) {
 		List<BlockPos> trippedPositions = new ArrayList<>();
+
+		// The beacon must be active (have a pyramid and a beam) for the fight to start
+		Optional<BeaconBlockEntity> beacon = world.getBlockEntity(beaconPos, BlockEntityType.BEACON);
+		if (beacon.isEmpty()) {
+			trippedPositions.add(beaconPos);
+		} else if (((BeaconBlockEntityAccessor) beacon.get()).botania_getLevels() <= 0
+				|| beacon.get().getBeamSections().isEmpty()) {
+			trippedPositions.add(beaconPos);
+			trippedPositions.add(beaconPos.above());
+			trippedPositions.add(beaconPos.above(2));
+		}
+
 		int range = (int) Math.ceil(ARENA_RANGE);
-		BlockPos pos;
+		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
 
 		for (int x = -range; x <= range; x++) {
 			for (int z = -range; z <= range; z++) {
-				if (Math.abs(x) == 4 && Math.abs(z) == 4 || MathHelper.pointDistancePlane(x, z, 0, 0) > ARENA_RANGE) {
+				if (MathHelper.pointDistancePlane(x, z, 0, 0) > ARENA_RANGE) {
 					continue;
 				}
 
 				boolean hasFloor = false;
 
-				for (int y = -2; y <= ARENA_HEIGHT; y++) {
-					if (x == 0 && y == 0 && z == 0) {
-						continue;
-					}
-
-					pos = beaconPos.offset(x, y, z);
+				for (int y = -ARENA_DEPTH; y <= ARENA_HEIGHT; y++) {
+					pos.setWithOffset(beaconPos, x, y, z);
 
 					BlockState state = world.getBlockState(pos);
+					boolean isSolidBlock = !state.getCollisionShape(world, pos).isEmpty();
 
-					boolean allowBlockHere = y < 0;
-					boolean isBlockHere = !state.getCollisionShape(world, pos).isEmpty();
-
-					if (allowBlockHere && isBlockHere)
-					{
+					if (y < 0 && isSolidBlock) {
 						hasFloor = true;
 					}
 
-					if (y == 0 && !hasFloor)
-					{
-						trippedPositions.add(pos.below());
+					if (y == 0 && !hasFloor) {
+						trippedPositions.add(pos.immutable().below());
 					}
 
-					if (!allowBlockHere && isBlockHere && !state.is(BLACKLIST))
-					{
-						trippedPositions.add(pos);
+					if (locationMustBeClear(x, y, z) && !isBlockAllowed(world, state, pos)) {
+						trippedPositions.add(pos.immutable());
 					}
 				}
 			}
@@ -472,9 +516,12 @@ public class GaiaGuardianEntity extends Mob {
 	@Override
 	public void die(@NotNull DamageSource source) {
 		super.die(source);
+		updateGaiaFight();
 		LivingEntity lastAttacker = getKillCredit();
 
 		if (!level().isClientSide()) {
+			releaseArenaMobs();
+
 			for (UUID u : playersWhoAttacked) {
 				Player player = level().getPlayerByUUID(u);
 				if (!isTruePlayer(player)) {
@@ -554,6 +601,7 @@ public class GaiaGuardianEntity extends Mob {
 			Proxy.INSTANCE.removeBoss(this);
 		}
 		super.remove(reason);
+		updateGaiaFight();
 	}
 
 	public List<Player> getPlayersAround() {
@@ -636,39 +684,12 @@ public class GaiaGuardianEntity extends Mob {
 
 					if (CHEATY_BLOCKS.contains(BuiltInRegistries.BLOCK.getKey(block))) {
 						level().destroyBlock(pos, true);
-					} else {
-
-						if (state.is(BLACKLIST)) {
-							continue;
-						}
-
-						if (y < source.getY()) {
-							continue;
-						}
-
-						if (Math.abs(source.getX() - x) == 4 && Math.abs(source.getZ() - z) == 4) {
-							continue;
-						}
-
+					} else if (locationMustBeClear(x - source.getX(), y - source.getY(), z - source.getZ())
+							&& !isBlockAllowed(level(), state, pos)) {
 						level().destroyBlock(pos, true);
 					}
 				}
 			}
-		}
-	}
-
-	private void clearPotions(Player player) {
-		Set<Holder<MobEffect>> effectsToRemove = new HashSet<>();
-		for (var effectInstance : player.getActiveEffects()) {
-			if (effectInstance.getDuration() < 160 && effectInstance.isAmbient() && effectInstance.getEffect().value().getCategory() != MobEffectCategory.HARMFUL) {
-				effectsToRemove.add(effectInstance.getEffect());
-			}
-		}
-
-		for (var effect : effectsToRemove) {
-			player.removeEffect(effect);
-			((ServerLevel) level()).getChunkSource().sendToTrackingPlayersAndSelf(player,
-					new ClientboundRemoveMobEffectPacket(player.getId(), effect));
 		}
 	}
 
@@ -727,6 +748,7 @@ public class GaiaGuardianEntity extends Mob {
 					if (entity instanceof WitherSkeleton && hardMode) {
 						entity.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(BotaniaItems.elementiumSword));
 					}
+					limitMobToArena(entity);
 					level().addFreshEntity(entity);
 				}
 			}
@@ -755,7 +777,9 @@ public class GaiaGuardianEntity extends Mob {
 		}
 
 		if (level().getDifficulty() == Difficulty.PEACEFUL) {
+			releaseArenaMobs();
 			discard();
+			return;
 		}
 
 		smashBlocksAround(Mth.floor(getX()), Mth.floor(getY()), Mth.floor(getZ()), 1);
@@ -763,6 +787,7 @@ public class GaiaGuardianEntity extends Mob {
 		List<Player> players = getPlayersAround();
 
 		if (players.isEmpty() && !level().players().isEmpty()) {
+			releaseArenaMobs();
 			discard();
 		} else {
 			for (Player player : players) {
@@ -777,7 +802,6 @@ public class GaiaGuardianEntity extends Mob {
 					player.stopSleeping();
 				}
 
-				clearPotions(player);
 				keepInsideArena(player);
 				player.getAbilities().flying &= player.getAbilities().instabuild;
 			}
@@ -785,6 +809,14 @@ public class GaiaGuardianEntity extends Mob {
 
 		if (!isAlive() || players.isEmpty()) {
 			return;
+		}
+
+		if (!SERVER_GAIA_FIGHTS.containsKey(this)) {
+			updateGaiaFight();
+		}
+
+		if (tickCount % 5 == 0) {
+			keepArenaMobsInsideArena();
 		}
 
 		boolean spawnMissiles = hardMode && tickCount % 15 < 4;
@@ -997,13 +1029,13 @@ public class GaiaGuardianEntity extends Mob {
 	public boolean isHardMode() {
 		return hardMode;
 	}
-
 	public void readSpawnData(int playerCount, boolean hardMode, BlockPos source, UUID bossInfoUUID) {
 		this.playerCount = playerCount;
 		this.hardMode = hardMode;
 		this.source = source;
 		this.bossInfoUUID = bossInfoUUID;
-		Proxy.INSTANCE.runOnClient(() -> () -> DopplegangerMusic.play(this));
+		// the fight music is picked by the client's music manager while the player is inside of the arena
+		updateGaiaFight();
 	}
 
 	@Override
@@ -1017,27 +1049,114 @@ public class GaiaGuardianEntity extends Mob {
 		return false;
 	}
 
-	private static class DopplegangerMusic extends AbstractTickableSoundInstance {
-		private final GaiaGuardianEntity guardian;
+	public record GaiaFightData(BlockPos arenaCenter, boolean hardMode) {}
 
-		private DopplegangerMusic(GaiaGuardianEntity guardian) {
-			super(guardian.hardMode ? BotaniaSounds.gaiaMusic2 : BotaniaSounds.gaiaMusic1, SoundSource.RECORDS, SoundInstance.createUnseededRandom());
-			this.guardian = guardian;
-			this.x = guardian.getSource().getX();
-			this.y = guardian.getSource().getY();
-			this.z = guardian.getSource().getZ();
-			this.looping = true;
+	private static Map<GaiaGuardianEntity, GaiaFightData> getGaiaFightMap(Level level) {
+		return level.isClientSide() ? CLIENT_GAIA_FIGHTS : SERVER_GAIA_FIGHTS;
+	}
+
+	/**
+	 * Registers this guardian as an active fight, or unregisters it if it is not alive anymore.
+	 */
+	private void updateGaiaFight() {
+		if (isAlive() && !source.equals(ManaBurst.NO_SOURCE)) {
+			getGaiaFightMap(level()).put(this, new GaiaFightData(source, hardMode));
+		} else {
+			getGaiaFightMap(level()).remove(this);
 		}
+	}
 
-		public static void play(GaiaGuardianEntity guardian) {
-			Minecraft.getInstance().getSoundManager().play(new DopplegangerMusic(guardian));
-		}
-
-		@Override
-		public void tick() {
-			if (!guardian.isAlive()) {
-				stop();
+	@Nullable
+	private static Map.Entry<GaiaGuardianEntity, GaiaFightData> getNearestGaiaFight(Level level, Vec3 pos) {
+		double nearestDist = Double.POSITIVE_INFINITY;
+		Map.Entry<GaiaGuardianEntity, GaiaFightData> nearest = null;
+		for (Map.Entry<GaiaGuardianEntity, GaiaFightData> entry : getGaiaFightMap(level).entrySet()) {
+			GaiaGuardianEntity guardian = entry.getKey();
+			if (guardian == null || !guardian.isAlive() || guardian.level() != level) {
+				continue;
 			}
+			double dist = entry.getValue().arenaCenter().distToCenterSqr(pos);
+			if (dist < nearestDist) {
+				nearestDist = dist;
+				nearest = entry;
+			}
+		}
+		return nearest;
+	}
+
+	/**
+	 * Used by the beacon: the beacon of an active fight is turned off until the fight is over.
+	 */
+	public static boolean isGaiaFightBeacon(Level level, int x, int y, int z) {
+		Map<GaiaGuardianEntity, GaiaFightData> fights = getGaiaFightMap(level);
+		if (fights.isEmpty()) {
+			return false;
+		}
+		BlockPos checkPos = new BlockPos(x, y, z);
+		for (Map.Entry<GaiaGuardianEntity, GaiaFightData> entry : fights.entrySet()) {
+			GaiaGuardianEntity guardian = entry.getKey();
+			if (guardian != null && guardian.isAlive() && guardian.level() == level
+					&& entry.getValue().arenaCenter().equals(checkPos)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Used by the music: if the player is inside of the arena of an active fight, returns whether it is the hard mode
+	 * version, otherwise null.
+	 */
+	@Nullable
+	public static Boolean isGaiaFightHardMode(Player player) {
+		if (player.isSpectator() || !player.isAlive()) {
+			return null;
+		}
+		Map.Entry<GaiaGuardianEntity, GaiaFightData> nearest = getNearestGaiaFight(player.level(), player.position());
+		if (nearest == null) {
+			return null;
+		}
+		GaiaFightData data = nearest.getValue();
+		return data.arenaCenter().closerToCenterThan(player.position(), ARENA_PLAYER_RANGE) ? data.hardMode() : null;
+	}
+
+	private static boolean isInsideArena(BlockPos arenaCenter, Entity entity) {
+		double dx = entity.getX() - (arenaCenter.getX() + 0.5);
+		double dz = entity.getZ() - (arenaCenter.getZ() + 0.5);
+		double dy = entity.getY() - arenaCenter.getY();
+		return dx * dx + dz * dz <= ARENA_RANGE * ARENA_RANGE && dy >= -ARENA_DEPTH && dy <= ARENA_HEIGHT + 2;
+	}
+
+	/**
+	 * Mobs spawned by the Guardian are not part of the fight, but they only care about what is inside of the arena.
+	 */
+	private void limitMobToArena(Mob mob) {
+		BlockPos arenaCenter = source;
+		mob.addTag(ARENA_MOB_TAG);
+		mob.setHomeTo(arenaCenter, (int) ARENA_RANGE);
+
+		var targetSelector = mob.targetSelector;
+		targetSelector.removeAllGoals(goal -> goal instanceof NearestAttackableTargetGoal<?>);
+		TargetingConditions.Selector inArena = (target, serverLevel) -> isInsideArena(arenaCenter, target);
+		targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(mob, Player.class, 10, true, false, inArena));
+	}
+
+	/**
+	 * Drops targets that are outside of the arena (also covers mobs that were reloaded during the fight).
+	 */
+	private void keepArenaMobsInsideArena() {
+		for (Mob mob : level().getEntitiesOfClass(Mob.class, getArenaBB(source), m -> m.entityTags().contains(ARENA_MOB_TAG))) {
+			LivingEntity target = mob.getTarget();
+			if (target != null && !isInsideArena(source, target)) {
+				mob.setTarget(null);
+			}
+		}
+	}
+
+	private void releaseArenaMobs() {
+		for (Mob mob : level().getEntitiesOfClass(Mob.class, getArenaBB(source), m -> m.entityTags().contains(ARENA_MOB_TAG))) {
+			mob.removeTag(ARENA_MOB_TAG);
+			mob.clearHome();
 		}
 	}
 }

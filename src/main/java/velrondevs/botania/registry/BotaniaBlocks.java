@@ -27,6 +27,7 @@ import net.minecraft.world.item.StandingAndWallBlockItem;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
@@ -53,7 +54,6 @@ import velrondevs.botania.common.block.CacophoniumBlock;
 import velrondevs.botania.common.block.CellularBlock;
 import velrondevs.botania.common.block.CocoonBlock;
 import velrondevs.botania.common.block.CraftyCrateBlock;
-import velrondevs.botania.common.block.EnchantedSoilBlock;
 import velrondevs.botania.common.block.EnderOverseerBlock;
 import velrondevs.botania.common.block.EyeOfTheAncientsBlock;
 import velrondevs.botania.common.block.FakeAirBlock;
@@ -445,7 +445,6 @@ public final class BotaniaBlocks {
 	public static final Block root = new LivingRootBlock(BlockBehaviour.Properties.of().strength(1.2F).sound(SoundType.WOOD));
 	public static final Block felPumpkin = new FelPumpkinBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CARVED_PUMPKIN));
 	public static final Block cocoon = new CocoonBlock(BlockBehaviour.Properties.of().strength(3, 60).sound(SoundType.WOOL));
-	public static final Block enchantedSoil = new EnchantedSoilBlock(BlockBehaviour.Properties.of().strength(0.6F).sound(SoundType.GRASS).mapColor(MapColor.GRASS));
 	public static final Block animatedTorch = new AnimatedTorchBlock(BlockBehaviour.Properties.of().lightLevel(s -> 7).noOcclusion());
 	public static final Block starfield = new StarfieldCreatorBlock(BlockBehaviour.Properties.of().mapColor(DyeColor.PINK).strength(5, 2000).sound(SoundType.METAL));
 
@@ -721,6 +720,32 @@ public final class BotaniaBlocks {
 	public static final Block shimmerrockSlab = new SlabBlock(BlockBehaviour.Properties.ofFullCopy(shimmerrock));
 	public static final Block shimmerrockStairs = new BotaniaStairBlock(shimmerrock.defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(shimmerrock));
 
+	// Stone buttons, stone pressure plates and the walls that were still missing (upstream 1.21.1 "upcoming")
+	public static final Block livingrockButton = stoneButton(livingrock, BotaniaBlockSetTypes.LIVINGROCK_BLOCK_SET);
+	public static final Block livingrockPressurePlate = stonePressurePlate(livingrock, BotaniaBlockSetTypes.LIVINGROCK_BLOCK_SET);
+	public static final Block shimmerrockWall = new WallBlock(BlockBehaviour.Properties.ofFullCopy(shimmerrock));
+	public static final Block shimmerrockButton = stoneButton(shimmerrock, BotaniaBlockSetTypes.SHIMMERROCK_BLOCK_SET);
+	public static final Block shimmerrockPressurePlate = stonePressurePlate(shimmerrock, BotaniaBlockSetTypes.SHIMMERROCK_BLOCK_SET);
+	public static final Block corporeaWall = new WallBlock(BlockBehaviour.Properties.ofFullCopy(corporeaBlock));
+	public static final Block corporeaButton = stoneButton(corporeaBlock, BotaniaBlockSetTypes.CORPOREA_BLOCK_SET);
+	public static final Block corporeaPressurePlate = stonePressurePlate(corporeaBlock, BotaniaBlockSetTypes.CORPOREA_BLOCK_SET);
+	public static final Block biomeStoneForestButton = stoneButton(biomeStoneForest, BotaniaBlockSetTypes.METAMORPHIC_FOREST_BLOCK_SET);
+	public static final Block biomeStoneForestPressurePlate = stonePressurePlate(biomeStoneForest, BotaniaBlockSetTypes.METAMORPHIC_FOREST_BLOCK_SET);
+	public static final Block biomeStonePlainsButton = stoneButton(biomeStonePlains, BotaniaBlockSetTypes.METAMORPHIC_PLAINS_BLOCK_SET);
+	public static final Block biomeStonePlainsPressurePlate = stonePressurePlate(biomeStonePlains, BotaniaBlockSetTypes.METAMORPHIC_PLAINS_BLOCK_SET);
+	public static final Block biomeStoneMountainButton = stoneButton(biomeStoneMountain, BotaniaBlockSetTypes.METAMORPHIC_MOUNTAIN_BLOCK_SET);
+	public static final Block biomeStoneMountainPressurePlate = stonePressurePlate(biomeStoneMountain, BotaniaBlockSetTypes.METAMORPHIC_MOUNTAIN_BLOCK_SET);
+	public static final Block biomeStoneFungalButton = stoneButton(biomeStoneFungal, BotaniaBlockSetTypes.METAMORPHIC_FUNGAL_BLOCK_SET);
+	public static final Block biomeStoneFungalPressurePlate = stonePressurePlate(biomeStoneFungal, BotaniaBlockSetTypes.METAMORPHIC_FUNGAL_BLOCK_SET);
+	public static final Block biomeStoneSwampButton = stoneButton(biomeStoneSwamp, BotaniaBlockSetTypes.METAMORPHIC_SWAMP_BLOCK_SET);
+	public static final Block biomeStoneSwampPressurePlate = stonePressurePlate(biomeStoneSwamp, BotaniaBlockSetTypes.METAMORPHIC_SWAMP_BLOCK_SET);
+	public static final Block biomeStoneDesertButton = stoneButton(biomeStoneDesert, BotaniaBlockSetTypes.METAMORPHIC_DESERT_BLOCK_SET);
+	public static final Block biomeStoneDesertPressurePlate = stonePressurePlate(biomeStoneDesert, BotaniaBlockSetTypes.METAMORPHIC_DESERT_BLOCK_SET);
+	public static final Block biomeStoneTaigaButton = stoneButton(biomeStoneTaiga, BotaniaBlockSetTypes.METAMORPHIC_TAIGA_BLOCK_SET);
+	public static final Block biomeStoneTaigaPressurePlate = stonePressurePlate(biomeStoneTaiga, BotaniaBlockSetTypes.METAMORPHIC_TAIGA_BLOCK_SET);
+	public static final Block biomeStoneMesaButton = stoneButton(biomeStoneMesa, BotaniaBlockSetTypes.METAMORPHIC_MESA_BLOCK_SET);
+	public static final Block biomeStoneMesaPressurePlate = stonePressurePlate(biomeStoneMesa, BotaniaBlockSetTypes.METAMORPHIC_MESA_BLOCK_SET);
+
 	public static final Block shimmerwoodPlankSlab = new SlabBlock(BlockBehaviour.Properties.ofFullCopy(shimmerwoodPlanks));
 	public static final Block shimmerwoodPlankStairs = new BotaniaStairBlock(shimmerwoodPlanks.defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(shimmerwoodPlanks));
 	public static final Block shimmerwoodFence = new FenceBlock(BlockBehaviour.Properties.ofFullCopy(shimmerwoodPlanks));
@@ -746,6 +771,14 @@ public final class BotaniaBlocks {
 
 	private static Optional<ResourceKey<LootTable>> lootOf(String blockName) {
 		return Optional.of(ResourceKey.create(Registries.LOOT_TABLE, prefix("blocks/" + blockName)));
+	}
+
+	static Block stoneButton(Block base, BlockSetType setType) {
+		return new ButtonBlock(setType, 20, BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BUTTON).mapColor(base.defaultMapColor()));
+	}
+
+	static Block stonePressurePlate(Block base, BlockSetType setType) {
+		return new PressurePlateBlock(setType, BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_PRESSURE_PLATE).mapColor(base.defaultMapColor()));
 	}
 
 	static FlowerPotBlock flowerPot(Block block, int lightLevel) {
@@ -959,7 +992,6 @@ public final class BotaniaBlocks {
 		r.accept(root, prefix(LibBlockNames.ROOT));
 		r.accept(felPumpkin, prefix(LibBlockNames.FEL_PUMPKIN));
 		r.accept(cocoon, prefix(LibBlockNames.COCOON));
-		r.accept(enchantedSoil, prefix(LibBlockNames.ENCHANTED_SOIL));
 		r.accept(animatedTorch, prefix(LibBlockNames.ANIMATED_TORCH));
 		r.accept(starfield, prefix(LibBlockNames.STARFIELD));
 		r.accept(azulejo0, prefix(LibBlockNames.AZULEJO_PREFIX + 0));
@@ -985,6 +1017,30 @@ public final class BotaniaBlocks {
 		r.accept(shimmerrock, prefix(LibBlockNames.SHIMMERROCK));
 		r.accept(shimmerrockSlab, prefix(LibBlockNames.SHIMMERROCK + SLAB_SUFFIX));
 		r.accept(shimmerrockStairs, prefix(LibBlockNames.SHIMMERROCK + STAIR_SUFFIX));
+		r.accept(shimmerrockWall, prefix(LibBlockNames.SHIMMERROCK + WALL_SUFFIX));
+		r.accept(shimmerrockButton, prefix(LibBlockNames.SHIMMERROCK + BUTTON_SUFFIX));
+		r.accept(shimmerrockPressurePlate, prefix(LibBlockNames.SHIMMERROCK + PRESSURE_PLATE_SUFFIX));
+		r.accept(livingrockButton, prefix(LibBlockNames.LIVING_ROCK + BUTTON_SUFFIX));
+		r.accept(livingrockPressurePlate, prefix(LibBlockNames.LIVING_ROCK + PRESSURE_PLATE_SUFFIX));
+		r.accept(corporeaWall, prefix("corporea" + WALL_SUFFIX));
+		r.accept(corporeaButton, prefix("corporea" + BUTTON_SUFFIX));
+		r.accept(corporeaPressurePlate, prefix("corporea" + PRESSURE_PLATE_SUFFIX));
+		r.accept(biomeStoneForestButton, prefix(METAMORPHIC_PREFIX + "forest_stone" + BUTTON_SUFFIX));
+		r.accept(biomeStoneForestPressurePlate, prefix(METAMORPHIC_PREFIX + "forest_stone" + PRESSURE_PLATE_SUFFIX));
+		r.accept(biomeStonePlainsButton, prefix(METAMORPHIC_PREFIX + "plains_stone" + BUTTON_SUFFIX));
+		r.accept(biomeStonePlainsPressurePlate, prefix(METAMORPHIC_PREFIX + "plains_stone" + PRESSURE_PLATE_SUFFIX));
+		r.accept(biomeStoneMountainButton, prefix(METAMORPHIC_PREFIX + "mountain_stone" + BUTTON_SUFFIX));
+		r.accept(biomeStoneMountainPressurePlate, prefix(METAMORPHIC_PREFIX + "mountain_stone" + PRESSURE_PLATE_SUFFIX));
+		r.accept(biomeStoneFungalButton, prefix(METAMORPHIC_PREFIX + "fungal_stone" + BUTTON_SUFFIX));
+		r.accept(biomeStoneFungalPressurePlate, prefix(METAMORPHIC_PREFIX + "fungal_stone" + PRESSURE_PLATE_SUFFIX));
+		r.accept(biomeStoneSwampButton, prefix(METAMORPHIC_PREFIX + "swamp_stone" + BUTTON_SUFFIX));
+		r.accept(biomeStoneSwampPressurePlate, prefix(METAMORPHIC_PREFIX + "swamp_stone" + PRESSURE_PLATE_SUFFIX));
+		r.accept(biomeStoneDesertButton, prefix(METAMORPHIC_PREFIX + "desert_stone" + BUTTON_SUFFIX));
+		r.accept(biomeStoneDesertPressurePlate, prefix(METAMORPHIC_PREFIX + "desert_stone" + PRESSURE_PLATE_SUFFIX));
+		r.accept(biomeStoneTaigaButton, prefix(METAMORPHIC_PREFIX + "taiga_stone" + BUTTON_SUFFIX));
+		r.accept(biomeStoneTaigaPressurePlate, prefix(METAMORPHIC_PREFIX + "taiga_stone" + PRESSURE_PLATE_SUFFIX));
+		r.accept(biomeStoneMesaButton, prefix(METAMORPHIC_PREFIX + "mesa_stone" + BUTTON_SUFFIX));
+		r.accept(biomeStoneMesaPressurePlate, prefix(METAMORPHIC_PREFIX + "mesa_stone" + PRESSURE_PLATE_SUFFIX));
 		r.accept(shimmerwoodPlanks, prefix(LibBlockNames.SHIMMERWOOD_PLANKS));
 		r.accept(shimmerwoodPlankSlab, prefix(LibBlockNames.SHIMMERWOOD_PLANKS + SLAB_SUFFIX));
 		r.accept(shimmerwoodPlankStairs, prefix(LibBlockNames.SHIMMERWOOD_PLANKS + STAIR_SUFFIX));
@@ -1234,6 +1290,8 @@ public final class BotaniaBlocks {
 		r.accept(new BlockItem(livingrockStairs, props), BuiltInRegistries.BLOCK.getKey(livingrockStairs));
 		r.accept(new BlockItem(livingrockSlab, props), BuiltInRegistries.BLOCK.getKey(livingrockSlab));
 		r.accept(new BlockItem(livingrockWall, props), BuiltInRegistries.BLOCK.getKey(livingrockWall));
+		r.accept(new BlockItem(livingrockButton, props), BuiltInRegistries.BLOCK.getKey(livingrockButton));
+		r.accept(new BlockItem(livingrockPressurePlate, props), BuiltInRegistries.BLOCK.getKey(livingrockPressurePlate));
 		r.accept(new BlockItem(livingrockPolished, props), BuiltInRegistries.BLOCK.getKey(livingrockPolished));
 		r.accept(new BlockItem(livingrockPolishedStairs, props), BuiltInRegistries.BLOCK.getKey(livingrockPolishedStairs));
 		r.accept(new BlockItem(livingrockPolishedSlab, props), BuiltInRegistries.BLOCK.getKey(livingrockPolishedSlab));
@@ -1372,6 +1430,9 @@ public final class BotaniaBlocks {
 		r.accept(new BlockItem(corporeaBlock, props), BuiltInRegistries.BLOCK.getKey(corporeaBlock));
 		r.accept(new BlockItem(corporeaSlab, props), BuiltInRegistries.BLOCK.getKey(corporeaSlab));
 		r.accept(new BlockItem(corporeaStairs, props), BuiltInRegistries.BLOCK.getKey(corporeaStairs));
+		r.accept(new BlockItem(corporeaWall, props), BuiltInRegistries.BLOCK.getKey(corporeaWall));
+		r.accept(new BlockItem(corporeaButton, props), BuiltInRegistries.BLOCK.getKey(corporeaButton));
+		r.accept(new BlockItem(corporeaPressurePlate, props), BuiltInRegistries.BLOCK.getKey(corporeaPressurePlate));
 		r.accept(new BlockItem(corporeaBrick, props), BuiltInRegistries.BLOCK.getKey(corporeaBrick));
 		r.accept(new BlockItem(corporeaBrickSlab, props), BuiltInRegistries.BLOCK.getKey(corporeaBrickSlab));
 		r.accept(new BlockItem(corporeaBrickStairs, props), BuiltInRegistries.BLOCK.getKey(corporeaBrickStairs));
@@ -1394,7 +1455,6 @@ public final class BotaniaBlocks {
 		r.accept(new BlockItem(root, props), BuiltInRegistries.BLOCK.getKey(root));
 		r.accept(new BlockItem(felPumpkin, props), BuiltInRegistries.BLOCK.getKey(felPumpkin));
 		r.accept(new BlockItem(cocoon, props), BuiltInRegistries.BLOCK.getKey(cocoon));
-		r.accept(new BlockItem(enchantedSoil, BotaniaItems.defaultBuilder().rarity(Rarity.RARE)), BuiltInRegistries.BLOCK.getKey(enchantedSoil));
 		r.accept(new BlockItem(animatedTorch, props), BuiltInRegistries.BLOCK.getKey(animatedTorch));
 		r.accept(new BlockItem(starfield, props), BuiltInRegistries.BLOCK.getKey(starfield));
 		r.accept(new BlockItem(azulejo0, props), BuiltInRegistries.BLOCK.getKey(azulejo0));
@@ -1418,6 +1478,9 @@ public final class BotaniaBlocks {
 		r.accept(new BlockItem(shimmerrock, props), BuiltInRegistries.BLOCK.getKey(shimmerrock));
 		r.accept(new BlockItem(shimmerrockSlab, props), BuiltInRegistries.BLOCK.getKey(shimmerrockSlab));
 		r.accept(new BlockItem(shimmerrockStairs, props), BuiltInRegistries.BLOCK.getKey(shimmerrockStairs));
+		r.accept(new BlockItem(shimmerrockWall, props), BuiltInRegistries.BLOCK.getKey(shimmerrockWall));
+		r.accept(new BlockItem(shimmerrockButton, props), BuiltInRegistries.BLOCK.getKey(shimmerrockButton));
+		r.accept(new BlockItem(shimmerrockPressurePlate, props), BuiltInRegistries.BLOCK.getKey(shimmerrockPressurePlate));
 		r.accept(new BlockItem(shimmerwoodPlanks, props), BuiltInRegistries.BLOCK.getKey(shimmerwoodPlanks));
 		r.accept(new BlockItem(shimmerwoodPlankSlab, props), BuiltInRegistries.BLOCK.getKey(shimmerwoodPlankSlab));
 		r.accept(new BlockItem(shimmerwoodPlankStairs, props), BuiltInRegistries.BLOCK.getKey(shimmerwoodPlankStairs));
@@ -1491,6 +1554,8 @@ public final class BotaniaBlocks {
 		r.accept(new BlockItem(biomeStoneForestSlab, props), BuiltInRegistries.BLOCK.getKey(biomeStoneForestSlab));
 		r.accept(new BlockItem(biomeStoneForestStairs, props), BuiltInRegistries.BLOCK.getKey(biomeStoneForestStairs));
 		r.accept(new BlockItem(biomeStoneForestWall, props), BuiltInRegistries.BLOCK.getKey(biomeStoneForestWall));
+		r.accept(new BlockItem(biomeStoneForestButton, props), BuiltInRegistries.BLOCK.getKey(biomeStoneForestButton));
+		r.accept(new BlockItem(biomeStoneForestPressurePlate, props), BuiltInRegistries.BLOCK.getKey(biomeStoneForestPressurePlate));
 		r.accept(new BlockItem(biomeBrickForest, props), BuiltInRegistries.BLOCK.getKey(biomeBrickForest));
 		r.accept(new BlockItem(biomeBrickForestSlab, props), BuiltInRegistries.BLOCK.getKey(biomeBrickForestSlab));
 		r.accept(new BlockItem(biomeBrickForestStairs, props), BuiltInRegistries.BLOCK.getKey(biomeBrickForestStairs));
@@ -1505,6 +1570,8 @@ public final class BotaniaBlocks {
 		r.accept(new BlockItem(biomeStonePlainsSlab, props), BuiltInRegistries.BLOCK.getKey(biomeStonePlainsSlab));
 		r.accept(new BlockItem(biomeStonePlainsStairs, props), BuiltInRegistries.BLOCK.getKey(biomeStonePlainsStairs));
 		r.accept(new BlockItem(biomeStonePlainsWall, props), BuiltInRegistries.BLOCK.getKey(biomeStonePlainsWall));
+		r.accept(new BlockItem(biomeStonePlainsButton, props), BuiltInRegistries.BLOCK.getKey(biomeStonePlainsButton));
+		r.accept(new BlockItem(biomeStonePlainsPressurePlate, props), BuiltInRegistries.BLOCK.getKey(biomeStonePlainsPressurePlate));
 		r.accept(new BlockItem(biomeBrickPlains, props), BuiltInRegistries.BLOCK.getKey(biomeBrickPlains));
 		r.accept(new BlockItem(biomeBrickPlainsSlab, props), BuiltInRegistries.BLOCK.getKey(biomeBrickPlainsSlab));
 		r.accept(new BlockItem(biomeBrickPlainsStairs, props), BuiltInRegistries.BLOCK.getKey(biomeBrickPlainsStairs));
@@ -1519,6 +1586,8 @@ public final class BotaniaBlocks {
 		r.accept(new BlockItem(biomeStoneMountainSlab, props), BuiltInRegistries.BLOCK.getKey(biomeStoneMountainSlab));
 		r.accept(new BlockItem(biomeStoneMountainStairs, props), BuiltInRegistries.BLOCK.getKey(biomeStoneMountainStairs));
 		r.accept(new BlockItem(biomeStoneMountainWall, props), BuiltInRegistries.BLOCK.getKey(biomeStoneMountainWall));
+		r.accept(new BlockItem(biomeStoneMountainButton, props), BuiltInRegistries.BLOCK.getKey(biomeStoneMountainButton));
+		r.accept(new BlockItem(biomeStoneMountainPressurePlate, props), BuiltInRegistries.BLOCK.getKey(biomeStoneMountainPressurePlate));
 		r.accept(new BlockItem(biomeBrickMountain, props), BuiltInRegistries.BLOCK.getKey(biomeBrickMountain));
 		r.accept(new BlockItem(biomeBrickMountainSlab, props), BuiltInRegistries.BLOCK.getKey(biomeBrickMountainSlab));
 		r.accept(new BlockItem(biomeBrickMountainStairs, props), BuiltInRegistries.BLOCK.getKey(biomeBrickMountainStairs));
@@ -1533,6 +1602,8 @@ public final class BotaniaBlocks {
 		r.accept(new BlockItem(biomeStoneFungalSlab, props), BuiltInRegistries.BLOCK.getKey(biomeStoneFungalSlab));
 		r.accept(new BlockItem(biomeStoneFungalStairs, props), BuiltInRegistries.BLOCK.getKey(biomeStoneFungalStairs));
 		r.accept(new BlockItem(biomeStoneFungalWall, props), BuiltInRegistries.BLOCK.getKey(biomeStoneFungalWall));
+		r.accept(new BlockItem(biomeStoneFungalButton, props), BuiltInRegistries.BLOCK.getKey(biomeStoneFungalButton));
+		r.accept(new BlockItem(biomeStoneFungalPressurePlate, props), BuiltInRegistries.BLOCK.getKey(biomeStoneFungalPressurePlate));
 		r.accept(new BlockItem(biomeBrickFungal, props), BuiltInRegistries.BLOCK.getKey(biomeBrickFungal));
 		r.accept(new BlockItem(biomeBrickFungalSlab, props), BuiltInRegistries.BLOCK.getKey(biomeBrickFungalSlab));
 		r.accept(new BlockItem(biomeBrickFungalStairs, props), BuiltInRegistries.BLOCK.getKey(biomeBrickFungalStairs));
@@ -1547,6 +1618,8 @@ public final class BotaniaBlocks {
 		r.accept(new BlockItem(biomeStoneSwampSlab, props), BuiltInRegistries.BLOCK.getKey(biomeStoneSwampSlab));
 		r.accept(new BlockItem(biomeStoneSwampStairs, props), BuiltInRegistries.BLOCK.getKey(biomeStoneSwampStairs));
 		r.accept(new BlockItem(biomeStoneSwampWall, props), BuiltInRegistries.BLOCK.getKey(biomeStoneSwampWall));
+		r.accept(new BlockItem(biomeStoneSwampButton, props), BuiltInRegistries.BLOCK.getKey(biomeStoneSwampButton));
+		r.accept(new BlockItem(biomeStoneSwampPressurePlate, props), BuiltInRegistries.BLOCK.getKey(biomeStoneSwampPressurePlate));
 		r.accept(new BlockItem(biomeBrickSwamp, props), BuiltInRegistries.BLOCK.getKey(biomeBrickSwamp));
 		r.accept(new BlockItem(biomeBrickSwampSlab, props), BuiltInRegistries.BLOCK.getKey(biomeBrickSwampSlab));
 		r.accept(new BlockItem(biomeBrickSwampStairs, props), BuiltInRegistries.BLOCK.getKey(biomeBrickSwampStairs));
@@ -1561,6 +1634,8 @@ public final class BotaniaBlocks {
 		r.accept(new BlockItem(biomeStoneDesertSlab, props), BuiltInRegistries.BLOCK.getKey(biomeStoneDesertSlab));
 		r.accept(new BlockItem(biomeStoneDesertStairs, props), BuiltInRegistries.BLOCK.getKey(biomeStoneDesertStairs));
 		r.accept(new BlockItem(biomeStoneDesertWall, props), BuiltInRegistries.BLOCK.getKey(biomeStoneDesertWall));
+		r.accept(new BlockItem(biomeStoneDesertButton, props), BuiltInRegistries.BLOCK.getKey(biomeStoneDesertButton));
+		r.accept(new BlockItem(biomeStoneDesertPressurePlate, props), BuiltInRegistries.BLOCK.getKey(biomeStoneDesertPressurePlate));
 		r.accept(new BlockItem(biomeBrickDesert, props), BuiltInRegistries.BLOCK.getKey(biomeBrickDesert));
 		r.accept(new BlockItem(biomeBrickDesertSlab, props), BuiltInRegistries.BLOCK.getKey(biomeBrickDesertSlab));
 		r.accept(new BlockItem(biomeBrickDesertStairs, props), BuiltInRegistries.BLOCK.getKey(biomeBrickDesertStairs));
@@ -1575,6 +1650,8 @@ public final class BotaniaBlocks {
 		r.accept(new BlockItem(biomeStoneTaigaSlab, props), BuiltInRegistries.BLOCK.getKey(biomeStoneTaigaSlab));
 		r.accept(new BlockItem(biomeStoneTaigaStairs, props), BuiltInRegistries.BLOCK.getKey(biomeStoneTaigaStairs));
 		r.accept(new BlockItem(biomeStoneTaigaWall, props), BuiltInRegistries.BLOCK.getKey(biomeStoneTaigaWall));
+		r.accept(new BlockItem(biomeStoneTaigaButton, props), BuiltInRegistries.BLOCK.getKey(biomeStoneTaigaButton));
+		r.accept(new BlockItem(biomeStoneTaigaPressurePlate, props), BuiltInRegistries.BLOCK.getKey(biomeStoneTaigaPressurePlate));
 		r.accept(new BlockItem(biomeBrickTaiga, props), BuiltInRegistries.BLOCK.getKey(biomeBrickTaiga));
 		r.accept(new BlockItem(biomeBrickTaigaSlab, props), BuiltInRegistries.BLOCK.getKey(biomeBrickTaigaSlab));
 		r.accept(new BlockItem(biomeBrickTaigaStairs, props), BuiltInRegistries.BLOCK.getKey(biomeBrickTaigaStairs));
@@ -1589,6 +1666,8 @@ public final class BotaniaBlocks {
 		r.accept(new BlockItem(biomeStoneMesaSlab, props), BuiltInRegistries.BLOCK.getKey(biomeStoneMesaSlab));
 		r.accept(new BlockItem(biomeStoneMesaStairs, props), BuiltInRegistries.BLOCK.getKey(biomeStoneMesaStairs));
 		r.accept(new BlockItem(biomeStoneMesaWall, props), BuiltInRegistries.BLOCK.getKey(biomeStoneMesaWall));
+		r.accept(new BlockItem(biomeStoneMesaButton, props), BuiltInRegistries.BLOCK.getKey(biomeStoneMesaButton));
+		r.accept(new BlockItem(biomeStoneMesaPressurePlate, props), BuiltInRegistries.BLOCK.getKey(biomeStoneMesaPressurePlate));
 		r.accept(new BlockItem(biomeBrickMesa, props), BuiltInRegistries.BLOCK.getKey(biomeBrickMesa));
 		r.accept(new BlockItem(biomeBrickMesaSlab, props), BuiltInRegistries.BLOCK.getKey(biomeBrickMesaSlab));
 		r.accept(new BlockItem(biomeBrickMesaStairs, props), BuiltInRegistries.BLOCK.getKey(biomeBrickMesaStairs));

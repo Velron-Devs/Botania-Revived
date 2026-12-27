@@ -153,7 +153,8 @@
       "heading": "botania.page.manaAlchemy37",
       "text": "botania.page.manaAlchemy26",
       "recipes": [
-        "botania:mana_infusion/granite_to_andesite",
+        "botania:mana_infusion/granite_to_tuff",
+        "botania:mana_infusion/tuff_to_andesite",
         "botania:mana_infusion/stone_to_andesite",
         "botania:mana_infusion/andesite_to_diorite",
         "botania:mana_infusion/diorite_to_granite"
@@ -210,7 +211,7 @@
       "type": "botania:mana_infusion",
       "heading": "botania.page.manaAlchemy42",
       "text": "botania.page.manaAlchemy43",
-      "group": "botania:117_stone_cycle"
+      "group": "botania:nether_stone_cycle"
     }
   ]
 }

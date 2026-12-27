@@ -37,6 +37,7 @@ public class PureDaisyProvider extends BotaniaRecipeProvider {
 				BotaniaBlocks.livingwoodLog, DEFAULT_TIME), null);
 		pureDaisy(consumer, id("cobblestone"), StateIngredientHelper.of(Blocks.NETHERRACK), Blocks.COBBLESTONE.defaultBlockState());
 		pureDaisy(consumer, id("end_stone_to_cobbled_deepslate"), StateIngredientHelper.of(Blocks.END_STONE), Blocks.COBBLED_DEEPSLATE.defaultBlockState(), DEFAULT_TIME, prefix("ender_essence_release"));
+		pureDaisy(consumer, id("calcite"), StateIngredientHelper.of(Blocks.DRIPSTONE_BLOCK), Blocks.CALCITE.defaultBlockState(), DEFAULT_TIME, null);
 		pureDaisy(consumer, id("sand"), StateIngredientHelper.of(Blocks.SOUL_SAND), Blocks.SAND.defaultBlockState());
 		pureDaisy(consumer, id("packed_ice"), StateIngredientHelper.of(Blocks.ICE), Blocks.PACKED_ICE.defaultBlockState());
 		pureDaisy(consumer, id("blue_ice"), StateIngredientHelper.of(Blocks.PACKED_ICE), Blocks.BLUE_ICE.defaultBlockState());
@@ -58,6 +59,16 @@ public class PureDaisyProvider extends BotaniaRecipeProvider {
 	}
 
 	protected static void pureDaisy(RecipeOutput consumer, Identifier id, StateIngredient input, BlockState state, int time, @Nullable Identifier function) {
-		consumer.accept(key(id), new PureDaisyRecipe(input, state, time, Optional.ofNullable(function).map(CacheableFunction::new)), null);
+		pureDaisy(consumer, id, input, state, time, null, function);
+	}
+
+	/**
+	 * Pure Daisy recipe with an optional pre-update function (run before the block is replaced)
+	 * and an optional success function (run after the block was replaced).
+	 */
+	protected static void pureDaisy(RecipeOutput consumer, Identifier id, StateIngredient input, BlockState state, int time, @Nullable Identifier preUpdateFunction, @Nullable Identifier function) {
+		consumer.accept(key(id), new PureDaisyRecipe(input, state, time,
+				Optional.ofNullable(preUpdateFunction).map(CacheableFunction::new),
+				Optional.ofNullable(function).map(CacheableFunction::new)), null);
 	}
 }

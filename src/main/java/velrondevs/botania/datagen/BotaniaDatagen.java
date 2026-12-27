@@ -34,6 +34,7 @@ import velrondevs.botania.datagen.providers.recipes.PureDaisyProvider;
 import velrondevs.botania.datagen.providers.recipes.RunicAltarProvider;
 import velrondevs.botania.datagen.providers.recipes.SmeltingProvider;
 import velrondevs.botania.datagen.providers.recipes.StonecuttingProvider;
+import velrondevs.botania.datagen.providers.recipes.VariantRecipeProvider;
 import velrondevs.botania.datagen.providers.recipes.TerrestrialAgglomerationProvider;
 import velrondevs.botania.datagen.providers.sounds.BotaniaSoundDefinitionsProvider;
 import velrondevs.botania.datagen.providers.tags.BannerPatternTagsProvider;
@@ -72,6 +73,7 @@ public class BotaniaDatagen {
 		evt.addProvider(new ConventionItemTagProvider(output, lookup, itemTagProvider.contentsGetter(), conventionBlockTagProvider.contentsGetter()));
 
 		evt.addProvider(new StonecuttingProvider(output, lookup));
+		evt.addProvider(new VariantRecipeProvider(output, lookup));
 		evt.addProvider(new CraftingRecipeProvider(output, lookup));
 		evt.addProvider(new ConventionRecipeProvider(output, lookup));
 		evt.addProvider(new SmeltingProvider(output, lookup));

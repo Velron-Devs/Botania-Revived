@@ -25,6 +25,7 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.neoforged.neoforge.common.crafting.CompoundIngredient;
 import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
 
 import org.apache.commons.lang3.mutable.MutableObject;
@@ -68,6 +69,32 @@ public class CraftingRecipeProvider extends BotaniaRecipeProvider {
 		specialRecipe(consumer, ManaBlasterRemoveLensRecipe::new);
 		specialRecipe(consumer, MergeVialRecipe::new);
 		specialRecipe(consumer, PhantomInkRecipe::new);
+		specialRecipe(consumer, ManaPoolDyeRecipe::new);
+		ShapelessRecipeBuilder.shapeless(items(), RecipeCategory.MISC, BotaniaItems.bannerPatternBotania)
+				.requires(Items.PAPER)
+				.requires(BotaniaBlocks.tinyPotato)
+				.requires(BotaniaTags.Items.INGOTS_TERRASTEEL)
+				.unlockedBy("has_item", conditionsFromItem(BotaniaBlocks.tinyPotato))
+				.save(consumer);
+		ShapelessRecipeBuilder.shapeless(items(), RecipeCategory.MISC, BotaniaItems.bannerPatternMaterials)
+				.requires(Items.PAPER)
+				.requires(ItemTags.FISHES)
+				.requires(BotaniaTags.Items.MYSTICAL_FLOWERS)
+				.requires(ItemTags.SAPLINGS)
+				.unlockedBy("has_item", conditionsFromTag(BotaniaTags.Items.MYSTICAL_FLOWERS))
+				.save(consumer);
+		ShapelessRecipeBuilder.shapeless(items(), RecipeCategory.MISC, BotaniaItems.bannerPatternSparkAugments)
+				.requires(Items.PAPER)
+				.requires(Ingredient.of(BotaniaItems.sparkUpgradeDispersive, BotaniaItems.sparkUpgradeDominant,
+						BotaniaItems.sparkUpgradeRecessive, BotaniaItems.sparkUpgradeIsolated))
+				.unlockedBy("has_item", conditionsFromItem(BotaniaItems.sparkUpgradeDispersive))
+				.save(consumer);
+		ShapelessRecipeBuilder.shapeless(items(), RecipeCategory.MISC, BotaniaItems.bannerPatternTools)
+				.requires(Items.PAPER)
+				.requires(Ingredient.of(BotaniaItems.manasteelPick, BotaniaItems.manasteelAxe, BotaniaItems.manasteelShovel,
+						BotaniaItems.manasteelHoe, BotaniaItems.manasteelSword))
+				.unlockedBy("has_item", conditionsFromItem(BotaniaItems.manasteelPick))
+				.save(consumer);
 		specialRecipe(consumer, SpellbindingClothRecipe::new);
 		specialRecipe(consumer, SplitLensRecipe::new);
 		specialRecipe(consumer, TerraShattererTippingRecipe::new);
@@ -1803,11 +1830,13 @@ public class CraftingRecipeProvider extends BotaniaRecipeProvider {
 		registerRedStringBlock(consumer, BotaniaBlocks.redStringComparator, Ingredient.of(Items.COMPARATOR), conditionsFromItem(Items.COMPARATOR));
 		registerRedStringBlock(consumer, BotaniaBlocks.redStringRelay, Ingredient.of(BotaniaBlocks.manaSpreader), conditionsFromItem(BotaniaBlocks.manaSpreader));
 		registerRedStringBlock(consumer, BotaniaBlocks.redStringInterceptor, Ingredient.of(Items.STONE_BUTTON), conditionsFromItem(Items.STONE_BUTTON));
+		// Upstream: any ender essence (diluted or pure) works; our fork also keeps ender air via the or-air tag
+		Ingredient anyEnderEssence = CompoundIngredient.of(tag(BotaniaTags.Items.ENDER_ESSENCES), tag(BotaniaTags.Items.ENDER_ESSENCE_OR_AIR));
 		ShapelessRecipeBuilder.shapeless(items(), RecipeCategory.REDSTONE, BotaniaItems.corporeaSpark, 4)
 				.requires(BotaniaItems.spark)
 				.requires(BotaniaItems.pixieDust)
-				.requires(BotaniaTags.Items.ENDER_ESSENCE_OR_AIR)
-				.unlockedBy("has_item", conditionsFromTag(BotaniaTags.Items.ENDER_ESSENCE_OR_AIR))
+				.requires(anyEnderEssence)
+				.unlockedBy("has_item", conditionsFromTag(BotaniaTags.Items.ENDER_ESSENCES))
 				.unlockedBy("has_alt_item", conditionsFromItem(BotaniaItems.pixieDust))
 				.save(consumer);
 		ShapelessRecipeBuilder.shapeless(items(), RecipeCategory.REDSTONE, BotaniaItems.corporeaSparkMaster)
@@ -1817,32 +1846,40 @@ public class CraftingRecipeProvider extends BotaniaRecipeProvider {
 				.save(consumer);
 		ShapedRecipeBuilder.shaped(items(), RecipeCategory.REDSTONE, BotaniaBlocks.corporeaIndex)
 				.define('A', BotaniaTags.Items.ENDER_ESSENCE_OR_AIR)
-				.define('S', BotaniaItems.corporeaSpark)
+				.define('C', BotaniaBlocks.corporeaBlock)
 				.define('D', BotaniaTags.Items.GEMS_DRAGONSTONE)
 				.define('O', Items.OBSIDIAN)
 				.pattern("AOA")
-				.pattern("OSO")
+				.pattern("OCO")
 				.pattern("DOD")
-				.unlockedBy("has_item", conditionsFromItem(BotaniaItems.corporeaSpark))
+				.unlockedBy("has_item", conditionsFromItem(BotaniaBlocks.corporeaBlock))
 				.save(consumer);
-		ShapelessRecipeBuilder.shapeless(items(), RecipeCategory.REDSTONE, BotaniaBlocks.corporeaFunnel)
-				.requires(Items.DROPPER)
-				.requires(BotaniaItems.corporeaSpark)
-				.unlockedBy("has_item", conditionsFromItem(BotaniaItems.corporeaSpark))
+		ShapedRecipeBuilder.shaped(items(), RecipeCategory.REDSTONE, BotaniaBlocks.corporeaFunnel)
+				.define('C', BotaniaBlocks.corporeaBlock)
+				.define('E', anyEnderEssence)
+				.define('R', Items.REDSTONE)
+				.pattern("CCC")
+				.pattern("CEC")
+				.pattern("CRC")
+				.unlockedBy("has_item", conditionsFromItem(BotaniaBlocks.corporeaBlock))
 				.save(consumer);
-		ShapelessRecipeBuilder.shapeless(items(), RecipeCategory.REDSTONE, BotaniaBlocks.corporeaInterceptor)
-				.requires(Items.REDSTONE_BLOCK)
-				.requires(BotaniaItems.corporeaSpark)
-				.unlockedBy("has_item", conditionsFromItem(BotaniaItems.corporeaSpark))
+		ShapedRecipeBuilder.shaped(items(), RecipeCategory.REDSTONE, BotaniaBlocks.corporeaInterceptor)
+				.define('C', BotaniaBlocks.corporeaBlock)
+				.define('E', BotaniaTags.Items.ENDER_ESSENCE_OR_AIR)
+				.define('R', Items.REDSTONE)
+				.pattern("CCC")
+				.pattern("RER")
+				.pattern("CCC")
+				.unlockedBy("has_item", conditionsFromItem(BotaniaBlocks.corporeaBlock))
 				.save(consumer);
 		ShapedRecipeBuilder.shaped(items(), RecipeCategory.REDSTONE, BotaniaBlocks.corporeaCrystalCube)
-				.define('C', BotaniaItems.corporeaSpark)
+				.define('C', BotaniaBlocks.corporeaBlock)
 				.define('G', BotaniaBlocks.elfGlass)
-				.define('W', BotaniaTags.Items.DREAMWOOD_LOGS)
-				.pattern("C")
-				.pattern("G")
-				.pattern("W")
-				.unlockedBy("has_item", conditionsFromItem(BotaniaItems.corporeaSpark))
+				.define('E', BotaniaTags.Items.INGOTS_ELEMENTIUM)
+				.pattern(" G ")
+				.pattern("GCG")
+				.pattern(" E ")
+				.unlockedBy("has_item", conditionsFromItem(BotaniaBlocks.corporeaBlock))
 				.save(consumer);
 		ShapelessRecipeBuilder.shapeless(items(), RecipeCategory.BUILDING_BLOCKS, BotaniaBlocks.corporeaBlock, 8)
 				.requires(BotaniaBlocks.livingrockPolished)
@@ -2092,55 +2129,6 @@ public class CraftingRecipeProvider extends BotaniaRecipeProvider {
 		deconstruct(consumer, BotaniaItems.manasteelNugget, BotaniaTags.Items.INGOTS_MANASTEEL, "manasteel_to_nuggets");
 		deconstruct(consumer, BotaniaItems.terrasteelNugget, BotaniaTags.Items.INGOTS_TERRASTEEL, "terrasteel_to_nugget");
 		deconstruct(consumer, BotaniaItems.elementiumNugget, BotaniaTags.Items.INGOTS_ELEMENTIUM, "elementium_to_nuggets");
-
-		recombineSlab(consumer, BotaniaBlocks.livingrock, BotaniaBlocks.livingrockSlab);
-		recombineSlab(consumer, BotaniaBlocks.livingrockPolished, BotaniaBlocks.livingrockPolishedSlab);
-		recombineSlab(consumer, BotaniaBlocks.livingrockBrick, BotaniaBlocks.livingrockBrickSlab);
-		recombineSlab(consumer, BotaniaBlocks.livingwood, BotaniaBlocks.livingwoodSlab);
-		recombineSlab(consumer, BotaniaBlocks.livingwoodPlanks, BotaniaBlocks.livingwoodPlankSlab);
-		recombineSlab(consumer, BotaniaBlocks.dreamwood, BotaniaBlocks.dreamwoodSlab);
-		recombineSlab(consumer, BotaniaBlocks.dreamwoodPlanks, BotaniaBlocks.dreamwoodPlankSlab);
-		recombineSlab(consumer, BotaniaBlocks.shimmerrock, BotaniaBlocks.shimmerrockSlab);
-		recombineSlab(consumer, BotaniaBlocks.shimmerwoodPlanks, BotaniaBlocks.shimmerwoodPlankSlab);
-		recombineSlab(consumer, BotaniaBlocks.biomeStoneForest, BotaniaBlocks.biomeStoneForestSlab);
-		recombineSlab(consumer, BotaniaBlocks.biomeBrickForest, BotaniaBlocks.biomeBrickForestSlab);
-		recombineSlab(consumer, BotaniaBlocks.biomeCobblestoneForest, BotaniaBlocks.biomeCobblestoneForestSlab);
-		recombineSlab(consumer, BotaniaBlocks.biomeStonePlains, BotaniaBlocks.biomeStonePlainsSlab);
-		recombineSlab(consumer, BotaniaBlocks.biomeBrickPlains, BotaniaBlocks.biomeBrickPlainsSlab);
-		recombineSlab(consumer, BotaniaBlocks.biomeCobblestonePlains, BotaniaBlocks.biomeCobblestonePlainsSlab);
-		recombineSlab(consumer, BotaniaBlocks.biomeStoneMountain, BotaniaBlocks.biomeStoneMountainSlab);
-		recombineSlab(consumer, BotaniaBlocks.biomeBrickMountain, BotaniaBlocks.biomeBrickMountainSlab);
-		recombineSlab(consumer, BotaniaBlocks.biomeCobblestoneMountain, BotaniaBlocks.biomeCobblestoneMountainSlab);
-		recombineSlab(consumer, BotaniaBlocks.biomeStoneFungal, BotaniaBlocks.biomeStoneFungalSlab);
-		recombineSlab(consumer, BotaniaBlocks.biomeBrickFungal, BotaniaBlocks.biomeBrickFungalSlab);
-		recombineSlab(consumer, BotaniaBlocks.biomeCobblestoneFungal, BotaniaBlocks.biomeCobblestoneFungalSlab);
-		recombineSlab(consumer, BotaniaBlocks.biomeStoneSwamp, BotaniaBlocks.biomeStoneSwampSlab);
-		recombineSlab(consumer, BotaniaBlocks.biomeBrickSwamp, BotaniaBlocks.biomeBrickSwampSlab);
-		recombineSlab(consumer, BotaniaBlocks.biomeCobblestoneSwamp, BotaniaBlocks.biomeCobblestoneSwampSlab);
-		recombineSlab(consumer, BotaniaBlocks.biomeStoneDesert, BotaniaBlocks.biomeStoneDesertSlab);
-		recombineSlab(consumer, BotaniaBlocks.biomeBrickDesert, BotaniaBlocks.biomeBrickDesertSlab);
-		recombineSlab(consumer, BotaniaBlocks.biomeCobblestoneDesert, BotaniaBlocks.biomeCobblestoneDesertSlab);
-		recombineSlab(consumer, BotaniaBlocks.biomeStoneTaiga, BotaniaBlocks.biomeStoneTaigaSlab);
-		recombineSlab(consumer, BotaniaBlocks.biomeBrickTaiga, BotaniaBlocks.biomeBrickTaigaSlab);
-		recombineSlab(consumer, BotaniaBlocks.biomeCobblestoneTaiga, BotaniaBlocks.biomeCobblestoneTaigaSlab);
-		recombineSlab(consumer, BotaniaBlocks.biomeStoneMesa, BotaniaBlocks.biomeStoneMesaSlab);
-		recombineSlab(consumer, BotaniaBlocks.biomeBrickMesa, BotaniaBlocks.biomeBrickMesaSlab);
-		recombineSlab(consumer, BotaniaBlocks.biomeCobblestoneMesa, BotaniaBlocks.biomeCobblestoneMesaSlab);
-		recombineSlab(consumer, BotaniaBlocks.whitePavement, BotaniaBlocks.whitePavementSlab);
-		recombineSlab(consumer, BotaniaBlocks.blackPavement, BotaniaBlocks.blackPavementSlab);
-		recombineSlab(consumer, BotaniaBlocks.bluePavement, BotaniaBlocks.bluePavementSlab);
-		recombineSlab(consumer, BotaniaBlocks.yellowPavement, BotaniaBlocks.yellowPavementSlab);
-		recombineSlab(consumer, BotaniaBlocks.redPavement, BotaniaBlocks.redPavementSlab);
-		recombineSlab(consumer, BotaniaBlocks.greenPavement, BotaniaBlocks.greenPavementSlab);
-		recombineSlab(consumer, BotaniaBlocks.darkQuartz, BotaniaBlocks.darkQuartzSlab);
-		recombineSlab(consumer, BotaniaBlocks.manaQuartz, BotaniaBlocks.manaQuartzSlab);
-		recombineSlab(consumer, BotaniaBlocks.blazeQuartz, BotaniaBlocks.blazeQuartzSlab);
-		recombineSlab(consumer, BotaniaBlocks.lavenderQuartz, BotaniaBlocks.lavenderQuartzSlab);
-		recombineSlab(consumer, BotaniaBlocks.redQuartz, BotaniaBlocks.redQuartzSlab);
-		recombineSlab(consumer, BotaniaBlocks.elfQuartz, BotaniaBlocks.elfQuartzSlab);
-		recombineSlab(consumer, BotaniaBlocks.sunnyQuartz, BotaniaBlocks.sunnyQuartzSlab);
-		recombineSlab(consumer, BotaniaBlocks.corporeaBlock, BotaniaBlocks.corporeaSlab);
-		recombineSlab(consumer, BotaniaBlocks.corporeaBrick, BotaniaBlocks.corporeaBrickSlab);
 	}
 
 	private void registerDecor(RecipeOutput consumer) {
@@ -2454,14 +2442,6 @@ public class CraftingRecipeProvider extends BotaniaRecipeProvider {
 				.unlockedBy("has_item", conditionsFromItem(output))
 				.requires(input).group("botania:petal_block_deconstruct")
 				.save(consumer, key(prefix("conversions/" + BuiltInRegistries.ITEM.getKey(input.asItem()).getPath() + "_deconstruct")));
-	}
-
-	protected void recombineSlab(RecipeOutput consumer, ItemLike fullBlock, ItemLike slab) {
-		ShapedRecipeBuilder.shaped(items(), RecipeCategory.BUILDING_BLOCKS, fullBlock)
-				.define('Q', slab)
-				.pattern("QQ")
-				.unlockedBy("has_item", conditionsFromItem(slab))
-				.save(consumer, key(prefix("slab_recombine/" + BuiltInRegistries.ITEM.getKey(fullBlock.asItem()).getPath())));
 	}
 
 	protected ShapedRecipeBuilder petalApothecary(ItemLike block, ItemLike apothecary) {

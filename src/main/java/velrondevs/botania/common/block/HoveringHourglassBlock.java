@@ -11,6 +11,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
@@ -32,6 +33,8 @@ import velrondevs.botania.common.block.block_entity.HoveringHourglassBlockEntity
 import velrondevs.botania.common.block.block_entity.SimpleInventoryBlockEntity;
 import velrondevs.botania.common.item.WandOfTheForestItem;
 import velrondevs.botania.registry.BotaniaBlockEntities;
+
+import java.util.function.BiConsumer;
 
 public class HoveringHourglassBlock extends BotaniaWaterloggedBlock implements EntityBlock {
 
@@ -104,6 +107,16 @@ public class HoveringHourglassBlock extends BotaniaWaterloggedBlock implements E
 	@Override
 	protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston) {
 		Containers.updateNeighboursAfterDestroy(state, level, pos);
+	}
+
+	@Override
+	protected void onExplosionHit(BlockState state, ServerLevel level, BlockPos pos, Explosion explosion, BiConsumer<ItemStack, BlockPos> dropConsumer) {
+		// wind charge explosions flip the hourglass early
+		if (explosion.canTriggerBlocks() && level.getBlockEntity(pos) instanceof HoveringHourglassBlockEntity hourglass) {
+			hourglass.flipEarly();
+		}
+
+		super.onExplosionHit(state, level, pos, explosion, dropConsumer);
 	}
 
 	@NotNull

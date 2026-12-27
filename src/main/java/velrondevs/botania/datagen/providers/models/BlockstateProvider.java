@@ -4,6 +4,7 @@ import com.mojang.math.Quadrant;
 
 import net.minecraft.client.color.item.ItemTintSource;
 import net.minecraft.client.data.models.BlockModelGenerators;
+import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.*;
 import net.minecraft.client.data.models.model.*;
 import net.minecraft.client.renderer.item.ClientItem;
@@ -40,6 +41,7 @@ import velrondevs.botania.common.helper.ColorHelper;
 import velrondevs.botania.common.lib.LibBlockNames;
 import velrondevs.botania.common.lib.LibMisc;
 import velrondevs.botania.datagen.util.ItemDefinitions;
+import velrondevs.botania.datagen.util.StoneFittings;
 import velrondevs.botania.datagen.util.VariantBuilder;
 import velrondevs.botania.module.BotaniaModules;
 import velrondevs.botania.xplat.XplatAbstractions;
@@ -249,13 +251,6 @@ public class BlockstateProvider implements DataProvider {
 				})
 				.toArray(VariantBuilder[]::new))));
 		remainingBlocks.remove(elfGlass);
-
-		singleVariantBlockState(enchantedSoil, ModelTemplates.CUBE_BOTTOM_TOP.create(
-				enchantedSoil,
-				TextureMapping.cubeBottomTop(enchantedSoil).put(TextureSlot.BOTTOM, getBlockTexture(Blocks.DIRT)),
-				this.modelOutput
-		));
-		remainingBlocks.remove(enchantedSoil);
 
 		var pumpkinModel = ModelTemplates.CUBE_ORIENTABLE.create(felPumpkin, new TextureMapping()
 				.put(TextureSlot.SIDE, getBlockTexture(Blocks.PUMPKIN, "_side"))
@@ -585,7 +580,18 @@ public class BlockstateProvider implements DataProvider {
 					.put(TextureSlot.TOP, getBlockTexture(b, "_top")),
 					this.modelOutput
 			);
-			this.blockstates.add(MultiVariantGenerator.dispatch(b, BlockModelGenerators.createRotatedVariants(BlockModelGenerators.plainModel(model))));
+			// snowy variant reuses the vanilla snowy grass textures
+			var snowyModel = ModelTemplates.CUBE_BOTTOM_TOP.create(getModelLocation(b, "_snow"), new TextureMapping()
+					.put(TextureSlot.SIDE, getBlockTexture(Blocks.GRASS_BLOCK, "_snow"))
+					.put(TextureSlot.BOTTOM, getBlockTexture(Blocks.DIRT))
+					.put(TextureSlot.TOP, getBlockTexture(Blocks.SNOW)),
+					this.modelOutput
+			);
+			this.blockstates.add(MultiVariantGenerator.dispatch(b).with(
+					PropertyDispatch.initial(BlockStateProperties.SNOWY)
+							.select(false, BlockModelGenerators.createRotatedVariants(BlockModelGenerators.plainModel(model)))
+							.select(true, VariantBuilder.plain(snowyModel))
+			));
 		});
 
 		takeAll(remainingBlocks, b -> b instanceof RedStringBlock).forEach(this::redStringBlock);
@@ -818,6 +824,15 @@ public class BlockstateProvider implements DataProvider {
 			}
 		});
 
+		// The corporea wall has no base block named "corporea", so the generic wall handling below cannot find its texture
+		wallBlock(remainingBlocks, corporeaWall, getBlockTexture(corporeaBlock));
+
+		for (StoneFittings.Entry fitting : StoneFittings.ALL) {
+			Material texture = getBlockTexture(fitting.base());
+			stoneButtonBlock(remainingBlocks, fitting.button(), texture);
+			stonePressurePlateBlock(remainingBlocks, fitting.pressurePlate(), texture);
+		}
+
 		takeAll(remainingBlocks, b -> b instanceof WallBlock).forEach(wallBlock -> {
 			String name = BuiltInRegistries.BLOCK.getKey(wallBlock).getPath();
 			String baseName = name.substring(0, name.length() - LibBlockNames.WALL_SUFFIX.length());
@@ -829,6 +844,24 @@ public class BlockstateProvider implements DataProvider {
 		takeAll(remainingBlocks, b -> b instanceof TrapDoorBlock || b instanceof ButtonBlock || b instanceof PressurePlateBlock || b instanceof DoorBlock || b instanceof SignBlock|| b instanceof WallSignBlock || b instanceof CeilingHangingSignBlock || b instanceof WallHangingSignBlock);
 
 		remainingBlocks.forEach(this::cubeAllNoRemove);
+	}
+
+	protected void stoneButtonBlock(Set<Block> blocks, Block button, Material texture) {
+		TextureMapping mapping = new TextureMapping().put(TextureSlot.TEXTURE, texture);
+		MultiVariant unpressedModel = BlockModelGenerators.plainVariant(ModelTemplates.BUTTON.create(button, mapping, this.modelOutput));
+		MultiVariant pressedModel = BlockModelGenerators.plainVariant(ModelTemplates.BUTTON_PRESSED.create(button, mapping, this.modelOutput));
+		// Used by the item model, which delegates to <id>_inventory
+		ModelTemplates.BUTTON_INVENTORY.create(button, mapping, this.modelOutput);
+		this.blockstates.add(BlockModelGenerators.createButton(button, unpressedModel, pressedModel));
+		blocks.remove(button);
+	}
+
+	protected void stonePressurePlateBlock(Set<Block> blocks, Block plate, Material texture) {
+		TextureMapping mapping = new TextureMapping().put(TextureSlot.TEXTURE, texture);
+		MultiVariant upModel = BlockModelGenerators.plainVariant(ModelTemplates.PRESSURE_PLATE_UP.create(plate, mapping, this.modelOutput));
+		MultiVariant downModel = BlockModelGenerators.plainVariant(ModelTemplates.PRESSURE_PLATE_DOWN.create(plate, mapping, this.modelOutput));
+		this.blockstates.add(BlockModelGenerators.createPressurePlate(plate, upModel, downModel));
+		blocks.remove(plate);
 	}
 
 	protected void particleOnly(Set<Block> blocks, Block b, Material particle) {

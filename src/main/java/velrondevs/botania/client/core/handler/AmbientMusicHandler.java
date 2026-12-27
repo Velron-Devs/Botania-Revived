@@ -17,6 +17,10 @@ public final class AmbientMusicHandler {
 	private static final Music AMBIENT = new Music(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(BotaniaSounds.ambientMusic), 12000, 24000, false);
 
 	public static void onSelectMusic(SelectMusicEvent event) {
+		// the Gaia Guardian fight music takes the place of any other music while the player is in the arena
+		if (GaiaFightMusicHandler.onSelectMusic(event)) {
+			return;
+		}
 		if (BotaniaConfig.client() == null || !BotaniaConfig.client().ambientMusicEnabled()) {
 			return;
 		}

@@ -77,10 +77,14 @@ public class ConventionRecipeProvider extends BotaniaRecipeProvider {
 				.save(consumer);
 
 		registerRedStringBlock(consumer, BotaniaBlocks.redStringContainer, tag(Tags.Items.CHESTS_WOODEN), conditionsFromTag(Tags.Items.CHESTS_WOODEN));
-		ShapelessRecipeBuilder.shapeless(items(), RecipeCategory.REDSTONE, BotaniaBlocks.corporeaRetainer)
-				.requires(Tags.Items.CHESTS_WOODEN)
-				.requires(BotaniaItems.corporeaSpark)
-				.unlockedBy("has_item", conditionsFromItem(BotaniaItems.corporeaSpark))
+		ShapedRecipeBuilder.shaped(items(), RecipeCategory.REDSTONE, BotaniaBlocks.corporeaRetainer)
+				.define('C', BotaniaBlocks.corporeaBlock)
+				.define('E', BotaniaTags.Items.ENDER_ESSENCE_OR_AIR)
+				.define('T', Items.REDSTONE_TORCH)
+				.pattern("CTC")
+				.pattern("CEC")
+				.pattern("CCC")
+				.unlockedBy("has_item", conditionsFromItem(BotaniaBlocks.corporeaBlock))
 				.save(consumer);
 		ShapelessRecipeBuilder.shapeless(items(), RecipeCategory.MISC, BotaniaItems.phantomInk, 4)
 				.requires(BotaniaItems.manaPearl)

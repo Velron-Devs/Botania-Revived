@@ -9,6 +9,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -32,7 +33,7 @@ import velrondevs.botania.common.helper.ItemNBTHelper;
 import velrondevs.botania.network.EffectType;
 import velrondevs.botania.network.clientbound.AvatarSkiesRodPacket;
 import velrondevs.botania.network.clientbound.BotaniaEffectPacket;
-import velrondevs.botania.registry.BotaniaMobEffects;
+
 import velrondevs.botania.registry.BotaniaSounds;
 import velrondevs.botania.xplat.XplatAbstractions;
 
@@ -233,7 +234,7 @@ public class SkiesRodItem extends Item {
 	private static void doAvatarMiscEffects(Player p, ManaReceiver tile) {
 		p.level().playSound(null, p.getX(), p.getY(), p.getZ(), BotaniaSounds.dash, SoundSource.PLAYERS, 1F, 1F);
 		p.gameEvent(GameEvent.FLAP);
-		p.addEffect(new MobEffectInstance(BotaniaMobEffects.featherfeet, 100, 0));
+		p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 100, 0));
 		tile.receiveMana(-COST);
 	}
 
