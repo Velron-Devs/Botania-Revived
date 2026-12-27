@@ -1,4 +1,7 @@
 # Botania Revived (NeoForge)
+[![](https://jitpack.io/v/Velron-Devs/Botania-Revived.svg)](https://jitpack.io/#Velron-Devs/Botania-Revived)
+[![Botania Revived](http://cf.way2muchnoise.eu/full_1725641.svg)](https://www.curseforge.com/minecraft/mc-mods/botania-revived)
+[![](http://cf.way2muchnoise.eu/versions/1725641.svg)](https://www.curseforge.com/minecraft/mc-mods/botania-revived)
 
 This is an unofficial, modified port of [Botania](https://www.curseforge.com/minecraft/mc-mods/botania) to NeoForge, based on the original by [Vazkii](https://www.curseforge.com/members/vazkii/projects) and the Botania contributors. It is available for **Minecraft 1.21.1** and **Minecraft 26.1.2**.
 
