@@ -13,14 +13,19 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.pattern.BlockInWorld;
+import net.minecraft.world.level.block.state.pattern.BlockPattern;
+import net.minecraft.world.level.block.state.pattern.BlockPatternBuilder;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.storage.loot.LootTable;
 
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import velrondevs.botania.common.lib.BotaniaTags;
 import velrondevs.botania.mixin.MobAccessor;
@@ -29,6 +34,9 @@ import static velrondevs.botania.common.lib.ResourceLocationHelper.prefix;
 
 public class FelPumpkinBlock extends BotaniaBlock {
 	private static final ResourceKey<LootTable> LOOT_TABLE = ResourceKey.create(Registries.LOOT_TABLE, prefix("fel_blaze"));
+
+	@Nullable
+	private BlockPattern felBlazeFull;
 
 	public FelPumpkinBlock(Properties builder) {
 		super(builder);
@@ -44,22 +52,67 @@ public class FelPumpkinBlock extends BotaniaBlock {
 	public void onPlace(BlockState state, Level world, BlockPos pos, BlockState oldState, boolean isMoving) {
 		super.onPlace(state, world, pos, oldState, isMoving);
 
-		if (!world.isClientSide && world.getBlockState(pos.below()).is(BotaniaTags.Blocks.FEL_BLAZE_BASE)
-				&& world.getBlockState(pos.below(2)).is(BotaniaTags.Blocks.FEL_BLAZE_BASE)) {
-			world.removeBlock(pos, false);
-			world.removeBlock(pos.below(), false);
-			world.removeBlock(pos.below(2), false);
-			Blaze blaze = EntityType.BLAZE.create(world);
-			blaze.moveTo(pos.getX() + 0.5D, pos.getY() - 1.95D, pos.getZ() + 0.5D, 0.0F, 0.0F);
-			blaze.setPersistenceRequired();
-			((MobAccessor) blaze).setLootTable(LOOT_TABLE);
-			blaze.finalizeSpawn((ServerLevelAccessor) world, world.getCurrentDifficultyAt(pos), MobSpawnType.EVENT, null);
-			world.addFreshEntity(blaze);
+		if (!world.isClientSide && !oldState.is(state.getBlock())) {
+			trySpawnBlaze(world, pos);
+		}
+	}
 
-			for (ServerPlayer player : world.getEntitiesOfClass(ServerPlayer.class, blaze.getBoundingBox().inflate(5.0))) {
-				CriteriaTriggers.SUMMONED_ENTITY.trigger(player, blaze);
+	// Works like snow golem spawning: the pumpkin and the two base blocks form a straight line of 3 blocks that can be
+	// vertical (pumpkin on top or, upside down, at the bottom) or horizontal along either axis.
+	private void trySpawnBlaze(Level world, BlockPos pos) {
+		BlockPattern.BlockPatternMatch match = getOrCreateFelBlazeFull().find(world, pos);
+		if (match == null) {
+			return;
+		}
+
+		BlockPos spawnPos = match.getBlock(0, 2, 0).getPos();
+		clearPatternBlocks(world, match);
+
+		Blaze blaze = EntityType.BLAZE.create(world);
+		if (blaze == null) {
+			return;
+		}
+		blaze.moveTo(spawnPos.getX() + 0.5D, spawnPos.getY() + 0.05D, spawnPos.getZ() + 0.5D, 0.0F, 0.0F);
+		blaze.setPersistenceRequired();
+		((MobAccessor) blaze).setLootTable(LOOT_TABLE);
+		blaze.finalizeSpawn((ServerLevelAccessor) world, world.getCurrentDifficultyAt(spawnPos), MobSpawnType.EVENT, null);
+		world.addFreshEntity(blaze);
+
+		for (ServerPlayer player : world.getEntitiesOfClass(ServerPlayer.class, blaze.getBoundingBox().inflate(5.0))) {
+			CriteriaTriggers.SUMMONED_ENTITY.trigger(player, blaze);
+		}
+
+		updatePatternBlocks(world, match);
+	}
+
+	private static void clearPatternBlocks(Level world, BlockPattern.BlockPatternMatch match) {
+		for (int i = 0; i < match.getWidth(); i++) {
+			for (int j = 0; j < match.getHeight(); j++) {
+				BlockInWorld block = match.getBlock(i, j, 0);
+				world.setBlock(block.getPos(), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+				world.levelEvent(2001, block.getPos(), Block.getId(block.getState()));
 			}
 		}
+	}
+
+	private static void updatePatternBlocks(Level world, BlockPattern.BlockPatternMatch match) {
+		for (int i = 0; i < match.getWidth(); i++) {
+			for (int j = 0; j < match.getHeight(); j++) {
+				BlockInWorld block = match.getBlock(i, j, 0);
+				world.blockUpdated(block.getPos(), Blocks.AIR);
+			}
+		}
+	}
+
+	private BlockPattern getOrCreateFelBlazeFull() {
+		if (felBlazeFull == null) {
+			felBlazeFull = BlockPatternBuilder.start()
+					.aisle("^", "#", "#")
+					.where('^', BlockInWorld.hasState(state -> state.is(this)))
+					.where('#', BlockInWorld.hasState(state -> state.is(BotaniaTags.Blocks.FEL_BLAZE_BASE)))
+					.build();
+		}
+		return felBlazeFull;
 	}
 
 	@Override

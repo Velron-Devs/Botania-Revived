@@ -145,6 +145,19 @@ public class LooniumStructureLootProvider implements LootTableSubProvider {
 						.add(NestedLootTable.lootTableReference(BuiltInLootTables.TRAIL_RUINS_ARCHAEOLOGY_RARE))
 				)
 		);
+		tables.put(getStructureLootTable(BuiltinStructures.TRIAL_CHAMBERS),
+				// none of the vanilla tables referenced here contain trial keys or ominous trial keys
+				LootTable.lootTable().withPool(LootPool.lootPool()
+						.add(NestedLootTable.lootTableReference(BuiltInLootTables.TRIAL_CHAMBERS_CORRIDOR))
+						.add(NestedLootTable.lootTableReference(BuiltInLootTables.TRIAL_CHAMBERS_CORRIDOR_POT))
+						.add(NestedLootTable.lootTableReference(BuiltInLootTables.TRIAL_CHAMBERS_ENTRANCE))
+						.add(NestedLootTable.lootTableReference(BuiltInLootTables.TRIAL_CHAMBERS_INTERSECTION))
+						.add(NestedLootTable.lootTableReference(BuiltInLootTables.TRIAL_CHAMBERS_INTERSECTION_BARREL))
+						.add(NestedLootTable.lootTableReference(BuiltInLootTables.TRIAL_CHAMBERS_REWARD).setWeight(2))
+						.add(NestedLootTable.lootTableReference(BuiltInLootTables.TRIAL_CHAMBERS_REWARD_OMINOUS))
+						.add(NestedLootTable.lootTableReference(BuiltInLootTables.TRIAL_CHAMBERS_SUPPLY))
+				)
+		);
 		tables.put(getStructureLootTable(BuiltinStructures.VILLAGE_PLAINS),
 				buildVillageLootTable(BuiltInLootTables.VILLAGE_PLAINS_HOUSE, PLAINS_VILLAGE_LOOT)
 		);

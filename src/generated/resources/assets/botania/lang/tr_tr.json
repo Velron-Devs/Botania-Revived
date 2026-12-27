@@ -1435,8 +1435,6 @@
   "effect.botania.clear.description": "Pozitif veya negatif tüm durum etkilerini temizler.",
   "effect.botania.emptiness": "Boşluk",
   "effect.botania.emptiness.description": "128 blok yarıçapında doğal yaratık doğmasını engeller.",
-  "effect.botania.feather_feet": "Tüy Ayaklar",
-  "effect.botania.feather_feet.description": "Düşme hasarına karşı bağışıklık sağlar.",
   "effect.botania.soul_cross": "Ruh Çaprazı",
   "effect.botania.soul_cross.description": "Yaratıkları öldürünce canı yeniler.",
   "elfPortal.particles.enabled": "Portal Parçacıklarını Etkinleştir",

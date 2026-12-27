@@ -1,24 +1,31 @@
 package velrondevs.botania.common.block.flower.functional;
 
-import com.google.common.collect.MapMaker;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
-import velrondevs.botania.api.block_entity.FunctionalFlowerBlockEntity;
 import velrondevs.botania.api.block_entity.RadiusDescriptor;
+import velrondevs.botania.api.block_entity.SpecialFlowerBlockEntity;
 import velrondevs.botania.registry.BotaniaFlowerBlocks;
 
 import java.util.Collections;
 import java.util.Set;
+import java.util.WeakHashMap;
 
-public class SolegnoliaBlockEntity extends FunctionalFlowerBlockEntity {
+/**
+ * Miscellaneous flower: it does not use mana and does not bind to a mana pool, it only suppresses the effects of
+ * other flowers around it. A redstone signal disables it.
+ */
+public class SolegnoliaBlockEntity extends SpecialFlowerBlockEntity {
 	private static final double RANGE = 5;
 	private static final double RANGE_MINI = 1;
 
-	private static final Set<SolegnoliaBlockEntity> existingFlowers = Collections.newSetFromMap(new MapMaker().concurrencyLevel(2).weakKeys().makeMap());
+	private static final Set<SolegnoliaBlockEntity> clientFlowers = Collections.newSetFromMap(new WeakHashMap<>());
+	private static final Set<SolegnoliaBlockEntity> serverFlowers = Collections.newSetFromMap(new WeakHashMap<>());
+
+	private boolean added = false;
+	private boolean disabled = false;
 
 	protected SolegnoliaBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
 		super(type, pos, state);
@@ -32,41 +39,37 @@ public class SolegnoliaBlockEntity extends FunctionalFlowerBlockEntity {
 	public void tickFlower() {
 		super.tickFlower();
 
-		if (!existingFlowers.contains(this)) {
-			existingFlowers.add(this);
+		disabled = getLevel().hasNeighborSignal(getBlockPos());
+		if (!added) {
+			if (getLevel().isClientSide) {
+				clientFlowers.add(this);
+			} else {
+				serverFlowers.add(this);
+			}
+			added = true;
 		}
 	}
 
 	@Override
 	public void setRemoved() {
 		super.setRemoved();
-		existingFlowers.remove(this);
-	}
-
-	@Override
-	public boolean acceptsRedstone() {
-		return true;
+		if (getLevel() != null && getLevel().isClientSide) {
+			clientFlowers.remove(this);
+		} else {
+			serverFlowers.remove(this);
+		}
+		added = false;
 	}
 
 	public static boolean hasSolegnoliaAround(Entity e) {
-		for (var flower : existingFlowers) {
-			if (flower.redstoneSignal == 0 && flower.getLevel() == e.level()
+		for (var flower : e.level().isClientSide ? clientFlowers : serverFlowers) {
+			if (!flower.disabled && flower.getLevel() == e.level()
 					&& flower.getEffectivePos().distToCenterSqr(e.getX(), e.getY(), e.getZ())
 							<= flower.getRange() * flower.getRange()) {
 				return true;
 			}
 		}
 		return false;
-	}
-
-	@Override
-	public int getMaxMana() {
-		return 1;
-	}
-
-	@Override
-	public int getColor() {
-		return 0xC99C4D;
 	}
 
 	public double getRange() {

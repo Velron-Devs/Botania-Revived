@@ -144,8 +144,8 @@
                       "duration": 100,
                       "id": "minecraft:blindness",
                       "neoforge:cures": [
-                        "milk",
-                        "protected_by_totem"
+                        "protected_by_totem",
+                        "milk"
                       ],
                       "show_icon": true
                     }

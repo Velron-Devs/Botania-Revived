@@ -2188,8 +2188,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 		add("effect.botania.clear.description", "Clears all status effects, positive or negative.");
 		add("effect.botania.emptiness", "Emptiness");
 		add("effect.botania.emptiness.description", "Prevents natural mob spawning in a 128-block radius.");
-		add("effect.botania.feather_feet", "Feather Feet");
-		add("effect.botania.feather_feet.description", "Grants immunity to fall damage.");
 		add("effect.botania.manatide_storm", "Manatide Storm");
 		add("effect.botania.soul_cross", "Soul Cross");
 		add("effect.botania.soul_cross.description", "Restores health upon killing mobs.");
@@ -3116,8 +3114,8 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 		add("botania.page.manaAlchemy44", "Making $(item)Soul Soil$(0)");
 		add("botania.page.manaAlchemy41", "Apple & Berries");
 		add("botania.page.manaAlchemy28", "Converting between $(item)Apples$(0) and $(item)Berries$(0)");
-		add("botania.page.manaAlchemy42", "Deep stone");
-		add("botania.page.manaAlchemy43", "Transmuting deep stones");
+		add("botania.page.manaAlchemy42", "Nether stone");
+		add("botania.page.manaAlchemy43", "Transmuting nether stones");
 		add("botania.entry.animatedTorch", "Animated Torch");
 		add("botania.tagline.animatedTorch", "Compact systems with a floating redstone torch");
 		add("botania.page.animatedTorch0", "The $(item)Animated Torch$(0) is simply a $(item)Redstone Torch$(0) with a spark of magical autonomy. And the ability to hover.$(p)The torch will point horizontally when placed, providing a redstone signal in that direction and no other. Sneak-right clicking the torch will rotate it 90 degrees, pointing the signal in the new direction instead.");
@@ -4922,6 +4920,9 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 		add("botaniamisc.clickToAddWarp", "Right-click to bind to this position");
 		add("botaniamisc.clickToRemoveWarp", "Sneak-punch to remove");
 		add("botaniamisc.unboundWarp", "Unbound Warp Point");
+		add("botaniamisc.eye_of_the_ancients.all_animals", "Counting all animals");
+		add("botaniamisc.eye_of_the_ancients.adult_animals", "Counting adult animals");
+		add("botaniamisc.eye_of_the_ancients.baby_animals", "Counting baby animals");
 		add("botaniamisc.clickToTeleport", "Right-click to teleport");
 		// Config screens (botania.configuration.<key>, the key is the last element of the option path)
 		add("botania.configuration.title", "%s Configuration");
@@ -6671,8 +6672,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("effect.botania.clear.description", "Entfernt alle Statuseffekte, sowohl nützliche als auch schädliche.");
 			add("effect.botania.emptiness", "Bedeutungslosigkeit");
 			add("effect.botania.emptiness.description", "Verhindert natürliches Spawnen von Kreaturen in einem Radius von 128 Metern.");
-			add("effect.botania.feather_feet", "Federfuß");
-			add("effect.botania.feather_feet.description", "Gewährt Immunität gegenüber Fallschaden.");
 			add("effect.botania.soul_cross", "Seelenkreuzung");
 			add("effect.botania.soul_cross.description", "Stellt Gesundheit durch Töten von Monstern wieder her.");
 			add("botania.brew.absorption", "Abschirmung");
@@ -7491,8 +7490,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("botania.page.manaAlchemy44", "Herstellen von $(item)Seelenerde$(0)");
 			add("botania.page.manaAlchemy41", "Apfel & Beeren");
 			add("botania.page.manaAlchemy28", "Umwandlung zwischen $(item)Äpfeln$(0) und $(item)Beeren$(0)");
-			add("botania.page.manaAlchemy42", "Tiefengestein");
-			add("botania.page.manaAlchemy43", "Umwandlung von Tiefengesteinen");
 			add("botania.entry.animatedTorch", "Animierte Fackel");
 			add("botania.tagline.animatedTorch", "Kompaktiere Systeme mit einer schwebenden Redstone-Fackel");
 			add("botania.page.animatedTorch0", "Die $(item)Animierte Fackel$(0) ist einfach eine $(item)Redstone-Fackel$(0) mit einem Funken magischer Autonomie. Und der Fähigkeit zu Schweben.$(p)Die Fackel ist horizontal ausgerichtet, wenn sie platziert wird, und gibt ihr Signal nur in diese Richtung ab. Schleich-Rechtsklick auf die Fackel dreht sie um 90 Grad, so dass das Signal in die neue Richtung weist.");
@@ -10851,8 +10848,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("effect.botania.clear.description", "Elimina todos los efectos de estado, positivos o negativos.");
 			add("effect.botania.emptiness", "Vacío");
 			add("effect.botania.emptiness.description", "Impide la aparición natural de mobs en un radio de 128 bloques.");
-			add("effect.botania.feather_feet", "Pies de pluma");
-			add("effect.botania.feather_feet.description", "Otorga inmunidad al daño por caída.");
 			add("effect.botania.manatide_storm", "Tormenta de la marea de maná");
 			add("effect.botania.soul_cross", "Cruz de alma");
 			add("effect.botania.soul_cross.description", "Restaura salud al matar mobs.");
@@ -11779,8 +11774,8 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("botania.page.manaAlchemy44", "Creando $(item)tierra de almas$(0)");
 			add("botania.page.manaAlchemy41", "Manzana y bayas");
 			add("botania.page.manaAlchemy28", "Convirtiendo entre $(item)manzanas$(0) y $(item)bayas$(0)");
-			add("botania.page.manaAlchemy42", "Piedra profunda");
-			add("botania.page.manaAlchemy43", "Transmutando piedras profundas");
+			add("botania.page.manaAlchemy42", "Piedra del Nether");
+			add("botania.page.manaAlchemy43", "Transmutando piedras del Nether");
 			add("botania.entry.animatedTorch", "Antorcha animada");
 			add("botania.tagline.animatedTorch", "Sistemas compactos con una antorcha de redstone flotante");
 			add("botania.page.animatedTorch0", "La $(item)antorcha animada$(0) es simplemente una $(item)antorcha de redstone$(0) con una chispa de autonomía mágica. Y la capacidad de flotar.$(p)Al colocarla, apunta en horizontal y emite una señal de redstone en esa dirección y en ninguna otra. Haz clic derecho agachado en ella para girarla 90 grados y que la señal apunte en la nueva dirección.");
@@ -13585,6 +13580,9 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("botaniamisc.clickToAddWarp", "Clic derecho para vincular a esta posición");
 			add("botaniamisc.clickToRemoveWarp", "Clic izquierdo agachado para borrar");
 			add("botaniamisc.unboundWarp", "Punto de teletransporte sin vincular");
+			add("botaniamisc.eye_of_the_ancients.all_animals", "Contando todos los animales");
+			add("botaniamisc.eye_of_the_ancients.adult_animals", "Contando animales adultos");
+			add("botaniamisc.eye_of_the_ancients.baby_animals", "Contando animales bebé");
 			add("botaniamisc.clickToTeleport", "Clic derecho para teletransportarse");
 		// Config screens (botania.configuration.<key>, the key is the last element of the option path)
 		add("botania.configuration.title", "Configuración de %s");
@@ -15963,8 +15961,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("effect.botania.clear.description", "Elimina todos los efectos de estado, positivos o negativos.");
 			add("effect.botania.emptiness", "Vacío");
 			add("effect.botania.emptiness.description", "Impide la aparición natural de mobs en un radio de 128 bloques.");
-			add("effect.botania.feather_feet", "Pies de pluma");
-			add("effect.botania.feather_feet.description", "Otorga inmunidad al daño por caída.");
 			add("effect.botania.manatide_storm", "Tormenta de la marea de maná");
 			add("effect.botania.soul_cross", "Cruz de alma");
 			add("effect.botania.soul_cross.description", "Restaura salud al matar mobs.");
@@ -16891,8 +16887,8 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("botania.page.manaAlchemy44", "Creando $(item)tierra de almas$(0)");
 			add("botania.page.manaAlchemy41", "Manzana y bayas");
 			add("botania.page.manaAlchemy28", "Convirtiendo entre $(item)manzanas$(0) y $(item)bayas$(0)");
-			add("botania.page.manaAlchemy42", "Piedra profunda");
-			add("botania.page.manaAlchemy43", "Transmutando piedras profundas");
+			add("botania.page.manaAlchemy42", "Piedra del Nether");
+			add("botania.page.manaAlchemy43", "Transmutando piedras del Nether");
 			add("botania.entry.animatedTorch", "Antorcha animada");
 			add("botania.tagline.animatedTorch", "Sistemas compactos con una antorcha de redstone flotante");
 			add("botania.page.animatedTorch0", "La $(item)antorcha animada$(0) es simplemente una $(item)antorcha de redstone$(0) con una chispa de autonomía mágica. Y la capacidad de flotar.$(p)Al colocarla, apunta en horizontal y emite una señal de redstone en esa dirección y en ninguna otra. Haz clic derecho agachado en ella para girarla 90 grados y que la señal apunte en la nueva dirección.");
@@ -18697,6 +18693,9 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("botaniamisc.clickToAddWarp", "Clic derecho para vincular a esta posición");
 			add("botaniamisc.clickToRemoveWarp", "Clic izquierdo agachado para borrar");
 			add("botaniamisc.unboundWarp", "Punto de teletransporte sin vincular");
+			add("botaniamisc.eye_of_the_ancients.all_animals", "Contando todos los animales");
+			add("botaniamisc.eye_of_the_ancients.adult_animals", "Contando animales adultos");
+			add("botaniamisc.eye_of_the_ancients.baby_animals", "Contando animales bebé");
 			add("botaniamisc.clickToTeleport", "Clic derecho para teletransportarse");
 		// Config screens (botania.configuration.<key>, the key is the last element of the option path)
 		add("botania.configuration.title", "Configuración de %s");
@@ -20490,7 +20489,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("effect.botania.bloodthirst", "Agressivité");
 			add("effect.botania.clear", "Suppression des effets");
 			add("effect.botania.emptiness", "Apaisement");
-			add("effect.botania.feather_feet", "Chute amortie");
 			add("effect.botania.soul_cross", "Dévoreur d'âmes");
 			add("botania.brew.absorption", "d'absorption");
 			add("botania.brew.allure", "de charme marin");
@@ -21327,8 +21325,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("botania.page.manaAlchemy23", "Transmuter en $(item)terre stérile$(0)");
 			add("botania.page.manaAlchemy41", "Pomme & baies");
 			add("botania.page.manaAlchemy28", "Transmuter les $(item)pommes$(0) et $(item)baies$(0)");
-			add("botania.page.manaAlchemy42", "Roche des profondeurs");
-			add("botania.page.manaAlchemy43", "Transmuter les roches des profondeurs");
 			add("botania.entry.animatedTorch", "Torche variable");
 			add("botania.tagline.animatedTorch", "TAGLINE");
 			add("botania.page.animatedTorch0", "La $(item)torche variable$(0) est tout simplement une $(item)torche de redstone$(0), en un peu plus magique.$(p)Cette $(item)torche$(0) sera orientée horizontalement et ne pourra envoyer un signal que dans une seule direction. Shift-clic-droit permet de manuellement la faire tourner de 90°.");
@@ -23793,7 +23789,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("effect.botania.bloodthirst", "血の渇き");
 			add("effect.botania.clear", "赦免");
 			add("effect.botania.emptiness", "空虚");
-			add("effect.botania.feather_feet", "低速落下");
 			add("effect.botania.soul_cross", "吸魂");
 			add("botania.brew.absorption", "衝撃吸収");
 			add("botania.brew.allure", "撒餌");
@@ -27228,8 +27223,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("effect.botania.clear.description", "긍정적이든 부정적이든 모든 상태 효과를 제거합니다.");
 			add("effect.botania.emptiness", "공허");
 			add("effect.botania.emptiness.description", "128블록 반경 내에 몹이 자연적으로 생성되는 것을 막습니다.");
-			add("effect.botania.feather_feet", "깃털 발");
-			add("effect.botania.feather_feet.description", "낙하 피해에 변역이 됩니다.");
 			add("effect.botania.soul_cross", "소울 크로스");
 			add("effect.botania.soul_cross.description", "몹을 처치하면 체력을 회복합니다.");
 			add("botania.brew.absorption", "차폐");
@@ -28117,8 +28110,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("botania.page.manaAlchemy44", "$(item)영혼 흙$(0) 만들기");
 			add("botania.page.manaAlchemy41", "사과와 열매");
 			add("botania.page.manaAlchemy28", "$(item)사과$(0)와 $(item)열매$(0) 변환하기");
-			add("botania.page.manaAlchemy42", "심층암");
-			add("botania.page.manaAlchemy43", "심층암 변환하기");
 			add("botania.entry.animatedTorch", "생기있는 횃불");
 			add("botania.tagline.animatedTorch", "부유하는 레드스톤 횃불을 사용한 간단한 시스템");
 			add("botania.page.animatedTorch0", "$(item)생기있는 횃불$(0)은 약간의 자율적인 마법이 깃든 단순한 $(item)레드스톤 횃불$(0)입니다. 떠있을 수도 있습니다.$(p)이 횃불은 설치 시 수평으로 특정 방향을 가리키며, 오직 그 방향으로만 레드스톤 신호를 제공합니다. 횃불을 웅크려 우클릭하면 90도 회전하여 새로운 방향으로 신호를 보냅니다.");
@@ -30049,7 +30040,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("effect.botania.bloodthirst", "Bloeddorst");
 			add("effect.botania.clear", "Totaalheid");
 			add("effect.botania.emptiness", "Leegte");
-			add("effect.botania.feather_feet", "Lichtvoetig");
 			add("effect.botania.soul_cross", "Gekruisde Zielen");
 			add("botania.brew.absorption", "Afscherming");
 			add("botania.brew.allure", "Waterverleiding");
@@ -33160,8 +33150,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("effect.botania.clear.description", "Remove todos os efeitos de status, positivos ou negativos.");
 			add("effect.botania.emptiness", "Vazio");
 			add("effect.botania.emptiness.description", "Impede o spawn natural de criaturas em um raio de 128 blocos.");
-			add("effect.botania.feather_feet", "Pés de Penas");
-			add("effect.botania.feather_feet.description", "Concede imunidade a dano de queda.");
 			add("effect.botania.soul_cross", "Almas Cruzadas");
 			add("effect.botania.soul_cross.description", "Restaura vida ao matar criaturas.");
 			add("botania.brew.absorption", "Blindagem");
@@ -34049,8 +34037,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("botania.page.manaAlchemy44", "Fazendo $(item)Terra das Almas$(0)");
 			add("botania.page.manaAlchemy41", "Maçã & Bagas");
 			add("botania.page.manaAlchemy28", "Convertendo entre $(item)Maçãs$(0) e $(item)Bagas$(0)");
-			add("botania.page.manaAlchemy42", "Pedra das profundezas");
-			add("botania.page.manaAlchemy43", "Transmutando pedras das profundezas");
 			add("botania.entry.animatedTorch", "Tocha Animada");
 			add("botania.tagline.animatedTorch", "Sistemas compactos com uma tocha de redstone flutuante");
 			add("botania.page.animatedTorch0", "A $(item)Tocha Animada$(0) é simplesmente uma $(item)Tocha de Redstone$(0) com uma centelha de autonomia mágica. E a habilidade de flutuar.$(p)A tocha aponta para um lado quando colocada, fornecendo um sinal de redstone para ele e nenhum outro. Clicar com o botão direito agachado na tocha irá girá-la 90 graus, apontando o sinal para uma nova direção.");
@@ -36655,8 +36641,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("effect.botania.clear.description", "Снимает все эффекты, как положительные, так и отрицательные");
 			add("effect.botania.emptiness", "Умиротворение");
 			add("effect.botania.emptiness.description", "Предотвращает естественное появление мобов в радиусе 128 блоков");
-			add("effect.botania.feather_feet", "Мягкие лапки");
-			add("effect.botania.feather_feet.description", "Наделяет иммунитетом к урону от падения");
 			add("effect.botania.soul_cross", "Пересечение душ");
 			add("effect.botania.soul_cross.description", "Восстанавливает здоровье при убийстве мобов");
 			add("botania.brew.absorption", "поглощения");
@@ -37544,8 +37528,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("botania.page.manaAlchemy44", "Создание $(item)почвы душ$(0)");
 			add("botania.page.manaAlchemy41", "Яблоко и ягода");
 			add("botania.page.manaAlchemy28", "Обратимая конвертация $(item)яблок$(0) и $(item)ягод$(0)");
-			add("botania.page.manaAlchemy42", "Глубинный камень");
-			add("botania.page.manaAlchemy43", "Трансмутация $(item)глубинных камней$(0) из вида в вид");
 			add("botania.entry.animatedTorch", "Оживлённый редст. факел");
 			add("botania.tagline.animatedTorch", "Компактные системы с парящим редстоуновым факелом");
 			add("botania.page.animatedTorch0", "$(item)Оживлённый редстоуновый факел$(0) — это не более чем $(item)редстоуновый факел$(0) с искрой магической автономии. Да, и способностью парить.$(p)При установке факел направлен горизонтально и излучает сигнал только на блок, расположенный перед его концом. Нажав [$(k:sneak)+$(k:use)] пустой рукой по факелу, он повернётся на 90 градусов. Естественно, излучать сигнал он будет в новое направление.");
@@ -40143,8 +40125,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("effect.botania.clear.description", "Pozitif veya negatif tüm durum etkilerini temizler.");
 			add("effect.botania.emptiness", "Boşluk");
 			add("effect.botania.emptiness.description", "128 blok yarıçapında doğal yaratık doğmasını engeller.");
-			add("effect.botania.feather_feet", "Tüy Ayaklar");
-			add("effect.botania.feather_feet.description", "Düşme hasarına karşı bağışıklık sağlar.");
 			add("effect.botania.soul_cross", "Ruh Çaprazı");
 			add("effect.botania.soul_cross.description", "Yaratıkları öldürünce canı yeniler.");
 			add("botania.brew.absorption", "Soğurma");
@@ -42011,8 +41991,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("effect.botania.clear.description", "Скасовує всі ефекти стану, як позитивні, так і негативні.");
 			add("effect.botania.emptiness", "Порожнеча");
 			add("effect.botania.emptiness.description", "Перешкоджає природному спавну мобів в радіусі 128 блоків.");
-			add("effect.botania.feather_feet", "Пір'яні ноги");
-			add("effect.botania.feather_feet.description", "Надає імунітет до пошкоджень від падінь.");
 			add("effect.botania.soul_cross", "Перехрещення душ");
 			add("effect.botania.soul_cross.description", "Відновлює здоров'я після вбивства мобів.");
 			add("botania.brew.absorption", "Щит");
@@ -42852,8 +42830,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("botania.page.manaAlchemy44", "Утворення $(item)Грунту душ$(0)");
 			add("botania.page.manaAlchemy41", "Яблука та ягоди");
 			add("botania.page.manaAlchemy28", "Перетворення між $(item)Яблуками$(0) та $(item)Ягодами$(0)");
-			add("botania.page.manaAlchemy42", "Глибокий камінь");
-			add("botania.page.manaAlchemy43", "Перетворення глибокосланцевого каменю");
 			add("botania.entry.animatedTorch", "Живий смолоскип");
 			add("botania.tagline.animatedTorch", "Компактні системи з факелом з червоного каменю");
 			add("botania.page.animatedTorch0", "$(item)Живий смолоскип$(0) — це просто $(item)Редстоун-факел$(0) із іскрою магічної автономності. І можливістю зависати.$(p)Смолоскип буде вказувати горизонтально, якщо його поставити, забезпечуючи сигнал червоного каменю в цьому напрямку, а не в іншому. Натискання ПКМ смолоскипа повертає його на 90 градусів, спрямовуючи сигнал у новому напрямку.");
@@ -45455,8 +45431,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("effect.botania.clear.description", "清除所有状态效果，无论正面还是负面。");
 			add("effect.botania.emptiness", "空虚");
 			add("effect.botania.emptiness.description", "阻止生物生成在半径为128方块的范围内。");
-			add("effect.botania.feather_feet", "羽翼");
-			add("effect.botania.feather_feet.description", "免疫坠落伤害。");
 			add("effect.botania.soul_cross", "噬魂");
 			add("effect.botania.soul_cross.description", "击杀生物后恢复血量。");
 			add("botania.brew.absorption", "护盾");
@@ -46344,8 +46318,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("botania.page.manaAlchemy44", "制作$(item)灵魂土$(0)");
 			add("botania.page.manaAlchemy41", "苹果与莓果");
 			add("botania.page.manaAlchemy28", "$(item)苹果$(0)和$(item)莓果$(0)的转化");
-			add("botania.page.manaAlchemy42", "地底岩石");
-			add("botania.page.manaAlchemy43", "地底岩石的转化");
 			add("botania.entry.animatedTorch", "活化红石火把");
 			add("botania.tagline.animatedTorch", "用浮空的红石火把压缩空间");
 			add("botania.page.animatedTorch0", "$(item)活化红石火把$(0)不过是根沾了点魔力后成精的$(item)红石火把$(0)而已。$(p)将其放置于平地上，它会向它指向的方向发出红石信号。Shift右击可令其旋转90°，从而改变其输出信号的方向。");
@@ -48951,8 +48923,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("effect.botania.clear.description", "清除所有狀態效果，無論正面還是負面。");
 			add("effect.botania.emptiness", "空虛");
 			add("effect.botania.emptiness.description", "阻止生物生成在半徑為128方塊的範圍內。");
-			add("effect.botania.feather_feet", "羽翼");
-			add("effect.botania.feather_feet.description", "免疫墜落傷害。");
 			add("effect.botania.soul_cross", "噬魂");
 			add("effect.botania.soul_cross.description", "擊殺生物後恢復血量。");
 			add("botania.brew.absorption", "護盾");
@@ -49840,8 +49810,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("botania.page.manaAlchemy44", "製作$(item)靈魂土$(0)");
 			add("botania.page.manaAlchemy41", "蘋果與莓果");
 			add("botania.page.manaAlchemy28", "$(item)蘋果$(0)和$(item)莓果$(0)的轉化");
-			add("botania.page.manaAlchemy42", "地底岩石");
-			add("botania.page.manaAlchemy43", "地底岩石的轉化");
 			add("botania.entry.animatedTorch", "活化紅石火把");
 			add("botania.tagline.animatedTorch", "用浮空的紅石火把壓縮空間");
 			add("botania.page.animatedTorch0", "$(item)活化紅石火把$(0)不過是根沾了點瑪那後成精的$(item)紅石火把$(0)而已。$(p)將其放置於平地上，它會向它指向的方向發出紅石訊號。Shift右鍵可令其旋轉90°，從而改變其輸出訊號的方向。");

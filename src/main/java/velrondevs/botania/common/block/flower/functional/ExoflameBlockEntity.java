@@ -13,7 +13,10 @@ import velrondevs.botania.xplat.XplatAbstractions;
 public class ExoflameBlockEntity extends FunctionalFlowerBlockEntity {
 	private static final int RANGE = 5;
 	private static final int RANGE_Y = 2;
-	private static final int COST = 300;
+	/** Mana for each burn time extension of a furnace (was 300 when the cook speed boost was free). */
+	private static final int BURN_COST = 100;
+	/** Mana for each cook time boost applied to a furnace. */
+	private static final int BOOST_COST = 5;
 
 	public ExoflameBlockEntity(BlockPos pos, BlockState state) {
 		super(BotaniaFlowerBlocks.EXOFLAME, pos, state);
@@ -35,15 +38,17 @@ public class ExoflameBlockEntity extends FunctionalFlowerBlockEntity {
 			if (tile != null) {
 				ExoflameHeatable heatable = XplatAbstractions.INSTANCE.findExoflameHeatable(getLevel(), pos, getLevel().getBlockState(pos), tile);
 				if (heatable != null) {
-					if (heatable.canSmelt() && getMana() >= COST) {
-						if (heatable.getBurnTime() < 2) {
+					if (heatable.canSmelt() && getMana() >= BOOST_COST) {
+						if (heatable.getBurnTime() < 2 && getMana() >= BURN_COST) {
 							heatable.boostBurnTime();
-							addMana(-COST);
+							addMana(-BURN_COST);
 							did = true;
 						}
 
-						if (ticksExisted % 2 == 0) {
+						if (ticksExisted % 2 == 0 && heatable.getBurnTime() >= 2 && getMana() >= BOOST_COST) {
 							heatable.boostCookTime();
+							addMana(-BOOST_COST);
+							did = true;
 						}
 
 						if (getMana() <= 0) {

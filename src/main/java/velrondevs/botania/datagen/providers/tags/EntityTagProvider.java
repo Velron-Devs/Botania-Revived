@@ -28,7 +28,8 @@ public class EntityTagProvider extends IntrinsicHolderTagsProvider<EntityType<?>
 		tag(BotaniaTags.Entities.COCOON_RARE)
 				.add(EntityType.HORSE, EntityType.DONKEY, EntityType.WOLF, EntityType.OCELOT,
 						EntityType.CAT, EntityType.PARROT, EntityType.LLAMA, EntityType.FOX,
-						EntityType.PANDA, EntityType.TURTLE, EntityType.GOAT, EntityType.CAMEL);
+						EntityType.PANDA, EntityType.TURTLE, EntityType.GOAT, EntityType.CAMEL,
+							EntityType.ARMADILLO);
 
 		tag(BotaniaTags.Entities.COCOON_COMMON_AQUATIC)
 				.add(EntityType.COD, EntityType.SALMON, EntityType.TROPICAL_FISH, EntityType.PUFFERFISH, EntityType.SQUID, EntityType.FROG)

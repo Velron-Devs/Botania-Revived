@@ -114,6 +114,7 @@ public class LooniumEquipmentLootProvider implements LootTableSubProvider {
 		defineShipwreckEquipmentTables(tables, armorItems, trimFactory, randomizedSetFactory);
 		defineStrongholdEquipmentTables(tables, armorItems, trimFactory, randomizedSetFactory);
 		defineTrailRuinsEquipmentTables(tables, armorItems, trimFactory, randomizedSetFactory);
+		defineTrialChamberEquipmentTables(tables, armorItems, trimFactory, randomizedSetFactory);
 		defineWoodlandMansionEquipmentTables(tables, trimFactory, fixedDyedSetFactory);
 
 		tables.forEach(output);
@@ -701,6 +702,43 @@ public class LooniumEquipmentLootProvider implements LootTableSubProvider {
 				LootTable.lootTable()
 						.withPool(LootPool.lootPool().add(NestedLootTable.lootTableReference(BotaniaLootTables.LOONIUM_WEAPON_SWORD)))
 						.withPool(LootPool.lootPool().add(NestedLootTable.lootTableReference(BotaniaLootTables.LOONIUM_ARMOR_TRAIL_RUINS)))
+		);
+	}
+
+	private void defineTrialChamberEquipmentTables(Map<ResourceKey<LootTable>, LootTable.Builder> tables,
+			Map<Holder<ArmorMaterial>, Item[]> armorItems,
+			BiFunction<ResourceKey<TrimPattern>, ResourceKey<TrimMaterial>, ArmorTrim> trimFactory,
+			BiFunction<ArmorTrim, Item[], LootTable.Builder> randomizedSetFactory) {
+
+		ArmorTrim trimBoltCopper = trimFactory.apply(TrimPatterns.BOLT, TrimMaterials.COPPER);
+		ArmorTrim trimFlowDiamond = trimFactory.apply(TrimPatterns.FLOW, TrimMaterials.DIAMOND);
+
+		tables.put(BotaniaLootTables.LOONIUM_ARMOR_TRIAL_CHAMBER,
+				LootTable.lootTable().withPool(LootPool.lootPool()
+						.add(NestedLootTable.inlineLootTable(randomizedSetFactory.apply(trimBoltCopper,
+								armorItems.get(ArmorMaterials.CHAIN)).build()).setWeight(4))
+						.add(NestedLootTable.inlineLootTable(randomizedSetFactory.apply(trimFlowDiamond,
+								armorItems.get(ArmorMaterials.IRON)).build()).setWeight(4))
+						.add(NestedLootTable.inlineLootTable(randomizedSetFactory.apply(trimBoltCopper,
+								armorItems.get(ArmorMaterials.IRON)).build()).setWeight(1))
+						.add(NestedLootTable.inlineLootTable(randomizedSetFactory.apply(trimFlowDiamond,
+								armorItems.get(ArmorMaterials.DIAMOND)).build()).setWeight(1))
+				)
+		);
+		tables.put(BotaniaLootTables.LOONIUM_DROWNED_TRIAL_CHAMBER,
+				LootTable.lootTable()
+						.withPool(LootPool.lootPool().add(NestedLootTable.lootTableReference(BotaniaLootTables.LOONIUM_WEAPON_TRIDENT)))
+						.withPool(LootPool.lootPool().add(NestedLootTable.lootTableReference(BotaniaLootTables.LOONIUM_ARMOR_TRIAL_CHAMBER)))
+		);
+		tables.put(BotaniaLootTables.LOONIUM_SKELETON_TRIAL_CHAMBER,
+				LootTable.lootTable()
+						.withPool(LootPool.lootPool().add(NestedLootTable.lootTableReference(BotaniaLootTables.LOONIUM_WEAPON_BOW)))
+						.withPool(LootPool.lootPool().add(NestedLootTable.lootTableReference(BotaniaLootTables.LOONIUM_ARMOR_TRIAL_CHAMBER)))
+		);
+		tables.put(BotaniaLootTables.LOONIUM_ZOMBIE_TRIAL_CHAMBER,
+				LootTable.lootTable()
+						.withPool(LootPool.lootPool().add(NestedLootTable.lootTableReference(BotaniaLootTables.LOONIUM_WEAPON_SWORD)))
+						.withPool(LootPool.lootPool().add(NestedLootTable.lootTableReference(BotaniaLootTables.LOONIUM_ARMOR_TRIAL_CHAMBER)))
 		);
 	}
 

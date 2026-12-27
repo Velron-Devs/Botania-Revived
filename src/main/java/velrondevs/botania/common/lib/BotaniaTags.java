@@ -136,6 +136,11 @@ public class BotaniaTags {
 		public static final TagKey<Block> DOUBLE_MYSTICAL_FLOWERS = tag("double_mystical_flowers");
 		public static final TagKey<Block> SHIMMERING_MUSHROOMS = tag("shimmering_mushrooms");
 
+		/**
+		 * Blocks for which the Vitreous Pickaxe is the appropriate (fast) tool: any pickaxe-mineable block plus glass-like blocks.
+		 */
+		public static final TagKey<Block> MINEABLE_WITH_VITREOUS_PICKAXE = tag("mineable/vitreous_pickaxe");
+
 		public static final TagKey<Block> SPECIAL_FLOWERS = tag("special_flowers");
 		public static final TagKey<Block> MINI_FLOWERS = tag("mini_flowers");
 		public static final TagKey<Block> MISC_SPECIAL_FLOWERS = tag("misc_special_flowers");

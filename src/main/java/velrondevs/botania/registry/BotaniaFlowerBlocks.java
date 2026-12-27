@@ -74,7 +74,7 @@ public class BotaniaFlowerBlocks {
 	public static final Block gourmaryllisFloating = new FloatingSpecialFlowerBlock(FLOATING_PROPS, () -> BotaniaFlowerBlocks.GOURMARYLLIS);
 	public static final Block gourmaryllisPotted = BotaniaBlocks.flowerPot(gourmaryllis, 0);
 
-	public static final Block narslimmus = createSpecialFlowerBlock(BotaniaMobEffects.featherfeet, 240, FLOWER_PROPS, () -> BotaniaFlowerBlocks.NARSLIMMUS);
+	public static final Block narslimmus = createSpecialFlowerBlock(MobEffects.SLOW_FALLING, 240, FLOWER_PROPS, () -> BotaniaFlowerBlocks.NARSLIMMUS);
 	public static final Block narslimmusFloating = new FloatingSpecialFlowerBlock(FLOATING_PROPS, () -> BotaniaFlowerBlocks.NARSLIMMUS);
 	public static final Block narslimmusPotted = BotaniaBlocks.flowerPot(narslimmus, 0);
 
@@ -752,7 +752,7 @@ public class BotaniaFlowerBlocks {
 				JADED_AMARANTHUS, ORECHID, FALLEN_KANADE, EXOFLAME, AGRICARNATION, AGRICARNATION_CHIBI,
 				TANGLEBERRIE, TANGLEBERRIE_CHIBI, JIYUULIA, JIYUULIA_CHIBI, HYACIDUS,
 				CLAYCONIA, CLAYCONIA_CHIBI, DAFFOMILL, VINCULOTUS, SPECTRANTHEMUM, MEDUMONE,
-				MARIMORPHOSIS, MARIMORPHOSIS_CHIBI, BUBBELL, BUBBELL_CHIBI, SOLEGNOLIA, SOLEGNOLIA_CHIBI,
+				MARIMORPHOSIS, MARIMORPHOSIS_CHIBI, BUBBELL, BUBBELL_CHIBI,
 				ORECHID_IGNEM, LABELLIA);
 	}
 

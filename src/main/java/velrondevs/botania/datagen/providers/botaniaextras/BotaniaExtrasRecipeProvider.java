@@ -475,7 +475,7 @@ public class BotaniaExtrasRecipeProvider extends BotaniaRecipeProvider {
 				.unlockedBy("has_item", has(quartz))
 				.save(output, id(name(BotaniaExtrasBlocks.shimmerQuartzStairs)));
 		output.accept(id("mana_infusion/shimmer_quartz_deconstruct"),
-				new ManaInfusionRecipe(new ItemStack(quartz, 4), Ingredient.of(BotaniaExtrasBlocks.shimmerQuartz), 25,
-						"botania:block_deconstruction", StateIngredientHelper.of(BotaniaBlocks.alchemyCatalyst)), null);
+				new ManaInfusionRecipe(new ItemStack(quartz, 3), Ingredient.of(BotaniaExtrasBlocks.shimmerQuartz), 100,
+						"botania:lossy_deconstruction", StateIngredientHelper.of(BotaniaBlocks.alchemyCatalyst)), null);
 	}
 }

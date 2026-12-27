@@ -28,8 +28,12 @@ public class EndoflameBlockEntity extends GeneratingFlowerBlockEntity {
 	private static final int FUEL_CAP = 32000;
 	private static final int RANGE = 3;
 	private static final int START_BURN_EVENT = 0;
+	private static final String TAG_BREAK_TIME = "breakTime";
+	/** Ticks the flower rests after finishing each item, so short-burning fuels are less efficient. */
+	private static final int BREAK_TICKS = 40;
 
 	private int burnTime = 0;
+	private int breakTime = 0;
 
 	public EndoflameBlockEntity(BlockPos pos, BlockState state) {
 		super(BotaniaFlowerBlocks.ENDOFLAME, pos, state);
@@ -42,6 +46,9 @@ public class EndoflameBlockEntity extends GeneratingFlowerBlockEntity {
 		boolean wasBurning = burnTime > 0;
 		if (wasBurning) {
 			burnTime--;
+			if (burnTime == 0) {
+				breakTime = BREAK_TICKS;
+			}
 		}
 
 		if (getLevel().isClientSide) {
@@ -56,6 +63,13 @@ public class EndoflameBlockEntity extends GeneratingFlowerBlockEntity {
 		}
 
 		if (burnTime == 0) {
+			if (breakTime > 0) {
+				breakTime--;
+				if (wasBurning) {
+					getLevel().gameEvent(null, GameEvent.BLOCK_DEACTIVATE, getBlockPos());
+				}
+				return;
+			}
 			if (getMana() < getMaxMana()) {
 
 				for (ItemEntity item : getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(Vec3.atLowerCornerOf(getEffectivePos().offset(-RANGE, -RANGE, -RANGE)), Vec3.atLowerCornerOf(getEffectivePos().offset(RANGE + 1, RANGE + 1, RANGE + 1))))) {
@@ -124,6 +138,7 @@ public class EndoflameBlockEntity extends GeneratingFlowerBlockEntity {
 		super.writeToPacketNBT(cmp, registries);
 
 		cmp.putInt(TAG_BURN_TIME, burnTime);
+		cmp.putInt(TAG_BREAK_TIME, breakTime);
 	}
 
 	@Override
@@ -131,6 +146,7 @@ public class EndoflameBlockEntity extends GeneratingFlowerBlockEntity {
 		super.readFromPacketNBT(cmp, registries);
 
 		burnTime = cmp.getInt(TAG_BURN_TIME);
+		breakTime = cmp.getInt(TAG_BREAK_TIME);
 	}
 
 	private int getBurnTime(ItemStack stack) {

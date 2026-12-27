@@ -14,6 +14,7 @@ import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.WallBlock;
+import net.neoforged.neoforge.common.Tags;
 
 import org.jetbrains.annotations.NotNull;
 
@@ -88,7 +89,7 @@ public class BlockTagProvider extends IntrinsicHolderTagsProvider<Block> {
 						.toArray(Block[]::new)
 		);
 
-		tag(BotaniaTags.Blocks.MISC_FLOATING_FLOWERS).add(manastarFloating, pureDaisyFloating, bergamuteFloating);
+		tag(BotaniaTags.Blocks.MISC_FLOATING_FLOWERS).add(manastarFloating, pureDaisyFloating, bergamuteFloating, solegnoliaFloating, solegnoliaChibiFloating);
 		tag(BotaniaTags.Blocks.GENERATING_FLOATING_FLOWERS).add(
 				dandelifeonFloating, endoflameFloating, entropinnyumFloating,
 				gourmaryllisFloating, hydroangeasFloating, kekimurusFloating,
@@ -102,8 +103,8 @@ public class BlockTagProvider extends IntrinsicHolderTagsProvider<Block> {
 				hopperhockFloating, hopperhockChibiFloating, hyacidusFloating, jadedAmaranthusFloating,
 				jiyuuliaFloating, jiyuuliaChibiFloating, labelliaFloating, looniumFloating, marimorphosisFloating,
 				marimorphosisChibiFloating, medumoneFloating, orechidFloating, orechidIgnemFloating,
-				pollidisiacFloating, rannuncarpusFloating, rannuncarpusChibiFloating, solegnoliaFloating,
-				solegnoliaChibiFloating, spectranthemumFloating, tangleberrieFloating, tangleberrieChibiFloating,
+				pollidisiacFloating, rannuncarpusFloating, rannuncarpusChibiFloating,
+				spectranthemumFloating, tangleberrieFloating, tangleberrieChibiFloating,
 				tigerseyeFloating, vinculotusFloating
 		);
 		tag(BotaniaTags.Blocks.SPECIAL_FLOATING_FLOWERS).addTag(BotaniaTags.Blocks.MISC_FLOATING_FLOWERS)
@@ -155,7 +156,7 @@ public class BlockTagProvider extends IntrinsicHolderTagsProvider<Block> {
 						.toArray(Block[]::new)
 		);
 
-		tag(BotaniaTags.Blocks.MISC_SPECIAL_FLOWERS).add(manastar, pureDaisy, bergamute);
+		tag(BotaniaTags.Blocks.MISC_SPECIAL_FLOWERS).add(manastar, pureDaisy, bergamute, solegnolia, solegnoliaChibi);
 		tag(BotaniaTags.Blocks.GENERATING_SPECIAL_FLOWERS).add(
 				dandelifeon, endoflame, entropinnyum,
 				gourmaryllis, hydroangeas, kekimurus,
@@ -169,7 +170,7 @@ public class BlockTagProvider extends IntrinsicHolderTagsProvider<Block> {
 				hopperhock, hopperhockChibi, hyacidus, jadedAmaranthus,
 				jiyuulia, jiyuuliaChibi, labellia, loonium, marimorphosis, marimorphosisChibi,
 				medumone, orechid, orechidIgnem, pollidisiac, rannuncarpus, rannuncarpusChibi,
-				solegnolia, solegnoliaChibi, spectranthemum, tangleberrie, tangleberrieChibi, tigerseye, vinculotus
+				spectranthemum, tangleberrie, tangleberrieChibi, tigerseye, vinculotus
 		);
 		tag(BotaniaTags.Blocks.SPECIAL_FLOWERS).addTag(BotaniaTags.Blocks.MISC_SPECIAL_FLOWERS)
 				.addTag(BotaniaTags.Blocks.GENERATING_SPECIAL_FLOWERS)
@@ -270,7 +271,7 @@ public class BlockTagProvider extends IntrinsicHolderTagsProvider<Block> {
 
 		tag(BotaniaTags.Blocks.UNETHICAL_TNT_CHECK).addOptional(ResourceLocation.parse("ae2:tiny_tnt"));
 
-		tag(BotaniaTags.Blocks.SINGLE_ITEM_INSERT).addOptional(ResourceLocation.parse("quark:crafter"));
+		tag(BotaniaTags.Blocks.SINGLE_ITEM_INSERT).add(Blocks.CRAFTER).addOptional(ResourceLocation.parse("quark:crafter"));
 
 		tag(BotaniaTags.Blocks.UNSUPPORTED_PLATFORM_DISGUISE);
 
@@ -328,8 +329,6 @@ public class BlockTagProvider extends IntrinsicHolderTagsProvider<Block> {
 		var pickaxe = Set.of(
 				alchemyCatalyst, conjurationCatalyst,
 				manasteelBlock, elementiumBlock, terrasteelBlock, manaDiamondBlock, dragonstoneBlock,
-				manaGlass, elfGlass, bifrostPerm,
-				BotaniaBlocks.managlassPane, BotaniaBlocks.alfglassPane, BotaniaBlocks.bifrostPane,
 				runeAltar, brewery, terraPlate, distributor, manaVoid, manaDetector,
 				pistonRelay, tinyPlanet, spawnerClaw,
 				rfGenerator, prism, pump, sparkChanger, forestEye, enderEye,
@@ -353,6 +352,15 @@ public class BlockTagProvider extends IntrinsicHolderTagsProvider<Block> {
 				)
 		);
 		tag(BlockTags.MINEABLE_WITH_PICKAXE).addOptional(ResourceLocation.fromNamespaceAndPath("botania", "mana_motor"));
+
+		// Glass is deliberately not pickaxe-mineable: it drops without any tool and the Vitreous Pickaxe is the fast tool for it
+		tag(BotaniaTags.Blocks.MINEABLE_WITH_VITREOUS_PICKAXE)
+				.add(Blocks.GLASS, Blocks.TINTED_GLASS, Blocks.GLASS_PANE,
+						manaGlass, elfGlass, bifrostPerm,
+						BotaniaBlocks.managlassPane, BotaniaBlocks.alfglassPane, BotaniaBlocks.bifrostPane)
+				.addTag(BlockTags.MINEABLE_WITH_PICKAXE)
+				.addOptionalTag(Tags.Blocks.GLASS_BLOCKS.location())
+				.addOptionalTag(Tags.Blocks.GLASS_PANES.location());
 		var axe = Set.of(
 				alfPortal, turntable, manaBomb, bellows, incensePlate,
 				cacophonium, avatar, root, felPumpkin

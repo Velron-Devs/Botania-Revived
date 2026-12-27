@@ -1,5 +1,7 @@
 package velrondevs.botania.common.item.equipment.tool;
 
+import java.util.List;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.BlockTags;
@@ -8,6 +10,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.component.Tool;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
@@ -17,6 +20,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
 import velrondevs.botania.common.helper.ItemNBTHelper;
+import velrondevs.botania.common.lib.BotaniaTags;
 import velrondevs.botania.common.item.equipment.tool.manasteel.ManasteelPickaxeItem;
 import velrondevs.botania.xplat.XplatAbstractions;
 
@@ -31,7 +35,7 @@ public class VitreousPickaxeItem extends ManasteelPickaxeItem implements BlockSt
 
 		@Override
 		public float getSpeed() {
-			return 4.8F;
+			return 3.9F;
 		}
 
 		@Override
@@ -42,6 +46,18 @@ public class VitreousPickaxeItem extends ManasteelPickaxeItem implements BlockSt
 		@Override
 		public TagKey<Block> getIncorrectBlocksForDrops() {
 			return BlockTags.INCORRECT_FOR_WOODEN_TOOL;
+		}
+
+		@Override
+		public Tool createToolProperties(TagKey<Block> block) {
+			return new Tool(
+					List.of(
+							Tool.Rule.deniesDrops(this.getIncorrectBlocksForDrops()),
+							// the Vitreous Pickaxe is the preferred tool for pickaxe-mineable blocks and all glass-like blocks
+							Tool.Rule.minesAndDrops(BotaniaTags.Blocks.MINEABLE_WITH_VITREOUS_PICKAXE, this.getSpeed())
+					),
+					1.0F, 1
+			);
 		}
 
 		@Override

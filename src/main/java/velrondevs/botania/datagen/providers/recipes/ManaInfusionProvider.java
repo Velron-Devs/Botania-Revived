@@ -70,19 +70,29 @@ public class ManaInfusionProvider extends BotaniaRecipeProvider {
 
 		alchemy(consumer, id("rotten_flesh_to_leather"), new ItemStack(Items.LEATHER), ingr(Items.ROTTEN_FLESH), 600);
 
-		cycle(consumer, 40, "botania:log_cycle", Blocks.OAK_LOG, Blocks.SPRUCE_LOG, Blocks.BIRCH_LOG, Blocks.JUNGLE_LOG, Blocks.ACACIA_LOG, Blocks.DARK_OAK_LOG, Blocks.MANGROVE_LOG, Blocks.CHERRY_LOG);
+		// The order alternates between simple tree shapes (oak, spruce, birch, acacia) and complex ones (dark oak, mangrove, cherry, jungle)
+		cycle(consumer, 40, "botania:log_cycle", Blocks.OAK_LOG, Blocks.DARK_OAK_LOG, Blocks.SPRUCE_LOG, Blocks.MANGROVE_LOG, Blocks.BIRCH_LOG, Blocks.CHERRY_LOG, Blocks.JUNGLE_LOG, Blocks.ACACIA_LOG);
 		cycle(consumer, 40, "botania:froglight_cycle", Blocks.OCHRE_FROGLIGHT, Blocks.VERDANT_FROGLIGHT, Blocks.PEARLESCENT_FROGLIGHT);
-		cycle(consumer, 120, "botania:sapling_cycle", Blocks.OAK_SAPLING, Blocks.SPRUCE_SAPLING, Blocks.BIRCH_SAPLING, Blocks.JUNGLE_SAPLING, Blocks.ACACIA_SAPLING, Blocks.DARK_OAK_SAPLING, Blocks.MANGROVE_PROPAGULE, Blocks.CHERRY_SAPLING);
+		cycle(consumer, 12000, "botania:sapling_cycle", Blocks.OAK_SAPLING, Blocks.DARK_OAK_SAPLING, Blocks.SPRUCE_SAPLING, Blocks.MANGROVE_PROPAGULE, Blocks.BIRCH_SAPLING, Blocks.CHERRY_SAPLING, Blocks.JUNGLE_SAPLING, Blocks.ACACIA_SAPLING);
 
-		deconstruct(consumer, "glowstone_deconstruct", Items.GLOWSTONE_DUST, Blocks.GLOWSTONE);
-		deconstruct(consumer, "quartz_deconstruct", Items.QUARTZ, Blocks.QUARTZ_BLOCK);
-		deconstruct(consumer, "dark_quartz_deconstruct", BotaniaItems.darkQuartz, BotaniaBlocks.darkQuartz);
-		deconstruct(consumer, "mana_quartz_deconstruct", BotaniaItems.manaQuartz, BotaniaBlocks.manaQuartz);
-		deconstruct(consumer, "blaze_quartz_deconstruct", BotaniaItems.blazeQuartz, BotaniaBlocks.blazeQuartz);
-		deconstruct(consumer, "lavender_quartz_deconstruct", BotaniaItems.lavenderQuartz, BotaniaBlocks.lavenderQuartz);
-		deconstruct(consumer, "red_quartz_deconstruct", BotaniaItems.redQuartz, BotaniaBlocks.redQuartz);
-		deconstruct(consumer, "elf_quartz_deconstruct", BotaniaItems.elfQuartz, BotaniaBlocks.elfQuartz);
-		deconstruct(consumer, "sunny_quartz_deconstruct", BotaniaItems.sunnyQuartz, BotaniaBlocks.sunnyQuartz);
+		// Blocks without a vanilla uncrafting recipe: lossy deconstruction (cheaper only when nothing is lost)
+		lossless(consumer, "glowstone_deconstruct", Items.GLOWSTONE_DUST, Blocks.GLOWSTONE, 4, 24);
+		lossy(consumer, "quartz_deconstruct", Items.QUARTZ, Blocks.QUARTZ_BLOCK, 3, 100);
+		lossy(consumer, "dark_quartz_deconstruct", BotaniaItems.darkQuartz, BotaniaBlocks.darkQuartz, 3, 100);
+		lossy(consumer, "mana_quartz_deconstruct", BotaniaItems.manaQuartz, BotaniaBlocks.manaQuartz, 3, 100);
+		lossy(consumer, "blaze_quartz_deconstruct", BotaniaItems.blazeQuartz, BotaniaBlocks.blazeQuartz, 3, 100);
+		lossy(consumer, "lavender_quartz_deconstruct", BotaniaItems.lavenderQuartz, BotaniaBlocks.lavenderQuartz, 3, 100);
+		lossy(consumer, "red_quartz_deconstruct", BotaniaItems.redQuartz, BotaniaBlocks.redQuartz, 3, 100);
+		lossy(consumer, "elf_quartz_deconstruct", BotaniaItems.elfQuartz, BotaniaBlocks.elfQuartz, 3, 100);
+		lossy(consumer, "sunny_quartz_deconstruct", BotaniaItems.sunnyQuartz, BotaniaBlocks.sunnyQuartz, 3, 100);
+		lossy(consumer, "amethyst_block_deconstruct", Items.AMETHYST_SHARD, Blocks.AMETHYST_BLOCK, 3, 100);
+		lossy(consumer, "bamboo_block_deconstruct", Items.BAMBOO, Blocks.BAMBOO_BLOCK, 8, 164);
+		lossy(consumer, "dripstone_block_deconstruct", Items.POINTED_DRIPSTONE, Blocks.DRIPSTONE_BLOCK, 3, 100);
+		lossy(consumer, "honeycomb_block_deconstruct", Items.HONEYCOMB, Blocks.HONEYCOMB_BLOCK, 3, 100);
+		lossy(consumer, "magma_block_deconstruct", Items.MAGMA_CREAM, Blocks.MAGMA_BLOCK, 3, 100);
+		lossy(consumer, "nether_bricks_deconstruct", Items.NETHER_BRICK, Blocks.NETHER_BRICKS, 3, 100);
+		lossy(consumer, "red_nether_bricks_deconstruct", Items.NETHER_BRICK, Blocks.RED_NETHER_BRICKS, 2, 82);
+		lossless(consumer, "melon_deconstruct", Items.MELON_SLICE, Blocks.MELON, 9, 36);
 
 		alchemy(consumer, id("chiseled_stone_bricks"), new ItemStack(Blocks.CHISELED_STONE_BRICKS, 1), ingr(Blocks.STONE_BRICKS), 150);
 		alchemy(consumer, id("ice"), new ItemStack(Blocks.ICE), ingr(Blocks.SNOW_BLOCK), 2250);
@@ -101,7 +111,7 @@ public class ManaInfusionProvider extends BotaniaRecipeProvider {
 
 		alchemy(consumer, id("book_to_name_tag"), new ItemStack(Items.NAME_TAG), ingr(Items.WRITABLE_BOOK), 6000);
 
-		alchemy(consumer, id("wool_deconstruct"), new ItemStack(Items.STRING, 3), Ingredient.of(ItemTags.WOOL), 100);
+		alchemy(consumer, id("wool_deconstruct"), new ItemStack(Items.STRING, 3), Ingredient.of(ItemTags.WOOL), 100, LOSSY_GROUP);
 
 		final String cactusSlimeGroup = "botania:cactus_and_slime_cycle";
 		alchemy(consumer, id("cactus_to_slime"), new ItemStack(Items.SLIME_BALL), ingr(Blocks.CACTUS), 1200, cactusSlimeGroup);
@@ -114,16 +124,15 @@ public class ManaInfusionProvider extends BotaniaRecipeProvider {
 		alchemy(consumer, id("cobble_to_sand"), new ItemStack(Blocks.SAND), ingr(Blocks.COBBLESTONE), 50);
 		alchemy(consumer, id("terracotta_to_red_sand"), new ItemStack(Blocks.RED_SAND), ingr(Blocks.TERRACOTTA), 50);
 
-		deconstruct(consumer, "clay_deconstruct", Items.CLAY_BALL, Blocks.CLAY);
-		deconstruct(consumer, "brick_deconstruct", Items.BRICK, Blocks.BRICKS);
+		lossless(consumer, "clay_deconstruct", Items.CLAY_BALL, Blocks.CLAY, 4, 24);
+		lossy(consumer, "brick_deconstruct", Items.BRICK, Blocks.BRICKS, 3, 100);
 
 		alchemy(consumer, id("coarse_dirt"), new ItemStack(Blocks.COARSE_DIRT), ingr(Blocks.DIRT), 120);
 		alchemy(consumer, id("soul_soil"), new ItemStack(Blocks.SOUL_SOIL), ingr(Blocks.SOUL_SAND), 120);
 
 		alchemy(consumer, id("stone_to_andesite"), new ItemStack(Blocks.ANDESITE), ingr(Blocks.STONE), 200);
-		cycle(consumer, 200, "botania:stone_cycle", Blocks.DIORITE, Blocks.GRANITE, Blocks.ANDESITE);
-
-		cycle(consumer, 200, "botania:117_stone_cycle", Blocks.TUFF, Blocks.CALCITE, Blocks.DEEPSLATE);
+		cycle(consumer, 200, "botania:stone_cycle", Blocks.GRANITE, Blocks.TUFF, Blocks.ANDESITE, Blocks.DIORITE);
+		cycle(consumer, 200, "botania:nether_stone_cycle", Blocks.NETHERRACK, Blocks.BLACKSTONE, Blocks.BASALT);
 
 		cycle(consumer, 500, "botania:shrub_cycle", Blocks.FERN, Blocks.DEAD_BUSH, Blocks.SHORT_GRASS);
 
@@ -185,8 +194,15 @@ public class ManaInfusionProvider extends BotaniaRecipeProvider {
 		alchemy(consumer, id(BuiltInRegistries.ITEM.getKey(mini.asItem()).getPath()), new ItemStack(mini), ingr(full), 2500, "botania:flower_shrinking");
 	}
 
-	protected void deconstruct(RecipeOutput consumer, String id, ItemLike items, ItemLike block) {
-		alchemy(consumer, id(id), new ItemStack(items, 4), ingr(block), 25, "botania:block_deconstruction");
+	private static final String LOSSY_GROUP = "botania:lossy_deconstruction";
+	private static final String LOSSLESS_GROUP = "botania:lossless_deconstruction";
+
+	protected void lossy(RecipeOutput consumer, String id, ItemLike items, ItemLike block, int count, int mana) {
+		alchemy(consumer, id(id), new ItemStack(items, count), ingr(block), mana, LOSSY_GROUP);
+	}
+
+	protected void lossless(RecipeOutput consumer, String id, ItemLike items, ItemLike block, int count, int mana) {
+		alchemy(consumer, id(id), new ItemStack(items, count), ingr(block), mana, LOSSLESS_GROUP);
 	}
 
 	protected ResourceLocation id(String s) {

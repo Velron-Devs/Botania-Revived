@@ -6,6 +6,8 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BucketPickup;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -13,6 +15,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.material.Fluids;
 
 import velrondevs.botania.api.block_entity.GeneratingFlowerBlockEntity;
 import velrondevs.botania.api.block_entity.RadiusDescriptor;
@@ -70,24 +73,17 @@ public abstract class FluidGeneratorBlockEntity extends GeneratingFlowerBlockEnt
 					BlockState bstate = getLevel().getBlockState(pos);
 					FluidState fstate = getLevel().getFluidState(pos);
 					if (fstate.is(consumedFluid) && fstate.isSource()) {
-						if (consumedFluid != FluidTags.WATER) {
-							getLevel().setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
-						} else {
-							int waterAround = 0;
-							for (Direction dir : Direction.values()) {
-								if (getLevel().getFluidState(pos.relative(dir)).is(consumedFluid)) {
-									waterAround++;
+						// A source that would be re-formed after removal (infinite source) is not consumed, only drunk from.
+						// Any other source is picked up, and skipped when it can not be picked up.
+						if (!isInfiniteSource(getLevel(), pos, fstate)) {
+							if (bstate.getBlock() instanceof BucketPickup bucketPickup) {
+								if (bucketPickup.pickupBlock(null, getLevel(), pos, bstate).isEmpty()) {
+									continue;
 								}
+							} else {
+								getLevel().setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
 							}
-
-							if (waterAround < 2) {
-								if (bstate.getBlock() instanceof BucketPickup bucketPickup) {
-									bucketPickup.pickupBlock(null, getLevel(), pos, bstate);
-								} else {
-									getLevel().setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
-								}
-								getLevel().gameEvent(null, GameEvent.FLUID_PICKUP, pos);
-							}
+							getLevel().gameEvent(null, GameEvent.FLUID_PICKUP, pos);
 						}
 
 						if (cooldown == 0) {
@@ -116,6 +112,41 @@ public abstract class FluidGeneratorBlockEntity extends GeneratingFlowerBlockEnt
 				sync();
 			}
 		}
+	}
+
+	/**
+	 * Vanilla infinite source rule: at least two horizontally adjacent sources of the same fluid and a solid block
+	 * or a source of the same fluid below, with source conversion enabled for that fluid by the game rules.
+	 */
+	private static boolean isInfiniteSource(Level level, BlockPos pos, FluidState fluidState) {
+		Fluid fluid = fluidState.getType();
+		boolean conversion;
+		if (fluid.isSame(Fluids.WATER)) {
+			conversion = level.getGameRules().getBoolean(GameRules.RULE_WATER_SOURCE_CONVERSION);
+		} else if (fluid.isSame(Fluids.LAVA)) {
+			conversion = level.getGameRules().getBoolean(GameRules.RULE_LAVA_SOURCE_CONVERSION);
+		} else {
+			conversion = false;
+		}
+		if (!conversion) {
+			return false;
+		}
+
+		int neighbourSources = 0;
+		for (Direction dir : Direction.Plane.HORIZONTAL) {
+			FluidState side = level.getFluidState(pos.relative(dir));
+			if (side.getType().isSame(fluid) && side.isSource()) {
+				neighbourSources++;
+			}
+		}
+		if (neighbourSources < 2) {
+			return false;
+		}
+
+		BlockPos belowPos = pos.below();
+		BlockState below = level.getBlockState(belowPos);
+		FluidState belowFluid = below.getFluidState();
+		return below.isSolid() || (belowFluid.getType().isSame(fluid) && belowFluid.isSource());
 	}
 
 	public int getBurnTimeLeft() {

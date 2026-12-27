@@ -19,6 +19,9 @@ import velrondevs.botania.xplat.BotaniaConfig;
 public class AgricarnationBlockEntity extends FunctionalFlowerBlockEntity {
 	private static final int RANGE = 5;
 	private static final int RANGE_MINI = 2;
+	/** Attempts per cycle: regular covers (11/5)^2, about 5 times the area of the petite one. */
+	private static final int ATTEMPTS = 5;
+	private static final int ATTEMPTS_MINI = 1;
 	private static final int MANA_COST = 5;
 	private static final float BONEMEAL_SUCCESS_CHANCE = 0.5f;
 
@@ -44,6 +47,14 @@ public class AgricarnationBlockEntity extends FunctionalFlowerBlockEntity {
 
 		if (ticksExisted % 6 == 0 && redstoneSignal == 0) {
 			int range = getRange();
+			for (int attempt = 0; attempt < getNumAttempts() && getMana() > MANA_COST; attempt++) {
+				tryGrowColumn(serverLevel, range);
+			}
+		}
+	}
+
+	private void tryGrowColumn(ServerLevel serverLevel, int range) {
+		{
 			int x = getEffectivePos().getX() + serverLevel.random.nextInt(range * 2 + 1) - range;
 			int z = getEffectivePos().getZ() + serverLevel.random.nextInt(range * 2 + 1) - range;
 
@@ -99,6 +110,11 @@ public class AgricarnationBlockEntity extends FunctionalFlowerBlockEntity {
 			return false;
 		}
 
+		// Sugar cane and cactus grow through random ticks but are not bushes, so they are accepted explicitly.
+		if (block instanceof SugarCaneBlock || block instanceof CactusBlock) {
+			return state.isRandomlyTicking();
+		}
+
 		boolean couldApplyBonemeal = block instanceof BonemealableBlock bonemealableBlock
 				&& bonemealableBlock.isValidBonemealTarget(level, pos, state);
 
@@ -126,6 +142,10 @@ public class AgricarnationBlockEntity extends FunctionalFlowerBlockEntity {
 		return RANGE;
 	}
 
+	public int getNumAttempts() {
+		return ATTEMPTS;
+	}
+
 	@Override
 	public RadiusDescriptor getRadius() {
 		return RadiusDescriptor.Rectangle.square(getEffectivePos(), getRange());
@@ -139,6 +159,11 @@ public class AgricarnationBlockEntity extends FunctionalFlowerBlockEntity {
 		@Override
 		public int getRange() {
 			return RANGE_MINI;
+		}
+
+		@Override
+		public int getNumAttempts() {
+			return ATTEMPTS_MINI;
 		}
 	}
 

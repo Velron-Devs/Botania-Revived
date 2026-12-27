@@ -1,6 +1,9 @@
 package velrondevs.botania.common.block;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.EntityBlock;
@@ -8,6 +11,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
@@ -41,6 +45,19 @@ public class EyeOfTheAncientsBlock extends BotaniaWaterloggedBlock implements En
 		return world.getBlockEntity(pos) instanceof EyeOfTheAncientsBlockEntity eye
 				? Math.min(15, Math.max(0, eye.entities - 1))
 				: 0;
+	}
+
+	@NotNull
+	@Override
+	protected InteractionResult useWithoutItem(@NotNull BlockState state, Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull BlockHitResult hit) {
+		if (!(level.getBlockEntity(pos) instanceof EyeOfTheAncientsBlockEntity eye)) {
+			return InteractionResult.PASS;
+		}
+		if (!level.isClientSide) {
+			EyeOfTheAncientsBlockEntity.AnimalMode mode = eye.cycleMode();
+			player.displayClientMessage(Component.translatable("botaniamisc.eye_of_the_ancients." + mode.getSerializedName()), true);
+		}
+		return InteractionResult.sidedSuccess(level.isClientSide);
 	}
 
 	@NotNull
