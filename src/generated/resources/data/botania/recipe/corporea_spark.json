@@ -8,9 +8,14 @@
     {
       "item": "botania:pixie_dust"
     },
-    {
-      "tag": "botania:ender_essence_or_air"
-    }
+    [
+      {
+        "tag": "botania:ender_essences"
+      },
+      {
+        "tag": "botania:ender_essence_or_air"
+      }
+    ]
   ],
   "result": {
     "count": 4,

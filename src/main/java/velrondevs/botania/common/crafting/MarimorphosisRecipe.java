@@ -37,6 +37,14 @@ public class MarimorphosisRecipe extends OrechidRecipe {
 		this.biomes = biomes;
 	}
 
+	public MarimorphosisRecipe(StateIngredient input, StateIngredient output, int weight,
+			Optional<CacheableFunction> preUpdateFunction, Optional<CacheableFunction> successFunction,
+			int weightBonus, TagKey<Biome> biomes) {
+		super(input, output, weight, preUpdateFunction, successFunction);
+		this.weightBonus = weightBonus;
+		this.biomes = biomes;
+	}
+
 	@Override
 	public int getWeight(@NotNull Level level, @NotNull BlockPos pos) {
 		if (level.getBiome(pos).is(this.biomes)) {
@@ -63,6 +71,7 @@ public class MarimorphosisRecipe extends OrechidRecipe {
 				StateIngredientHelper.NON_AIR_CODEC.fieldOf("input").forGetter(MarimorphosisRecipe::getInput),
 				StateIngredientHelper.NON_AIR_CODEC.fieldOf("output").forGetter(MarimorphosisRecipe::getOutput),
 				Codec.INT.fieldOf("weight").forGetter(MarimorphosisRecipe::getWeight),
+				CacheableFunction.CODEC.optionalFieldOf("pre_update_function").forGetter(MarimorphosisRecipe::getPreUpdateFunction),
 				CacheableFunction.CODEC.optionalFieldOf("success_function").forGetter(MarimorphosisRecipe::getSuccessFunction),
 				Codec.INT.optionalFieldOf("biome_bonus", 0).forGetter(MarimorphosisRecipe::getWeightBonus),
 				TagKey.codec(Registries.BIOME).fieldOf("biome_bonus_tag").forGetter(MarimorphosisRecipe::getBiomes)
@@ -74,7 +83,7 @@ public class MarimorphosisRecipe extends OrechidRecipe {
 				BIOME_TAG_STREAM_CODEC, MarimorphosisRecipe::getBiomes,
 				ByteBufCodecs.VAR_INT, MarimorphosisRecipe::getWeightBonus,
 				(base, biomes, weightBonus) -> new MarimorphosisRecipe(base.getInput(), base.getOutput(),
-						base.getWeight(), base.getSuccessFunction(), weightBonus, biomes));
+						base.getWeight(), base.getPreUpdateFunction(), base.getSuccessFunction(), weightBonus, biomes));
 
 		@Override
 		public MapCodec<MarimorphosisRecipe> codec() {

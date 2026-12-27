@@ -1,9 +1,11 @@
 {
   "type": "botania:runic_altar",
-  "ingredients": [
+  "catalysts": [
     {
       "item": "botania:rune_mana"
-    },
+    }
+  ],
+  "ingredients": [
     {
       "item": "minecraft:ink_sac"
     },

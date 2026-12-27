@@ -32,6 +32,7 @@ import velrondevs.botania.common.block.red_string.RedStringBlock;
 import velrondevs.botania.common.helper.ColorHelper;
 import velrondevs.botania.common.lib.LibBlockNames;
 import velrondevs.botania.common.lib.LibMisc;
+import velrondevs.botania.datagen.util.StoneFittings;
 import velrondevs.botania.mixin.BlockModelGeneratorsAccessor;
 import velrondevs.botania.mixin.TextureSlotAccessor;
 import velrondevs.botania.module.BotaniaModules;
@@ -797,6 +798,15 @@ public class BlockstateProvider implements DataProvider {
 			}
 		});
 
+		// The corporea wall has no base block named "corporea", so the generic wall handling below cannot find its texture
+		wallBlock(remainingBlocks, corporeaWall, getBlockTexture(corporeaBlock));
+
+		for (StoneFittings.Entry fitting : StoneFittings.ALL) {
+			ResourceLocation texture = getBlockTexture(fitting.base());
+			stoneButtonBlock(remainingBlocks, fitting.button(), texture);
+			stonePressurePlateBlock(remainingBlocks, fitting.pressurePlate(), texture);
+		}
+
 		takeAll(remainingBlocks, b -> b instanceof WallBlock).forEach(wallBlock -> {
 			String name = BuiltInRegistries.BLOCK.getKey(wallBlock).getPath();
 			String baseName = name.substring(0, name.length() - LibBlockNames.WALL_SUFFIX.length());
@@ -808,6 +818,53 @@ public class BlockstateProvider implements DataProvider {
 		takeAll(remainingBlocks, b -> b instanceof TrapDoorBlock || b instanceof ButtonBlock || b instanceof PressurePlateBlock || b instanceof DoorBlock || b instanceof SignBlock || b instanceof WallSignBlock || b instanceof CeilingHangingSignBlock || b instanceof WallHangingSignBlock);
 
 		remainingBlocks.forEach(this::cubeAllNoRemove);
+	}
+
+	protected void stoneButtonBlock(Set<Block> blocks, Block button, ResourceLocation texture) {
+		TextureMapping mapping = new TextureMapping().put(TextureSlot.TEXTURE, texture);
+		ResourceLocation unpressedModel = ModelTemplates.BUTTON.create(button, mapping, this.modelOutput);
+		ResourceLocation pressedModel = ModelTemplates.BUTTON_PRESSED.create(button, mapping, this.modelOutput);
+		// Used by the item model, which delegates to <id>_inventory
+		ModelTemplates.BUTTON_INVENTORY.create(button, mapping, this.modelOutput);
+
+		Variant floor = Variant.variant();
+		Variant wall = Variant.variant().with(VariantProperties.X_ROT, VariantProperties.Rotation.R90).with(VariantProperties.UV_LOCK, true);
+		Variant ceiling = Variant.variant().with(VariantProperties.X_ROT, VariantProperties.Rotation.R180);
+		this.blockstates.add(MultiVariantGenerator.multiVariant(button)
+				.with(PropertyDispatch.property(BlockStateProperties.POWERED)
+						.select(false, Variant.variant().with(VariantProperties.MODEL, unpressedModel))
+						.select(true, Variant.variant().with(VariantProperties.MODEL, pressedModel)))
+				.with(PropertyDispatch.properties(BlockStateProperties.ATTACH_FACE, BlockStateProperties.HORIZONTAL_FACING)
+						.select(AttachFace.FLOOR, Direction.EAST, Variant.variant().with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90))
+						.select(AttachFace.FLOOR, Direction.WEST, Variant.variant().with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270))
+						.select(AttachFace.FLOOR, Direction.SOUTH, Variant.variant().with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180))
+						.select(AttachFace.FLOOR, Direction.NORTH, floor)
+						.select(AttachFace.WALL, Direction.EAST, Variant.variant().with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90)
+								.with(VariantProperties.X_ROT, VariantProperties.Rotation.R90).with(VariantProperties.UV_LOCK, true))
+						.select(AttachFace.WALL, Direction.WEST, Variant.variant().with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270)
+								.with(VariantProperties.X_ROT, VariantProperties.Rotation.R90).with(VariantProperties.UV_LOCK, true))
+						.select(AttachFace.WALL, Direction.SOUTH, Variant.variant().with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180)
+								.with(VariantProperties.X_ROT, VariantProperties.Rotation.R90).with(VariantProperties.UV_LOCK, true))
+						.select(AttachFace.WALL, Direction.NORTH, wall)
+						.select(AttachFace.CEILING, Direction.EAST, Variant.variant().with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270)
+								.with(VariantProperties.X_ROT, VariantProperties.Rotation.R180))
+						.select(AttachFace.CEILING, Direction.WEST, Variant.variant().with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90)
+								.with(VariantProperties.X_ROT, VariantProperties.Rotation.R180))
+						.select(AttachFace.CEILING, Direction.SOUTH, ceiling)
+						.select(AttachFace.CEILING, Direction.NORTH, Variant.variant().with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180)
+								.with(VariantProperties.X_ROT, VariantProperties.Rotation.R180))));
+		blocks.remove(button);
+	}
+
+	protected void stonePressurePlateBlock(Set<Block> blocks, Block plate, ResourceLocation texture) {
+		TextureMapping mapping = new TextureMapping().put(TextureSlot.TEXTURE, texture);
+		ResourceLocation upModel = ModelTemplates.PRESSURE_PLATE_UP.create(plate, mapping, this.modelOutput);
+		ResourceLocation downModel = ModelTemplates.PRESSURE_PLATE_DOWN.create(plate, mapping, this.modelOutput);
+		this.blockstates.add(MultiVariantGenerator.multiVariant(plate)
+				.with(PropertyDispatch.property(BlockStateProperties.POWERED)
+						.select(false, Variant.variant().with(VariantProperties.MODEL, upModel))
+						.select(true, Variant.variant().with(VariantProperties.MODEL, downModel))));
+		blocks.remove(plate);
 	}
 
 	protected void particleOnly(Set<Block> blocks, Block b, ResourceLocation particle) {

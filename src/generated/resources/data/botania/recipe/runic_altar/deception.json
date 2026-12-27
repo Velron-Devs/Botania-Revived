@@ -1,12 +1,14 @@
 {
   "type": "botania:runic_altar",
-  "ingredients": [
+  "catalysts": [
     {
       "item": "botania:rune_spring"
     },
     {
       "item": "botania:rune_water"
-    },
+    }
+  ],
+  "ingredients": [
     {
       "item": "botania:pixie_dust"
     },

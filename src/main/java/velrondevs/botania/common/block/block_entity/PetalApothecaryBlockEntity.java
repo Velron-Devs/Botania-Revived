@@ -140,11 +140,29 @@ public class PetalApothecaryBlockEntity extends SimpleInventoryBlockEntity imple
 				ItemStack output = recipe.assemble(new ContainerRecipeInput(getItemHandler()), getLevel().registryAccess());
 				Entity thrower = item.getOwner();
 
+				// consumed ingredients (and the reagent) leave their crafting remainder, e.g. buckets or bottles
+				List<ItemStack> remainders = new ArrayList<>();
+				for (ItemStack remaining : recipe.getRemainingItems(new ContainerRecipeInput(getItemHandler()))) {
+					if (!remaining.isEmpty()) {
+						remainders.add(remaining.copy());
+					}
+				}
+				ItemStack reagentStack = item.getItem();
+				if (!reagentStack.isEmpty() && reagentStack.hasCraftingRemainingItem()) {
+					remainders.add(reagentStack.getCraftingRemainingItem());
+				}
+
 				for (int i = 0; i < inventorySize(); i++) {
 					getItemHandler().setItem(i, ItemStack.EMPTY);
 				}
 
 				EntityHelper.shrinkItem(item);
+
+				for (ItemStack remaining : remainders) {
+					ItemEntity remainder = new ItemEntity(level, worldPosition.getX() + 0.5, worldPosition.getY() + 1.5, worldPosition.getZ() + 0.5, remaining);
+					XplatAbstractions.INSTANCE.itemFlagsComponent(remainder).apothecarySpawned = true;
+					level.addFreshEntity(remainder);
+				}
 
 				ItemEntity outputItem = new ItemEntity(level, worldPosition.getX() + 0.5, worldPosition.getY() + 1.5, worldPosition.getZ() + 0.5, output);
 				XplatAbstractions.INSTANCE.itemFlagsComponent(outputItem).apothecarySpawned = true;

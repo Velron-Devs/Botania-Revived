@@ -1,13 +1,21 @@
 {
-  "type": "minecraft:crafting_shapeless",
+  "type": "minecraft:crafting_shaped",
   "category": "redstone",
-  "ingredients": [
-    {
-      "item": "minecraft:redstone_block"
+  "key": {
+    "C": {
+      "item": "botania:corporea_block"
     },
-    {
-      "item": "botania:corporea_spark"
+    "E": {
+      "tag": "botania:ender_essence_or_air"
+    },
+    "R": {
+      "item": "minecraft:redstone"
     }
+  },
+  "pattern": [
+    "CCC",
+    "RER",
+    "CCC"
   ],
   "result": {
     "count": 1,

@@ -39,6 +39,16 @@ public interface OrechidRecipe extends Recipe<RecipeInput> {
 		return getWeight();
 	}
 
+	/**
+	 * Function executed (at the converted block position) right before the block is replaced.
+	 */
+	default Optional<CacheableFunction> getPreUpdateFunction() {
+		return Optional.empty();
+	}
+
+	/**
+	 * Function executed (at the converted block position) after the block was replaced.
+	 */
 	Optional<CacheableFunction> getSuccessFunction();
 
 	@Override

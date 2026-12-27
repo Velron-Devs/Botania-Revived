@@ -1,17 +1,19 @@
 {
   "type": "botania:runic_altar",
+  "catalysts": [
+    {
+      "item": "botania:rune_autumn"
+    },
+    {
+      "item": "botania:rune_air"
+    }
+  ],
   "ingredients": [
     {
       "tag": "botania:mana_diamond_gems"
     },
     {
       "tag": "botania:mana_diamond_gems"
-    },
-    {
-      "item": "botania:rune_autumn"
-    },
-    {
-      "item": "botania:rune_air"
     },
     {
       "item": "botania:quartz_mana"

@@ -28,6 +28,7 @@ import velrondevs.botania.common.helper.ColorHelper;
 import velrondevs.botania.common.lib.BotaniaTags;
 import velrondevs.botania.common.lib.LibBlockNames;
 import velrondevs.botania.common.lib.LibMisc;
+import velrondevs.botania.datagen.util.StoneFittings;
 import velrondevs.botania.module.BotaniaModules;
 import velrondevs.botania.registry.BotaniaBlocks;
 import velrondevs.botania.xplat.XplatAbstractions;
@@ -79,6 +80,8 @@ public class BlockTagProvider extends IntrinsicHolderTagsProvider<Block> {
 		tag(BlockTags.WOODEN_TRAPDOORS).add(BotaniaBlocks.livingwoodTrapdoor, BotaniaBlocks.dreamwoodTrapdoor, BotaniaBlocks.shimmerwoodTrapdoor);
 		tag(BlockTags.WOODEN_BUTTONS).add(BotaniaBlocks.livingwoodButton, BotaniaBlocks.dreamwoodButton, BotaniaBlocks.shimmerwoodButton);
 		tag(BlockTags.WOODEN_PRESSURE_PLATES).add(BotaniaBlocks.livingwoodPressurePlate, BotaniaBlocks.dreamwoodPressurePlate, BotaniaBlocks.shimmerwoodPressurePlate);
+		tag(BlockTags.STONE_BUTTONS).add(StoneFittings.ALL.stream().map(StoneFittings.Entry::button).toArray(Block[]::new));
+		tag(BlockTags.STONE_PRESSURE_PLATES).add(StoneFittings.ALL.stream().map(StoneFittings.Entry::pressurePlate).toArray(Block[]::new));
 		tag(BlockTags.DRAGON_IMMUNE).add(BotaniaBlocks.infrangiblePlatform);
 		tag(BlockTags.WITHER_IMMUNE).add(BotaniaBlocks.infrangiblePlatform);
 
@@ -205,7 +208,7 @@ public class BlockTagProvider extends IntrinsicHolderTagsProvider<Block> {
 		tag(BotaniaTags.Blocks.CORPOREA_SPARK_OVERRIDE).add(
 				BotaniaBlocks.corporeaBlock, BotaniaBlocks.corporeaBrick, BotaniaBlocks.corporeaBrickSlab, BotaniaBlocks.corporeaBrickStairs,
 				BotaniaBlocks.corporeaBrickWall, BotaniaBlocks.corporeaCrystalCube, BotaniaBlocks.corporeaFunnel, BotaniaBlocks.corporeaIndex,
-				BotaniaBlocks.corporeaInterceptor, BotaniaBlocks.corporeaSlab, BotaniaBlocks.corporeaStairs);
+				BotaniaBlocks.corporeaInterceptor, BotaniaBlocks.corporeaSlab, BotaniaBlocks.corporeaStairs, BotaniaBlocks.corporeaWall);
 
 		tag(BlockTags.SAND);
 		tag(BotaniaTags.Blocks.TERRAFORMABLE)

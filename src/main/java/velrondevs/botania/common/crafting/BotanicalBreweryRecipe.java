@@ -78,6 +78,16 @@ public class BotanicalBreweryRecipe implements velrondevs.botania.api.recipe.Bot
 		return inputs;
 	}
 
+	/**
+	 * Consumed ingredients leave their crafting remainder (buckets, bottles, ...). The brew container itself is
+	 * turned into the output instead of leaving a remainder.
+	 */
+	@NotNull
+	@Override
+	public NonNullList<ItemStack> getRemainingItems(@NotNull RecipeInput inv) {
+		return RecipeUtils.getRemainingItemsSub(inv, stack -> stack.getItem() instanceof BrewContainer ? ItemStack.EMPTY : null);
+	}
+
 	@NotNull
 	@Override
 	public ItemStack getToastSymbol() {

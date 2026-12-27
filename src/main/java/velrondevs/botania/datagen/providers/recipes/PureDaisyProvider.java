@@ -59,6 +59,16 @@ public class PureDaisyProvider extends BotaniaRecipeProvider {
 	}
 
 	protected static void pureDaisy(RecipeOutput consumer, ResourceLocation id, StateIngredient input, BlockState state, int time, @Nullable ResourceLocation function) {
-		consumer.accept(id, new PureDaisyRecipe(input, state, time, Optional.ofNullable(function).map(CacheableFunction::new)), null);
+		pureDaisy(consumer, id, input, state, time, null, function);
+	}
+
+	/**
+	 * Pure Daisy recipe with an optional pre-update function (run before the block is replaced)
+	 * and an optional success function (run after the block was replaced).
+	 */
+	protected static void pureDaisy(RecipeOutput consumer, ResourceLocation id, StateIngredient input, BlockState state, int time, @Nullable ResourceLocation preUpdateFunction, @Nullable ResourceLocation function) {
+		consumer.accept(id, new PureDaisyRecipe(input, state, time,
+				Optional.ofNullable(preUpdateFunction).map(CacheableFunction::new),
+				Optional.ofNullable(function).map(CacheableFunction::new)), null);
 	}
 }

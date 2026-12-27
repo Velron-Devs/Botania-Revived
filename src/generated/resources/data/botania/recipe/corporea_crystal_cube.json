@@ -3,19 +3,19 @@
   "category": "redstone",
   "key": {
     "C": {
-      "item": "botania:corporea_spark"
+      "item": "botania:corporea_block"
+    },
+    "E": {
+      "tag": "botania:elementium_ingots"
     },
     "G": {
       "item": "botania:elf_glass"
-    },
-    "W": {
-      "tag": "botania:dreamwood_logs"
     }
   },
   "pattern": [
-    "C",
-    "G",
-    "W"
+    " G ",
+    "GCG",
+    " E "
   ],
   "result": {
     "count": 1,

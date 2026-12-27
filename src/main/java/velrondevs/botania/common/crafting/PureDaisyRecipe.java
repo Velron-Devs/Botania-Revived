@@ -30,13 +30,19 @@ public class PureDaisyRecipe implements velrondevs.botania.api.recipe.PureDaisyR
 	protected final StateIngredient input;
 	protected final BlockState outputState;
 	private final int time;
+	private final Optional<CacheableFunction> preUpdateFunction;
 	private final Optional<CacheableFunction> function;
 
 	public PureDaisyRecipe(StateIngredient input, BlockState state, int time, Optional<CacheableFunction> function) {
+		this(input, state, time, Optional.empty(), function);
+	}
+
+	public PureDaisyRecipe(StateIngredient input, BlockState state, int time, Optional<CacheableFunction> preUpdateFunction, Optional<CacheableFunction> function) {
 		Preconditions.checkArgument(time >= 0, "Time must be nonnegative");
 		this.input = input;
 		this.outputState = state;
 		this.time = time;
+		this.preUpdateFunction = preUpdateFunction;
 		this.function = function;
 	}
 
@@ -48,20 +54,28 @@ public class PureDaisyRecipe implements velrondevs.botania.api.recipe.PureDaisyR
 	@Override
 	public boolean set(Level world, BlockPos pos, SpecialFlowerBlockEntity pureDaisy) {
 		if (!world.isClientSide) {
+			var serverLevel = (ServerLevel) world;
+			runFunction(serverLevel, pos, this.preUpdateFunction);
 			boolean success = world.setBlockAndUpdate(pos, outputState);
 			if (success) {
-				var serverLevel = (ServerLevel) world;
-				var server = serverLevel.getServer();
-				this.function.flatMap(f -> f.get(server.getFunctions())).ifPresent(command -> {
-					var context = server.getFunctions().getGameLoopSender()
-							.withLevel(serverLevel)
-							.withPosition(Vec3.atBottomCenterOf(pos));
-					server.getFunctions().execute(command, context);
-				});
+				runFunction(serverLevel, pos, this.function);
 			}
 			return success;
 		}
 		return true;
+	}
+
+	/**
+	 * Executes the given function (if present and loaded) at the bottom center of the given position.
+	 */
+	protected static void runFunction(ServerLevel serverLevel, BlockPos pos, Optional<CacheableFunction> function) {
+		var server = serverLevel.getServer();
+		function.flatMap(f -> f.get(server.getFunctions())).ifPresent(command -> {
+			var context = server.getFunctions().getGameLoopSender()
+					.withLevel(serverLevel)
+					.withPosition(Vec3.atBottomCenterOf(pos));
+			server.getFunctions().execute(command, context);
+		});
 	}
 
 	@Override
@@ -72,6 +86,11 @@ public class PureDaisyRecipe implements velrondevs.botania.api.recipe.PureDaisyR
 	@Override
 	public BlockState getOutputState() {
 		return outputState;
+	}
+
+	@Override
+	public Optional<CacheableFunction> getPreUpdateFunction() {
+		return this.preUpdateFunction;
 	}
 
 	@Override
@@ -94,13 +113,14 @@ public class PureDaisyRecipe implements velrondevs.botania.api.recipe.PureDaisyR
 				StateIngredientHelper.CODEC.fieldOf("input").forGetter(PureDaisyRecipe::getInput),
 				StateIngredientHelper.BLOCK_STATE_CODEC.fieldOf("output").forGetter(PureDaisyRecipe::getOutputState),
 				Codec.INT.optionalFieldOf("time", DEFAULT_TIME).forGetter(PureDaisyRecipe::getTime),
+				CacheableFunction.CODEC.optionalFieldOf("pre_update_function").forGetter(PureDaisyRecipe::getPreUpdateFunction),
 				CacheableFunction.CODEC.optionalFieldOf("success_function").forGetter(PureDaisyRecipe::getSuccessFunction)
 		).apply(instance, PureDaisyRecipe::new));
 		public static final StreamCodec<RegistryFriendlyByteBuf, PureDaisyRecipe> STREAM_CODEC = StreamCodec.composite(
 				StateIngredientHelper.STREAM_CODEC, PureDaisyRecipe::getInput,
 				ByteBufCodecs.idMapper(Block.BLOCK_STATE_REGISTRY), PureDaisyRecipe::getOutputState,
 				ByteBufCodecs.VAR_INT, PureDaisyRecipe::getTime,
-				(input, output, time) -> new PureDaisyRecipe(input, output, time, Optional.empty()));
+				(input, output, time) -> new PureDaisyRecipe(input, output, time, Optional.empty(), Optional.empty()));
 
 		@Override
 		public MapCodec<PureDaisyRecipe> codec() {

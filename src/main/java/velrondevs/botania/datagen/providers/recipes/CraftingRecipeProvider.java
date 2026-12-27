@@ -1817,11 +1817,15 @@ public class CraftingRecipeProvider extends BotaniaRecipeProvider {
 		registerRedStringBlock(consumer, BotaniaBlocks.redStringComparator, Ingredient.of(Items.COMPARATOR), conditionsFromItem(Items.COMPARATOR));
 		registerRedStringBlock(consumer, BotaniaBlocks.redStringRelay, Ingredient.of(BotaniaBlocks.manaSpreader), conditionsFromItem(BotaniaBlocks.manaSpreader));
 		registerRedStringBlock(consumer, BotaniaBlocks.redStringInterceptor, Ingredient.of(Items.STONE_BUTTON), conditionsFromItem(Items.STONE_BUTTON));
+		// Upstream: any ender essence (diluted or pure) works; our fork also keeps ender air via the or-air tag
+		Ingredient anyEnderEssence = Ingredient.fromValues(java.util.stream.Stream.of(
+				new Ingredient.TagValue(BotaniaTags.Items.ENDER_ESSENCES),
+				new Ingredient.TagValue(BotaniaTags.Items.ENDER_ESSENCE_OR_AIR)));
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, BotaniaItems.corporeaSpark, 4)
 				.requires(BotaniaItems.spark)
 				.requires(BotaniaItems.pixieDust)
-				.requires(BotaniaTags.Items.ENDER_ESSENCE_OR_AIR)
-				.unlockedBy("has_item", conditionsFromTag(BotaniaTags.Items.ENDER_ESSENCE_OR_AIR))
+				.requires(anyEnderEssence)
+				.unlockedBy("has_item", conditionsFromTag(BotaniaTags.Items.ENDER_ESSENCES))
 				.unlockedBy("has_alt_item", conditionsFromItem(BotaniaItems.pixieDust))
 				.save(consumer);
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, BotaniaItems.corporeaSparkMaster)
@@ -1831,32 +1835,40 @@ public class CraftingRecipeProvider extends BotaniaRecipeProvider {
 				.save(consumer);
 		ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, BotaniaBlocks.corporeaIndex)
 				.define('A', BotaniaTags.Items.ENDER_ESSENCE_OR_AIR)
-				.define('S', BotaniaItems.corporeaSpark)
+				.define('C', BotaniaBlocks.corporeaBlock)
 				.define('D', BotaniaTags.Items.GEMS_DRAGONSTONE)
 				.define('O', Items.OBSIDIAN)
 				.pattern("AOA")
-				.pattern("OSO")
+				.pattern("OCO")
 				.pattern("DOD")
-				.unlockedBy("has_item", conditionsFromItem(BotaniaItems.corporeaSpark))
+				.unlockedBy("has_item", conditionsFromItem(BotaniaBlocks.corporeaBlock))
 				.save(consumer);
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, BotaniaBlocks.corporeaFunnel)
-				.requires(Items.DROPPER)
-				.requires(BotaniaItems.corporeaSpark)
-				.unlockedBy("has_item", conditionsFromItem(BotaniaItems.corporeaSpark))
+		ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, BotaniaBlocks.corporeaFunnel)
+				.define('C', BotaniaBlocks.corporeaBlock)
+				.define('E', anyEnderEssence)
+				.define('R', Items.REDSTONE)
+				.pattern("CCC")
+				.pattern("CEC")
+				.pattern("CRC")
+				.unlockedBy("has_item", conditionsFromItem(BotaniaBlocks.corporeaBlock))
 				.save(consumer);
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, BotaniaBlocks.corporeaInterceptor)
-				.requires(Items.REDSTONE_BLOCK)
-				.requires(BotaniaItems.corporeaSpark)
-				.unlockedBy("has_item", conditionsFromItem(BotaniaItems.corporeaSpark))
+		ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, BotaniaBlocks.corporeaInterceptor)
+				.define('C', BotaniaBlocks.corporeaBlock)
+				.define('E', BotaniaTags.Items.ENDER_ESSENCE_OR_AIR)
+				.define('R', Items.REDSTONE)
+				.pattern("CCC")
+				.pattern("RER")
+				.pattern("CCC")
+				.unlockedBy("has_item", conditionsFromItem(BotaniaBlocks.corporeaBlock))
 				.save(consumer);
 		ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, BotaniaBlocks.corporeaCrystalCube)
-				.define('C', BotaniaItems.corporeaSpark)
+				.define('C', BotaniaBlocks.corporeaBlock)
 				.define('G', BotaniaBlocks.elfGlass)
-				.define('W', BotaniaTags.Items.DREAMWOOD_LOGS)
-				.pattern("C")
-				.pattern("G")
-				.pattern("W")
-				.unlockedBy("has_item", conditionsFromItem(BotaniaItems.corporeaSpark))
+				.define('E', BotaniaTags.Items.INGOTS_ELEMENTIUM)
+				.pattern(" G ")
+				.pattern("GCG")
+				.pattern(" E ")
+				.unlockedBy("has_item", conditionsFromItem(BotaniaBlocks.corporeaBlock))
 				.save(consumer);
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, BotaniaBlocks.corporeaBlock, 8)
 				.requires(BotaniaBlocks.livingrockPolished)

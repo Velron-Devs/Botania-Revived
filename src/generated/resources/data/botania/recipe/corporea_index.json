@@ -5,19 +5,19 @@
     "A": {
       "tag": "botania:ender_essence_or_air"
     },
+    "C": {
+      "item": "botania:corporea_block"
+    },
     "D": {
       "tag": "botania:dragonstone_gems"
     },
     "O": {
       "item": "minecraft:obsidian"
-    },
-    "S": {
-      "item": "botania:corporea_spark"
     }
   },
   "pattern": [
     "AOA",
-    "OSO",
+    "OCO",
     "DOD"
   ],
   "result": {
