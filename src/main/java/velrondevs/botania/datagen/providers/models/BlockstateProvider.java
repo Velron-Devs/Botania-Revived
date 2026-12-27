@@ -225,13 +225,6 @@ public class BlockstateProvider implements DataProvider {
 				.toArray(Variant[]::new)));
 		remainingBlocks.remove(elfGlass);
 
-		singleVariantBlockState(enchantedSoil, ModelTemplates.CUBE_BOTTOM_TOP.create(
-				enchantedSoil,
-				TextureMapping.cubeBottomTop(enchantedSoil).put(TextureSlot.BOTTOM, getBlockTexture(Blocks.DIRT)),
-				this.modelOutput
-		));
-		remainingBlocks.remove(enchantedSoil);
-
 		var pumpkinModel = ModelTemplates.CUBE_ORIENTABLE.create(felPumpkin, new TextureMapping()
 				.put(TextureSlot.SIDE, getBlockTexture(Blocks.PUMPKIN, "_side"))
 				.put(TextureSlot.FRONT, getBlockTexture(felPumpkin))
@@ -560,7 +553,18 @@ public class BlockstateProvider implements DataProvider {
 					.put(TextureSlot.TOP, getBlockTexture(b, "_top")),
 					this.modelOutput
 			);
-			this.blockstates.add(MultiVariantGenerator.multiVariant(b, BlockModelGeneratorsAccessor.createRotatedVariants(model)));
+			// snowy variant reuses the vanilla snowy grass textures
+			var snowyModel = ModelTemplates.CUBE_BOTTOM_TOP.create(getModelLocation(b, "_snow"), new TextureMapping()
+					.put(TextureSlot.SIDE, getBlockTexture(Blocks.GRASS_BLOCK, "_snow"))
+					.put(TextureSlot.BOTTOM, getBlockTexture(Blocks.DIRT))
+					.put(TextureSlot.TOP, getBlockTexture(Blocks.SNOW)),
+					this.modelOutput
+			);
+			this.blockstates.add(MultiVariantGenerator.multiVariant(b).with(
+					PropertyDispatch.property(BlockStateProperties.SNOWY)
+							.select(false, Arrays.asList(BlockModelGeneratorsAccessor.createRotatedVariants(model)))
+							.select(true, Variant.variant().with(VariantProperties.MODEL, snowyModel))
+			));
 		});
 
 		takeAll(remainingBlocks, b -> b instanceof RedStringBlock).forEach(this::redStringBlock);

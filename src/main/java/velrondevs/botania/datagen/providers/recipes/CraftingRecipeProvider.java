@@ -66,6 +66,32 @@ public class CraftingRecipeProvider extends BotaniaRecipeProvider {
 		specialRecipe(consumer, ManaBlasterRemoveLensRecipe::new, CraftingBookCategory.EQUIPMENT);
 		specialRecipe(consumer, MergeVialRecipe::new, CraftingBookCategory.MISC);
 		specialRecipe(consumer, PhantomInkRecipe::new, CraftingBookCategory.EQUIPMENT);
+		specialRecipe(consumer, ManaPoolDyeRecipe::new, CraftingBookCategory.BUILDING);
+		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, BotaniaItems.bannerPatternBotania)
+				.requires(Items.PAPER)
+				.requires(BotaniaBlocks.tinyPotato)
+				.requires(BotaniaTags.Items.INGOTS_TERRASTEEL)
+				.unlockedBy("has_item", conditionsFromItem(BotaniaBlocks.tinyPotato))
+				.save(consumer);
+		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, BotaniaItems.bannerPatternMaterials)
+				.requires(Items.PAPER)
+				.requires(ItemTags.FISHES)
+				.requires(BotaniaTags.Items.MYSTICAL_FLOWERS)
+				.requires(ItemTags.SAPLINGS)
+				.unlockedBy("has_item", conditionsFromTag(BotaniaTags.Items.MYSTICAL_FLOWERS))
+				.save(consumer);
+		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, BotaniaItems.bannerPatternSparkAugments)
+				.requires(Items.PAPER)
+				.requires(Ingredient.of(BotaniaItems.sparkUpgradeDispersive, BotaniaItems.sparkUpgradeDominant,
+						BotaniaItems.sparkUpgradeRecessive, BotaniaItems.sparkUpgradeIsolated))
+				.unlockedBy("has_item", conditionsFromItem(BotaniaItems.sparkUpgradeDispersive))
+				.save(consumer);
+		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, BotaniaItems.bannerPatternTools)
+				.requires(Items.PAPER)
+				.requires(Ingredient.of(BotaniaItems.manasteelPick, BotaniaItems.manasteelAxe, BotaniaItems.manasteelShovel,
+						BotaniaItems.manasteelHoe, BotaniaItems.manasteelSword))
+				.unlockedBy("has_item", conditionsFromItem(BotaniaItems.manasteelPick))
+				.save(consumer);
 		specialRecipe(consumer, SpellbindingClothRecipe::new, CraftingBookCategory.EQUIPMENT);
 		specialRecipe(consumer, SplitLensRecipe::new, CraftingBookCategory.REDSTONE);
 		specialRecipe(consumer, TerraShattererTippingRecipe::new, CraftingBookCategory.EQUIPMENT);

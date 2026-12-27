@@ -2,7 +2,10 @@ package velrondevs.botania.common.block.mana;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.cauldron.CauldronInteraction;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
+import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.Entity;
@@ -11,10 +14,12 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.BlockItemStateProperties;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.LayeredCauldronBlock;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
@@ -83,6 +88,71 @@ public class ManaPoolBlock extends BotaniaWaterloggedBlock implements EntityBloc
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
 		super.createBlockStateDefinition(builder);
 		builder.add(OPTIONAL_DYE_COLOR);
+	}
+
+	/**
+	 * Dyed mana pool items keep their color in the vanilla {@code minecraft:block_state} item component, which is
+	 * applied to the placed block.
+	 *
+	 * @return the dye color stored on a mana pool item, if any
+	 */
+	public static Optional<DyeColor> getItemColor(ItemStack stack) {
+		BlockItemStateProperties props = stack.get(DataComponents.BLOCK_STATE);
+		if (props == null) {
+			return Optional.empty();
+		}
+		OptionalDyeColor color = props.get(OPTIONAL_DYE_COLOR);
+		return color == null ? Optional.empty() : color.toDyeColor();
+	}
+
+	/**
+	 * Sets (or with an empty optional, clears) the dye color stored on a mana pool item stack.
+	 */
+	public static void setItemColor(ItemStack stack, Optional<DyeColor> color) {
+		BlockItemStateProperties props = stack.getOrDefault(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY);
+		if (color.isPresent()) {
+			stack.set(DataComponents.BLOCK_STATE, props.with(OPTIONAL_DYE_COLOR, OptionalDyeColor.fromDyeColor(color.get())));
+		} else if (props.get(OPTIONAL_DYE_COLOR) != null) {
+			// there is no way to remove a single property from the component, so rebuild it without the color
+			BlockItemStateProperties cleaned = BlockItemStateProperties.EMPTY;
+			for (var entry : props.properties().entrySet()) {
+				if (!entry.getKey().equals(OPTIONAL_DYE_COLOR.getName())) {
+					cleaned = withRaw(cleaned, entry.getKey(), entry.getValue());
+				}
+			}
+			if (cleaned.isEmpty()) {
+				stack.remove(DataComponents.BLOCK_STATE);
+			} else {
+				stack.set(DataComponents.BLOCK_STATE, cleaned);
+			}
+		}
+	}
+
+	private static BlockItemStateProperties withRaw(BlockItemStateProperties props, String name, String value) {
+		java.util.Map<String, String> map = new java.util.HashMap<>(props.properties());
+		map.put(name, value);
+		return new BlockItemStateProperties(map);
+	}
+
+	/**
+	 * Washing a dyed mana pool item in a water cauldron removes the dye (costs one level of water).
+	 */
+	public static void registerCauldronWash(Block... pools) {
+		for (Block pool : pools) {
+			CauldronInteraction.WATER.map().put(pool.asItem(), (state, level, pos, player, hand, stack) -> {
+				if (getItemColor(stack).isEmpty()) {
+					return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+				}
+				if (!level.isClientSide) {
+					ItemStack washed = stack.copyWithCount(1);
+					setItemColor(washed, Optional.empty());
+					player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, washed, false));
+					player.awardStat(Stats.CLEAN_SHULKER_BOX);
+					LayeredCauldronBlock.lowerFillLevel(state, level, pos);
+				}
+				return ItemInteractionResult.sidedSuccess(level.isClientSide);
+			});
+		}
 	}
 
 	@Override

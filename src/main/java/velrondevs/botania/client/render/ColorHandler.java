@@ -120,7 +120,18 @@ public final class ColorHandler {
 				BotaniaBlocks.petalBlockYellow, BotaniaBlocks.petalBlockLime, BotaniaBlocks.petalBlockPink, BotaniaBlocks.petalBlockGray,
 				BotaniaBlocks.petalBlockSilver, BotaniaBlocks.petalBlockCyan, BotaniaBlocks.petalBlockPurple, BotaniaBlocks.petalBlockBlue,
 				BotaniaBlocks.petalBlockBrown, BotaniaBlocks.petalBlockGreen, BotaniaBlocks.petalBlockRed, BotaniaBlocks.petalBlockBlack,
-				BotaniaBlocks.manaPool, BotaniaBlocks.creativePool, BotaniaBlocks.dilutedPool, BotaniaBlocks.fabulousPool, BotaniaBlocks.gaiaSpreader);
+				BotaniaBlocks.gaiaSpreader);
+
+		// mana pools: same base color as before, multiplied by the dye color stored on the item (if any)
+		items.register((s, t) -> {
+			if (t != 0) {
+				return -1;
+			}
+			int base = Minecraft.getInstance().getBlockColors().getColor(((BlockItem) s.getItem()).getBlock().defaultBlockState(), null, null, t);
+			return ManaPoolBlock.getItemColor(s).map(MysticalPetalItem::getPetalLikeColor)
+					.map(dyed -> base == -1 ? dyed : velrondevs.botania.common.helper.MathHelper.multiplyColor(base, dyed))
+					.orElse(base);
+		}, BotaniaBlocks.manaPool, BotaniaBlocks.creativePool, BotaniaBlocks.dilutedPool, BotaniaBlocks.fabulousPool);
 
 		items.register((s, t) -> {
 			if (t == 1) {

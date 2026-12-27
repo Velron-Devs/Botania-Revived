@@ -784,7 +784,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 		add("block.botania.gaia_pylon", "Gaia Pylon");
 		add("block.botania.terra_plate", "Terrestrial Agglomeration Plate");
 		add("block.botania.enchanter", "Mana Enchanter");
-		add("block.botania.enchanted_soil", "Enchanted Soil");
 		add("block.botania.brewery", "Botanical Brewery");
 		add("item.botania.vial", "Managlass Vial");
 		add("item.botania.flask", "Alfglass Flask");
@@ -944,7 +943,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 		add("item.botania.scorched_seeds", "Scorched Pasture Seeds");
 		add("item.botania.infused_seeds", "Infused Pasture Seeds");
 		add("item.botania.mutated_seeds", "Mutated Pasture Seeds");
-		add("item.botania.overgrowth_seed", "Overgrowth Seed");
 		add("block.botania.dry_grass", "Dry Grass");
 		add("block.botania.golden_grass", "Golden Grass");
 		add("block.botania.vivid_grass", "Vivid Grass");
@@ -3301,10 +3299,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 		add("botania.page.manaGear7", "The $(item)Manasteel Chestplate$(0)");
 		add("botania.page.manaGear8", "The $(item)Manasteel Leggings$(0)");
 		add("botania.page.manaGear9", "The $(item)Manasteel Boots$(0)");
-		add("botania.entry.overgrowthSeed", "Overgrowth Seed");
-		add("botania.tagline.overgrowthSeed", "An elusive object that powers up flowers");
-		add("botania.page.overgrowthSeed0", "An $(item)Overgrowth Seed$(0) is an elusive item that, when planted on $(item)Grass$(0), spells it into $(item)Enchanted Soil$(0). Flowers that are planted on this $(item)Enchanted Soil$(0) will function at twice their normal speed.");
-		add("botania.page.overgrowthSeed1", "Unfortunately, no method of actually creating these elusive seeds is known. They have, however, allegedly been spotted by historians in ancient structures and temples. Perhaps...?");
 		add("botania.entry.terrasteelArmor", "Terrasteel Armor");
 		add("botania.tagline.terrasteelArmor", "Netherite-tier armor with Manasteel properties");
 		add("botania.page.terrasteelArmor0", "Armor made out of $(l:basics/terrasteel)$(item)Terrasteel$(0)$(/l), much like its $(item)Manasteel$(0)-based counterpart, can use $(thing)Mana$(0) from the inventory to heal damage.$(p)However, its properties are comparable more to $(item)Netherite$(0) armor than to $(item)Iron$(0).");
@@ -4920,6 +4914,14 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 		add("botaniamisc.clickToAddWarp", "Right-click to bind to this position");
 		add("botaniamisc.clickToRemoveWarp", "Sneak-punch to remove");
 		add("botaniamisc.unboundWarp", "Unbound Warp Point");
+		add("item.botania.botania_banner_pattern", "Banner Pattern");
+		add("item.botania.botania_banner_pattern.desc", "Botania");
+		add("item.botania.materials_banner_pattern", "Banner Pattern");
+		add("item.botania.materials_banner_pattern.desc", "Materials");
+		add("item.botania.spark_augments_banner_pattern", "Banner Pattern");
+		add("item.botania.spark_augments_banner_pattern.desc", "Spark Augments");
+		add("item.botania.tools_banner_pattern", "Banner Pattern");
+		add("item.botania.tools_banner_pattern.desc", "Tools");
 		add("botaniamisc.eye_of_the_ancients.all_animals", "Counting all animals");
 		add("botaniamisc.eye_of_the_ancients.adult_animals", "Counting adult animals");
 		add("botaniamisc.eye_of_the_ancients.baby_animals", "Counting baby animals");
@@ -5817,7 +5819,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("block.botania.gaia_pylon", "Gaiapylon");
 			add("block.botania.terra_plate", "Terrestrische Agglomerationsplatte");
 			add("block.botania.enchanter", "Manaverzauberer");
-			add("block.botania.enchanted_soil", "Verzauberter Boden");
 			add("block.botania.brewery", "Botanische Brauerei");
 			add("item.botania.vial", "Managlasampulle");
 			add("item.botania.flask", "Elfenglasflasche");
@@ -5962,7 +5963,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("item.botania.scorched_seeds", "Verbrannte Weidesamen");
 			add("item.botania.infused_seeds", "Infundierte Weidesamen");
 			add("item.botania.mutated_seeds", "Mutierte Weidesamen");
-			add("item.botania.overgrowth_seed", "Überwachsender Samen");
 			add("block.botania.dry_grass", "Trockenes Gras");
 			add("block.botania.golden_grass", "Goldenes Gras");
 			add("block.botania.vivid_grass", "Lebendiges Gras");
@@ -7663,10 +7663,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("botania.page.manaGear7", "Der $(item)Manastahlharnisch$(0)");
 			add("botania.page.manaGear8", "Der $(item)Manastahlbeinschutz$(0)");
 			add("botania.page.manaGear9", "Die $(item)Manastahlstiefel$(0)");
-			add("botania.entry.overgrowthSeed", "Überwachsender Samen");
-			add("botania.tagline.overgrowthSeed", "Ein seltenes Objekt, das Blumen verstärkt");
-			add("botania.page.overgrowthSeed0", "Ein $(item)Überwachsender Samen$(0) ist ein seltenes Objekt, welches $(item)Gras$(0) zu $(item)Verzaubertem Boden$(0) umwandelt, wenn es darauf gepflanzt wird. Viele Blumen, die auf diesem $(item)Verzauberten Boden$(0) gepflanzt werden, arbeiten mit doppelter Geschwindigkeit.");
-			add("botania.page.overgrowthSeed1", "Leider ist keine Methode zum tatsächlichen Herstellen dieses seltenen Samens bekannt. Sie wurden jedoch angeblich von Historikern in uralten Bauten und Tempeln gesichtet. Vielleicht...?");
 			add("botania.entry.terrasteelArmor", "Terrastahlrüstung");
 			add("botania.tagline.terrasteelArmor", "Rüstung auf Netherit-Stufe mit Manastahleigenschafter");
 			add("botania.page.terrasteelArmor0", "Rüstungen aus $(l:basics/terrasteel)$(item)Terrastahl$(0)$(/l) können, wie ihre $(item)Manastahl$(0)-basierten Gegenstücke, $(thing)Mana$(0) aus dem Inventar benutzen, um sich zu reparieren.$(p)Allerdings sind ihre Eigenschaften eher vergleichbar mit $(item)Netherit$(0)-Rüstungen, als solchen aus $(item)Eisen$(0).");
@@ -9444,7 +9440,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("block.botania.gaia_pylon", "Pilón de Gaia");
 			add("block.botania.terra_plate", "Placa de aglomeración terrestre");
 			add("block.botania.enchanter", "Encantador de maná");
-			add("block.botania.enchanted_soil", "Suelo encantado");
 			add("block.botania.brewery", "Fermentador botánico");
 			add("item.botania.vial", "Vial de manacristal");
 			add("item.botania.flask", "Matraz de alfcristal");
@@ -9604,7 +9599,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("item.botania.scorched_seeds", "Semillas de pasto chamuscadas");
 			add("item.botania.infused_seeds", "Semillas de pasto infundidas");
 			add("item.botania.mutated_seeds", "Semillas de pasto mutadas");
-			add("item.botania.overgrowth_seed", "Semilla de sobrecrecimiento");
 			add("block.botania.dry_grass", "Hierba seca");
 			add("block.botania.golden_grass", "Hierba dorada");
 			add("block.botania.vivid_grass", "Hierba vívida");
@@ -11961,10 +11955,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("botania.page.manaGear7", "El $(item)peto de manacero$(0)");
 			add("botania.page.manaGear8", "Las $(item)grebas de manacero$(0)");
 			add("botania.page.manaGear9", "Las $(item)botas de manacero$(0)");
-			add("botania.entry.overgrowthSeed", "Semilla de sobrecrecimiento");
-			add("botania.tagline.overgrowthSeed", "Un objeto esquivo que potencia las flores");
-			add("botania.page.overgrowthSeed0", "La $(item)semilla de sobrecrecimiento$(0) es un objeto esquivo que, al plantarla en $(item)césped$(0), lo transforma en $(item)suelo encantado$(0). Las flores plantadas en este $(item)suelo encantado$(0) funcionan al doble de su velocidad normal.");
-			add("botania.page.overgrowthSeed1", "Por desgracia, no se conoce ninguna forma de crear estas esquivas semillas. Eso sí, se dice que algunos historiadores las han visto en estructuras y templos antiguos. ¿Quizás...?");
 			add("botania.entry.terrasteelArmor", "Armadura de terracero");
 			add("botania.tagline.terrasteelArmor", "Armadura de nivel netherita con propiedades de manacero");
 			add("botania.page.terrasteelArmor0", "La armadura de $(l:basics/terrasteel)$(item)terracero$(0)$(/l), igual que la de $(item)manacero$(0), puede usar el $(thing)maná$(0) del inventario para reparar sus daños.$(p)Sin embargo, sus propiedades se parecen más a las de una armadura de $(item)netherita$(0) que a las de una de $(item)hierro$(0).");
@@ -13580,6 +13570,14 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("botaniamisc.clickToAddWarp", "Clic derecho para vincular a esta posición");
 			add("botaniamisc.clickToRemoveWarp", "Clic izquierdo agachado para borrar");
 			add("botaniamisc.unboundWarp", "Punto de teletransporte sin vincular");
+			add("item.botania.botania_banner_pattern", "Patrón de estandarte");
+			add("item.botania.botania_banner_pattern.desc", "Botania");
+			add("item.botania.materials_banner_pattern", "Patrón de estandarte");
+			add("item.botania.materials_banner_pattern.desc", "Materiales");
+			add("item.botania.spark_augments_banner_pattern", "Patrón de estandarte");
+			add("item.botania.spark_augments_banner_pattern.desc", "Mejoras de chispa");
+			add("item.botania.tools_banner_pattern", "Patrón de estandarte");
+			add("item.botania.tools_banner_pattern.desc", "Herramientas");
 			add("botaniamisc.eye_of_the_ancients.all_animals", "Contando todos los animales");
 			add("botaniamisc.eye_of_the_ancients.adult_animals", "Contando animales adultos");
 			add("botaniamisc.eye_of_the_ancients.baby_animals", "Contando animales bebé");
@@ -14557,7 +14555,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("block.botania.gaia_pylon", "Pilón de Gaia");
 			add("block.botania.terra_plate", "Placa de aglomeración terrestre");
 			add("block.botania.enchanter", "Encantador de maná");
-			add("block.botania.enchanted_soil", "Suelo encantado");
 			add("block.botania.brewery", "Fermentador botánico");
 			add("item.botania.vial", "Vial de manacristal");
 			add("item.botania.flask", "Matraz de alfcristal");
@@ -14717,7 +14714,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("item.botania.scorched_seeds", "Semillas de pasto chamuscadas");
 			add("item.botania.infused_seeds", "Semillas de pasto infundidas");
 			add("item.botania.mutated_seeds", "Semillas de pasto mutadas");
-			add("item.botania.overgrowth_seed", "Semilla de sobrecrecimiento");
 			add("block.botania.dry_grass", "Pasto seco");
 			add("block.botania.golden_grass", "Pasto dorado");
 			add("block.botania.vivid_grass", "Pasto vívido");
@@ -17074,10 +17070,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("botania.page.manaGear7", "El $(item)pechera de manacero$(0)");
 			add("botania.page.manaGear8", "Las $(item)grebas de manacero$(0)");
 			add("botania.page.manaGear9", "Las $(item)botas de manacero$(0)");
-			add("botania.entry.overgrowthSeed", "Semilla de sobrecrecimiento");
-			add("botania.tagline.overgrowthSeed", "Un objeto esquivo que potencia las flores");
-			add("botania.page.overgrowthSeed0", "La $(item)semilla de sobrecrecimiento$(0) es un objeto esquivo que, al plantarla en $(item)pasto$(0), lo transforma en $(item)suelo encantado$(0). Las flores plantadas en este $(item)suelo encantado$(0) funcionan al doble de su velocidad normal.");
-			add("botania.page.overgrowthSeed1", "Por desgracia, no se conoce ninguna forma de crear estas esquivas semillas. Eso sí, se dice que algunos historiadores las han visto en estructuras y templos antiguos. ¿Quizás...?");
 			add("botania.entry.terrasteelArmor", "Armadura de terracero");
 			add("botania.tagline.terrasteelArmor", "Armadura de nivel netherita con propiedades de manacero");
 			add("botania.page.terrasteelArmor0", "La armadura de $(l:basics/terrasteel)$(item)terracero$(0)$(/l), igual que la de $(item)manacero$(0), puede usar el $(thing)maná$(0) del inventario para reparar sus daños.$(p)Sin embargo, sus propiedades se parecen más a las de una armadura de $(item)netherita$(0) que a las de una de $(item)hierro$(0).");
@@ -18693,6 +18685,14 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("botaniamisc.clickToAddWarp", "Clic derecho para vincular a esta posición");
 			add("botaniamisc.clickToRemoveWarp", "Clic izquierdo agachado para borrar");
 			add("botaniamisc.unboundWarp", "Punto de teletransporte sin vincular");
+			add("item.botania.botania_banner_pattern", "Patrón de estandarte");
+			add("item.botania.botania_banner_pattern.desc", "Botania");
+			add("item.botania.materials_banner_pattern", "Patrón de estandarte");
+			add("item.botania.materials_banner_pattern.desc", "Materiales");
+			add("item.botania.spark_augments_banner_pattern", "Patrón de estandarte");
+			add("item.botania.spark_augments_banner_pattern.desc", "Mejoras de chispa");
+			add("item.botania.tools_banner_pattern", "Patrón de estandarte");
+			add("item.botania.tools_banner_pattern.desc", "Herramientas");
 			add("botaniamisc.eye_of_the_ancients.all_animals", "Contando todos los animales");
 			add("botaniamisc.eye_of_the_ancients.adult_animals", "Contando animales adultos");
 			add("botaniamisc.eye_of_the_ancients.baby_animals", "Contando animales bebé");
@@ -18973,7 +18973,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("_comment.orechid.exp", "Jasmin + Minerai");
 			add("_comment.orechidIgnem.alt", "Jasminerai igné, Jasminerai ignem");
 			add("_comment.orechidIgnem.exp", "Jasmin + Minerai + Ardent");
-			add("_comment.overgrowthSeed.alt", "Graine de surcroissance");
 			add("_comment.poem.info", "Oui putain, décasyllabe qui rime");
 			add("_comment.pollidisiac.exp", "Pollinisation + Aphrodisiaque");
 			add("_comment.poolCart1.alt", "Afin de transférer du $(thing)mana$(0), d'un $(l:mana/pool)bassin de mana$(/l) à un $(item)wagonnet$(0), vous devrez utiliser une $(item)pompe à mana$(0).$(p)Attention, ces $(item)pompes$(0) sont extrêmement puissantes; si vous ne vérifiez pas que vous avez assez de place de recevoir cet afflux de $(thing)mana$(0), alors vous perdrez tout ce qui déborde.");
@@ -19621,7 +19620,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("block.botania.gaia_pylon", "Pylône Gaïa");
 			add("block.botania.terra_plate", "Plaque d'agglomération terrestre");
 			add("block.botania.enchanter", "Enchanteur de mana");
-			add("block.botania.enchanted_soil", "Herbe enchantée");
 			add("block.botania.brewery", "Alambic botanique");
 			add("item.botania.vial", "Fiole en verre de mana");
 			add("item.botania.flask", "Fiole en verre elfique");
@@ -19773,7 +19771,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("item.botania.scorched_seeds", "Graines ardentes");
 			add("item.botania.infused_seeds", "Graines azur");
 			add("item.botania.mutated_seeds", "Graines mutantes");
-			add("item.botania.overgrowth_seed", "Graine enchantée");
 			add("block.botania.dry_grass", "Herbe sèche");
 			add("block.botania.golden_grass", "Herbe dorée");
 			add("block.botania.vivid_grass", "Herbe humide");
@@ -21502,10 +21499,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("botania.page.manaGear7", "Fabriquer le $(item)plastron$(0)");
 			add("botania.page.manaGear8", "Fabriquer les $(item)jambières$(0)");
 			add("botania.page.manaGear9", "Fabriquer les $(item)bottes$(0)");
-			add("botania.entry.overgrowthSeed", "Graine enchantée");
-			add("botania.tagline.overgrowthSeed", "TAGLINE");
-			add("botania.page.overgrowthSeed0", "Les légendes parlent d'une graine mystérieuse: la $(item)graine enchantée$(0). Cependant, il n'existe pas de moyen connu pour en cultiver.$(p)Néanmoins, il est connu que cette $(item)graine$(0) peut transformer un $(item)bloc d'herbe$(0) en $(item)herbe enchantée$(0). Ce qui va multiplier par deux la vitesse d'une $(l)$(t:fonctionnelle ou génératrice)fleur$() plantée dessus.");
-			add("botania.page.overgrowthSeed1", "Tout comme pour le $(l:basics/black_lotus)lotus noir$(/l), il est absolument nécessaire d'aller dans d'anciennes ruines pour espérer en trouver.");
 			add("botania.entry.terrasteelArmor", "Armure en terracier");
 			add("botania.tagline.terrasteelArmor", "TAGLINE");
 			add("botania.page.terrasteelArmor0", "Les armures en $(l:basics/terrasteel)terracier$(/l), tout comme les armures en $(item)manacier$(0), peuvent utiliser le $(thing)mana$(0) se réparer. Par contre leurs propriétés sont plus proches des armures en $(item)diamant$(0) ");
@@ -22907,7 +22900,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("block.botania.gaia_pylon", "ガイアの支柱");
 			add("block.botania.terra_plate", "大地性集結プレート");
 			add("block.botania.enchanter", "マナエンチャンター");
-			add("block.botania.enchanted_soil", "エンチャントされた土");
 			add("block.botania.brewery", "ボタニア醸造台");
 			add("item.botania.vial", "マナガラスの小瓶");
 			add("item.botania.flask", "アルフガラスのフラスコ");
@@ -23059,7 +23051,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("item.botania.scorched_seeds", "枯れた牧草の種");
 			add("item.botania.infused_seeds", "マナで満たされた牧草の種");
 			add("item.botania.mutated_seeds", "変異した牧草の種");
-			add("item.botania.overgrowth_seed", "育ちすぎた種");
 			add("block.botania.dry_grass", "乾燥した草ブロック");
 			add("block.botania.golden_grass", "金色の草ブロック");
 			add("block.botania.vivid_grass", "鮮やかな草ブロック");
@@ -24792,10 +24783,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("botania.page.manaGear7", "$(item)マナスチールのチェストプレート$(0)");
 			add("botania.page.manaGear8", "$(item)マナスチールのレギンス$(0)");
 			add("botania.page.manaGear9", "$(item)マナスチールのブーツ$(0)");
-			add("botania.entry.overgrowthSeed", "育ちすぎた種");
-			add("botania.tagline.overgrowthSeed", "花をパワーアップさせる捉えどころのないアイテム");
-			add("botania.page.overgrowthSeed0", "$(item)育ちすぎた種$(0)は、$(item)草ブロック$(0)に植えると$(item)エンチャントされた土$(0)に変化する不思議なアイテムです。この土に植えられた花は、通常の2倍の速さで成長します。");
-			add("botania.page.overgrowthSeed1", "残念ながら、この捉えどころのない種を実際に作成する方法は知られていません。しかし、古代の建築物や寺院で発見されたと言われています。もしかしたら......？");
 			add("botania.entry.terrasteelArmor", "テラスチールの防具");
 			add("botania.tagline.terrasteelArmor", "テラスチールの特性を備えたダイヤ級アーマー");
 			add("botania.page.terrasteelArmor0", "$(l:basics/terrasteel)$(item)テラスチール$(0)$(/l)で作られた鎧は、$(item)マナスチール$(0)で作られた鎧と同様に、$(thing)マナ$(0)を使用して耐久値を修復することが出来ます。$(p)しかも、その耐久値は$(item)鉄$(0)よりも$(item)ダイヤモンド$(0)の鎧に匹敵します。");
@@ -26318,7 +26305,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("block.botania.gaia_pylon", "가이아의 수정탑");
 			add("block.botania.terra_plate", "테라스틸 집적 판");
 			add("block.botania.enchanter", "마나 마법 부여기");
-			add("block.botania.enchanted_soil", "마법이 부여된 흙");
 			add("block.botania.brewery", "식물학 양조기");
 			add("item.botania.vial", "마나유리 물약병");
 			add("item.botania.flask", "엘프유리 플라스크");
@@ -26470,7 +26456,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("item.botania.scorched_seeds", "그을린 초원의 씨");
 			add("item.botania.infused_seeds", "주입된 초원의 씨");
 			add("item.botania.mutated_seeds", "변이된 초원의 씨");
-			add("item.botania.overgrowth_seed", "과성장 씨앗");
 			add("block.botania.dry_grass", "메마른 잔디");
 			add("block.botania.golden_grass", "황금빛 잔디");
 			add("block.botania.vivid_grass", "생생한 잔디");
@@ -28289,10 +28274,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("botania.page.manaGear7", "$(item)마나합금 흉갑$(0)");
 			add("botania.page.manaGear8", "$(item)마나합금 레깅스$(0)");
 			add("botania.page.manaGear9", "$(item)마나합금 부츠$(0)");
-			add("botania.entry.overgrowthSeed", "과성장 씨앗");
-			add("botania.tagline.overgrowthSeed", "꽃을 강화하는 희귀한 물건");
-			add("botania.page.overgrowthSeed0", "$(item)과성장 씨앗$(0)은 $(item)잔디$(0)에 심었을 때 $(item)마법이 부여된 흙$(0)으로 바꿔버리는 희귀한 아이템입니다. 이 $(item)마법이 부여된 흙$(0)에 심은 꽃은 평소보다 두 배의 속도로 작동합니다.");
-			add("botania.page.overgrowthSeed1", "불행히도 이 희귀한 씨앗을 실제로 만드는 방법은 알려져 있지 않습니다. 하지만 역사가들에 의해 고대의 구조물이나 사원에서 발견되었다는 주장이 있습니다. 어쩌면...?");
 			add("botania.entry.terrasteelArmor", "테라스틸 방어구");
 			add("botania.tagline.terrasteelArmor", "마나합금의 특성을 지닌 네더라이트 등급의 방어구");
 			add("botania.page.terrasteelArmor0", "$(l:basics/terrasteel)$(item)테라스틸$(0)$(/l)로 만들어진 방어구는 $(item)마나합금$(0) 기반의 방어구와 마찬가지로 인벤토리의 $(thing)마나$(0)를 사용하여 손상을 회복할 수 있습니다.$(p)하지만 특성은 $(item)철$(0)보다는 $(item)네더라이트$(0) 방어구에 더 가깝습니다.");
@@ -29536,7 +29517,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("botaniamisc.bottleTooltip", "Het heeft een verworven smaak");
 			add("block.botania.terra_plate", "Bodemverbindingsplaat");
 			add("block.botania.enchanter", "Mana Betoveraar");
-			add("block.botania.enchanted_soil", "Betoverde Grond");
 			add("block.botania.brewery", "Botanische Brouwerij");
 			add("item.botania.vial", "Flacon Managlas");
 			add("item.botania.flask", "Flesje Elvenglas");
@@ -29663,7 +29643,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("item.botania.grass_seeds", "Weidezaden");
 			add("item.botania.podzol_seeds", "Boreale Zaden");
 			add("item.botania.mycelium_seeds", "Ziektezaden");
-			add("item.botania.overgrowth_seed", "Overwoekeringszaad");
 			add("item.botania.open_bucket", "Bodemloze Emmer");
 			add("item.botania.slime_bottle", "Slijm in een Flesje");
 			add("item.botania.water_bowl", "Kom Water");
@@ -30812,10 +30791,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("botania.page.manaGear7", "De $(item)Manastaal Borstplaat$(0)");
 			add("botania.page.manaGear8", "De $(item)Manastaal Beenstukken$(0)");
 			add("botania.page.manaGear9", "De $(item)Manastaal Laarzen$(0)");
-			add("botania.entry.overgrowthSeed", "Overwoekeringszaad");
-			add("botania.tagline.overgrowthSeed", "Zeldzame zaden om bloemen te versterken en in leven te houden");
-			add("botania.page.overgrowthSeed0", "Een $(item)Overwoekeringszaad$(0) is een ongrijpbaar voorwerp, dat $(item)Gras$(0) kan betoveren middels een rechts-klik erop in de wereld. Er ontstaat dan $(item)Betoverde Grond$(0), wat de eigenschap heeft dat alle bloemen die erop groeien tweemaal zo snel werken als normaal.");
-			add("botania.page.overgrowthSeed1", "Er is slechts een probleem. Het is niet bekend hoe het gemaakt kan worden, maar het is gezien in oude bouwwerken en dergelijke.");
 			add("botania.entry.terrasteelArmor", "Terrastaal Armor");
 			add("botania.tagline.terrasteelArmor", "Diamant-achtig armor met eigenschappen van Manastaal");
 			add("botania.page.terrasteelArmor0", "Armor gemaakt van $(item)Terrastaal$(0), net als de $(item)Manastaal$(0) tegenhanger, kan $(thing)Mana$(0) gebruiken uit de inventory in plaats van het oplopen van schade.$(p)Deze armor heeft echter eigenschappen die meer lijken op $(item)Diamant$(0) in plaats van $(item)Ijzer$(0).");
@@ -32250,7 +32225,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("block.botania.gaia_pylon", "Pilão de Gaia");
 			add("block.botania.terra_plate", "Placa de Aglomeração Terrestre");
 			add("block.botania.enchanter", "Encantador de Mana");
-			add("block.botania.enchanted_soil", "Solo Encantado");
 			add("block.botania.brewery", "Fermentador Botânico");
 			add("item.botania.vial", "Garrafa de Vidro de Mana");
 			add("item.botania.flask", "Cantil de Vidro Élfico");
@@ -32402,7 +32376,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("item.botania.scorched_seeds", "Sementes de Pasto Queimado");
 			add("item.botania.infused_seeds", "Sementes de Pasto Infuso");
 			add("item.botania.mutated_seeds", "Sementes de Pasto Mutante");
-			add("item.botania.overgrowth_seed", "Semente do Encanto");
 			add("block.botania.dry_grass", "Grama Seca");
 			add("block.botania.golden_grass", "Grama Dourada");
 			add("block.botania.vivid_grass", "Grama Vívida");
@@ -34216,10 +34189,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("botania.page.manaGear7", "O $(item)Peitoral de Aço-Mana$(0)");
 			add("botania.page.manaGear8", "As $(item)Calças de Aço-Mana$(0)");
 			add("botania.page.manaGear9", "As $(item)Botas de Aço-Mana$(0)");
-			add("botania.entry.overgrowthSeed", "Semente do Encanto");
-			add("botania.tagline.overgrowthSeed", "Um objeto raro que potencializa as flores");
-			add("botania.page.overgrowthSeed0", "A $(item)Semente do Encanto$(0) é um item raro que, quando plantada em $(item)Grama$(0), a transforma em $(item)Solo Encantado$(0).$(br2)Flores que são plantadas em $(item)Solo Encantado$(0) funcionarão com o dobro da velocidade normal.");
-			add("botania.page.overgrowthSeed1", "Infelizmente, nenhum método de criar essas sementes raras é atualmente conhecido. $(br2)Elas, entretanto, alegadamente tem sido encontradas por historiadores em estruturas antigas e templos. Será que...?");
 			add("botania.entry.terrasteelArmor", "Armadura de Aço-Terra");
 			add("botania.tagline.terrasteelArmor", "Armadura de nível de Netherita com propriedades de Aço-Mana");
 			add("botania.page.terrasteelArmor0", "Armaduras feitas com $(l:basics/terrasteel)$(item)Aço-Terra$(0)$(/l), assim como suas contrapartes baseadas em $(item)Aço-Mana$(0), podem usar $(thing)Mana$(0) do inventário para reparar a si mesmas.$(p)Entretanto, suas propriedades são mais comparáveis a armaduras de $(item)Netherita$(0) do que de $(item)Ferro$(0).");
@@ -35741,7 +35710,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("block.botania.gaia_pylon", "Пилон духа Гайи");
 			add("block.botania.terra_plate", "Теллурическая агломерационная пластина");
 			add("block.botania.enchanter", "Мана-чарователь");
-			add("block.botania.enchanted_soil", "Зачарованная почва");
 			add("block.botania.brewery", "Ботанический отварщик");
 			add("item.botania.vial", "Манастальной флакон");
 			add("item.botania.flask", "Фляга из эльфийского стекла");
@@ -35893,7 +35861,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("item.botania.scorched_seeds", "Опалённое луговое семя");
 			add("item.botania.infused_seeds", "Заряженное луговое семя");
 			add("item.botania.mutated_seeds", "Мутировавшее луговое семя");
-			add("item.botania.overgrowth_seed", "Семя разрастания");
 			add("block.botania.dry_grass", "Сухая трава");
 			add("block.botania.golden_grass", "Золотая трава");
 			add("block.botania.vivid_grass", "Яркая трава");
@@ -37707,10 +37674,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("botania.page.manaGear7", "$(item)Манастальной нагрудник$(0)");
 			add("botania.page.manaGear8", "$(item)Манастальные поножи$(0)");
 			add("botania.page.manaGear9", "$(item)Манастальные ботинки$(0)");
-			add("botania.entry.overgrowthSeed", "Семя разрастания");
-			add("botania.tagline.overgrowthSeed", "Таинственный предмет, ускоряющий работу цветов");
-			add("botania.page.overgrowthSeed0", "$(item)Семя разрастания$(0) — мистический предмет, способный зачаровать $(item)дёрн$(0), если посадить его в почву (на [$(k:use)] по $(item)дёрну$(0)). Цветы, посаженные на $(item)зачарованной почве$(0), работают в два раза быстрее от нормальной скорости.");
-			add("botania.page.overgrowthSeed1", "Однако, есть одна проблема. $(p)Не существует известного способа создания семян. Однако их, по слухам, находили искатели сокровищ в древних сооружениях и храмах. Возможно, стоит начать поиски оттуда.");
 			add("botania.entry.terrasteelArmor", "Террастальная броня");
 			add("botania.tagline.terrasteelArmor", "Броня с защитой незерита и магическими свойствами манастали");
 			add("botania.page.terrasteelArmor0", "Броня из $(l:basics/terrasteel)террастали$(/l) очень похожа на броню из $(l:mana/pool)манастали$(/l), тем, что поглощает $(thing)ману$(0) из инвентаря, чтобы не изнашиваться.$(p)Однако она имеет защитные свойства $(item)незеритового$(0) уровня, а не $(item)железного$(0).");
@@ -39225,7 +39188,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("block.botania.gaia_pylon", "Gaia Pilonu");
 			add("block.botania.terra_plate", "Karasal Yığınlaşma Plakası");
 			add("block.botania.enchanter", "Mana Büyüleyici");
-			add("block.botania.enchanted_soil", "Büyülü Toprak");
 			add("block.botania.brewery", "Botanical İksir Fabrikası");
 			add("item.botania.vial", "Mana Camı Şişe");
 			add("item.botania.flask", "Alf Camı Matara");
@@ -39377,7 +39339,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("item.botania.scorched_seeds", "Yanmış Otlak Tohumları");
 			add("item.botania.infused_seeds", "İnfüze Edilmiş Otlak Tohumları");
 			add("item.botania.mutated_seeds", "Mutasyona Uğramış Otlak Tohumları");
-			add("item.botania.overgrowth_seed", "Aşırı Büyüme Tohumu");
 			add("block.botania.dry_grass", "Kuru Ot");
 			add("block.botania.golden_grass", "Altın Ot");
 			add("block.botania.vivid_grass", "Canlı Ot");
@@ -41098,7 +41059,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("block.botania.gaia_pylon", "Пілон Ґаї");
 			add("block.botania.terra_plate", "Плита наземної агломерація");
 			add("block.botania.enchanter", "Зачаровувач мани");
-			add("block.botania.enchanted_soil", "Зачарований ґрунт");
 			add("block.botania.brewery", "Ботанічна бродильня");
 			add("item.botania.vial", "Флакон з мана-скла");
 			add("item.botania.flask", "Колба з ельфійського скла");
@@ -41250,7 +41210,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("item.botania.scorched_seeds", "Обпалене насіння пасовищ");
 			add("item.botania.infused_seeds", "Наповнене насіння пасовищ");
 			add("item.botania.mutated_seeds", "Мутоване насіння пасовищ");
-			add("item.botania.overgrowth_seed", "Насіння розростання");
 			add("block.botania.dry_grass", "Суха трава");
 			add("block.botania.golden_grass", "Золота трава");
 			add("block.botania.vivid_grass", "Яскрава трава");
@@ -43007,10 +42966,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("botania.page.manaGear7", "$(item)Нагрудник з манасталі$(0)");
 			add("botania.page.manaGear8", "$(item)Наголінники з манасталі$(0)");
 			add("botania.page.manaGear9", "$(item)Чоботи з манасталі$(0)");
-			add("botania.entry.overgrowthSeed", "Насіння розростання");
-			add("botania.tagline.overgrowthSeed", "Невловимий предмет, який живить квіти");
-			add("botania.page.overgrowthSeed0", "$(item)Насіння розростання$(0) — це невловимий предмет, який, посадивши на $(item)Траву$(0), перетворює її на $(item)Зачарований ґрунт$(0). Квіти, висаджені на цьому $(item)Ґрунті$(0), функціонуватимуть із подвійною швидкістю.");
-			add("botania.page.overgrowthSeed1", "На жаль, невідомо жодного способу створення цього невловимого насіння. Однак історики нібито помітили їх у стародавніх спорудах і храмах. Можливо...?");
 			add("botania.entry.terrasteelArmor", "Броня з терасталі");
 			add("botania.tagline.terrasteelArmor", "Алмазна броня з властивостями мани");
 			add("botania.page.terrasteelArmor0", "Броня, виготовлена з $(l:basics/terrasteel)$(item)Терасталі$(0)$(/l), подібно до свого аналога на основі $(item)Манасталі$(0), може використовувати $(thing)Ману$(0) з інвентарю, щоб відновити пошкодження.$(p)Однак його міцність більше порівнянна з $(item)Алмазною$(0) бронею, ніж з $(item)Залізною$(0).");
@@ -44531,7 +44486,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("block.botania.gaia_pylon", "盖亚水晶");
 			add("block.botania.terra_plate", "泰拉凝聚板");
 			add("block.botania.enchanter", "魔力附魔台");
-			add("block.botania.enchanted_soil", "蕴魔土");
 			add("block.botania.brewery", "植物酿造台");
 			add("item.botania.vial", "魔法玻璃小瓶");
 			add("item.botania.flask", "精灵玻璃烧瓶");
@@ -44683,7 +44637,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("item.botania.scorched_seeds", "焦土草种");
 			add("item.botania.infused_seeds", "注魔草种");
 			add("item.botania.mutated_seeds", "异变草种");
-			add("item.botania.overgrowth_seed", "增生之种");
 			add("block.botania.dry_grass", "干草地");
 			add("block.botania.golden_grass", "黄金草地");
 			add("block.botania.vivid_grass", "鲜草草地");
@@ -46497,10 +46450,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("botania.page.manaGear7", "$(item)魔钢胸甲$(0)");
 			add("botania.page.manaGear8", "$(item)魔钢护腿$(0)");
 			add("botania.page.manaGear9", "$(item)魔钢靴子$(0)");
-			add("botania.entry.overgrowthSeed", "增生之种");
-			add("botania.tagline.overgrowthSeed", "被动产能花在这里不会死亡");
-			add("botania.page.overgrowthSeed0", "$(item)增生之种$(0)是一种神奇的东西，可以赋予$(item)草地$(0)以魔力，在世界里右击，就会创造一块$(item)蕴$(0)$(item)魔土$(0)。在$(item)蕴魔土$(0)里扎根的花会以正常2倍的速度工作。");
-			add("botania.page.overgrowthSeed1", "但是还有一个问题。没有创造这种东西的方法存在，但它们会在古遗迹或类似的结构内生成。");
 			add("botania.entry.terrasteelArmor", "泰拉钢护甲");
 			add("botania.tagline.terrasteelArmor", "下界合金级的魔钢装");
 			add("botania.page.terrasteelArmor0", "由$(l:basics/terrasteel)$(item)泰拉钢$(0)$(/l)制成的护甲，与$(item)魔钢$(0)制成的相似，会消耗物品栏中的$(thing)魔力$(0)抵消磨损。$(p)然而这套护甲，有着$(item)下界合金$(0)级的性能而不是$(item)铁$(0)的，并且穿戴时会增加穿着者的生命值。");
@@ -48023,7 +47972,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("block.botania.gaia_pylon", "蓋亞水晶");
 			add("block.botania.terra_plate", "泰拉凝聚板");
 			add("block.botania.enchanter", "瑪那附魔台");
-			add("block.botania.enchanted_soil", "蘊魔土");
 			add("block.botania.brewery", "植物釀造台");
 			add("item.botania.vial", "魔法玻璃小瓶");
 			add("item.botania.flask", "精靈玻璃燒瓶");
@@ -48175,7 +48123,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("item.botania.scorched_seeds", "焦土草種");
 			add("item.botania.infused_seeds", "注魔草種");
 			add("item.botania.mutated_seeds", "異變草種");
-			add("item.botania.overgrowth_seed", "增生之種");
 			add("block.botania.dry_grass", "乾草地");
 			add("block.botania.golden_grass", "黃金草地");
 			add("block.botania.vivid_grass", "鮮草草地");
@@ -49989,10 +49936,6 @@ public class BotaniaLanguageProvider extends LanguageProvider {
 			add("botania.page.manaGear7", "$(item)魔鋼胸甲$(0)");
 			add("botania.page.manaGear8", "$(item)魔鋼護腿$(0)");
 			add("botania.page.manaGear9", "$(item)魔鋼靴子$(0)");
-			add("botania.entry.overgrowthSeed", "增生之種");
-			add("botania.tagline.overgrowthSeed", "被動產能花在這裡不會死亡");
-			add("botania.page.overgrowthSeed0", "$(item)增生之種$(0)是一種神奇的東西，可以賦予$(item)草地$(0)以瑪那，在世界裡右鍵，就會創造一塊$(item)蘊$(0)$(item)魔土$(0)。在$(item)蘊魔土$(0)裡扎根的花會以正常2倍的速度工作。");
-			add("botania.page.overgrowthSeed1", "但是還有一個問題。沒有創造這種東西的方法存在，但它們會在古遺蹟或類似的結構內生成。");
 			add("botania.entry.terrasteelArmor", "泰拉鋼盔甲");
 			add("botania.tagline.terrasteelArmor", "獄髓級的魔鋼裝");
 			add("botania.page.terrasteelArmor0", "由$(l:basics/terrasteel)$(item)泰拉鋼$(0)$(/l)製成的盔甲，與$(item)魔鋼$(0)製成的相似，會消耗物品欄中的$(thing)瑪那$(0)抵消磨損。$(p)然而這套盔甲，有著$(item)獄髓$(0)級的效能而不是$(item)鐵$(0)的，並且穿戴時會增加穿著者的生命值。");

@@ -2,6 +2,7 @@ package velrondevs.botania.registry;
 
 import net.minecraft.core.Holder;
 import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.BannerPatternItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
@@ -34,7 +35,6 @@ import velrondevs.botania.common.item.AstrolabeItem;
 import velrondevs.botania.common.item.BaubleBoxItem;
 import velrondevs.botania.common.item.BlackHoleTalismanItem;
 import velrondevs.botania.common.item.BlackLotusItem;
-import velrondevs.botania.common.item.BotaniaBannerPatternItem;
 import velrondevs.botania.common.item.CacophoniumItem;
 import velrondevs.botania.common.item.CorporeaSparkItem;
 import velrondevs.botania.common.item.CraftingPatternItem;
@@ -58,7 +58,6 @@ import velrondevs.botania.common.item.ManaPoolMinecartItem;
 import velrondevs.botania.common.item.ManaSparkItem;
 import velrondevs.botania.common.item.ManaTabletItem;
 import velrondevs.botania.common.item.ManufactoryHaloItem;
-import velrondevs.botania.common.item.OvergrowthSeedItem;
 import velrondevs.botania.common.item.PhantomInkItem;
 import velrondevs.botania.common.item.ResoluteIvyItem;
 import velrondevs.botania.common.item.SparkAugmentItem;
@@ -298,7 +297,7 @@ public final class BotaniaCreativeSections {
 		}
 		if (item instanceof ManaResourceItem || item instanceof MysticalPetalItem || item instanceof EnderAirItem || item instanceof ThrowableEnderEssenceItem
 				|| item instanceof TerrasteelIngotItem || item instanceof GrassSeedsItem || item instanceof VineBallItem
-				|| item instanceof BotaniaBannerPatternItem || item instanceof BlackLotusItem || item instanceof OvergrowthSeedItem
+				|| item instanceof BannerPatternItem || item instanceof BlackLotusItem
 				|| item instanceof AncientWillItem || item instanceof PhantomInkItem || item instanceof ResoluteIvyItem
 				|| item.getClass() == Item.class) {
 			return INGREDIENTS;

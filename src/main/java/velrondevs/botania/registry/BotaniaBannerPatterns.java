@@ -3,10 +3,7 @@ package velrondevs.botania.registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.entity.BannerPattern;
-
-import velrondevs.botania.common.lib.BotaniaTags;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -32,16 +29,6 @@ public final class BotaniaBannerPatterns {
 	public static final ResourceKey<BannerPattern> PICKAXE = make("pickaxe");
 	public static final ResourceKey<BannerPattern> SHOVEL = make("shovel");
 	public static final ResourceKey<BannerPattern> SWORD = make("sword");
-
-	public static final TagKey<BannerPattern> PATTERN_ITEM_LIVINGWOOD_TWIG = BotaniaTags.BannerPatterns.PATTERN_ITEM_LIVINGWOOD_TWIG;
-	public static final TagKey<BannerPattern> PATTERN_ITEM_LEXICON = BotaniaTags.BannerPatterns.PATTERN_ITEM_LEXICON;
-	public static final TagKey<BannerPattern> PATTERN_ITEM_TERRASTEEL = BotaniaTags.BannerPatterns.PATTERN_ITEM_TERRASTEEL;
-	public static final TagKey<BannerPattern> PATTERN_ITEM_DREAMWOOD_TWIG = BotaniaTags.BannerPatterns.PATTERN_ITEM_DREAMWOOD_TWIG;
-	public static final TagKey<BannerPattern> PATTERN_ITEM_TINY_POTATO = BotaniaTags.BannerPatterns.PATTERN_ITEM_TINY_POTATO;
-	public static final TagKey<BannerPattern> PATTERN_ITEM_SPARK_DISPERSIVE = BotaniaTags.BannerPatterns.PATTERN_ITEM_SPARK_DISPERSIVE;
-	public static final TagKey<BannerPattern> PATTERN_ITEM_SPARK_DOMINANT = BotaniaTags.BannerPatterns.PATTERN_ITEM_SPARK_DOMINANT;
-	public static final TagKey<BannerPattern> PATTERN_ITEM_SPARK_RECESSIVE = BotaniaTags.BannerPatterns.PATTERN_ITEM_SPARK_RECESSIVE;
-	public static final TagKey<BannerPattern> PATTERN_ITEM_SPARK_ISOLATED = BotaniaTags.BannerPatterns.PATTERN_ITEM_SPARK_ISOLATED;
 
 	private static ResourceKey<BannerPattern> make(String hashName) {
 		ResourceKey<BannerPattern> key = ResourceKey.create(Registries.BANNER_PATTERN, prefix(hashName));

@@ -158,7 +158,7 @@ public class ItemTagProvider extends ItemTagsProvider {
 		});
 
 		this.tag(BotaniaTags.Items.LOONIUM_BLACKLIST)
-				.add(lexicon, overgrowthSeed, blackLotus, blackerLotus)
+				.add(lexicon, blackLotus, blackerLotus)
 				.addOptionalTag(Tags.Items.MUSIC_DISCS);
 		this.tag(ItemTags.ARROWS);
 		this.tag(BotaniaTags.Items.LOONIUM_OFFHAND_EQUIPMENT)

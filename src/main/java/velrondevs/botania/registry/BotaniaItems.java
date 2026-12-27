@@ -36,7 +36,6 @@ import velrondevs.botania.common.item.AstrolabeItem;
 import velrondevs.botania.common.item.BaubleBoxItem;
 import velrondevs.botania.common.item.BlackHoleTalismanItem;
 import velrondevs.botania.common.item.BlackLotusItem;
-import velrondevs.botania.common.item.BotaniaBannerPatternItem;
 import velrondevs.botania.common.item.BottledManaItem;
 import velrondevs.botania.common.item.CacophoniumItem;
 import velrondevs.botania.common.item.CorporeaSparkItem;
@@ -61,7 +60,6 @@ import velrondevs.botania.common.item.ManaPoolMinecartItem;
 import velrondevs.botania.common.item.ManaSparkItem;
 import velrondevs.botania.common.item.ManaTabletItem;
 import velrondevs.botania.common.item.ManufactoryHaloItem;
-import velrondevs.botania.common.item.OvergrowthSeedItem;
 import velrondevs.botania.common.item.PhantomInkItem;
 import velrondevs.botania.common.item.PinkinatorItem;
 import velrondevs.botania.common.item.ResoluteIvyItem;
@@ -146,7 +144,7 @@ public final class BotaniaItems {
 	public static final Item manaSteel = make(prefix(LibItemNames.MANASTEEL_INGOT), new Item(defaultBuilder()));
 	public static final Item manaPearl = make(prefix(LibItemNames.MANA_PEARL), new Item(defaultBuilder()));
 	public static final Item manaDiamond = make(prefix(LibItemNames.MANA_DIAMOND), new Item(defaultBuilder()));
-	public static final Item livingwoodTwig = make(prefix(LibItemNames.LIVINGWOOD_TWIG), new BotaniaBannerPatternItem(BotaniaTags.BannerPatterns.PATTERN_ITEM_LIVINGWOOD_TWIG, defaultBuilder()));
+	public static final Item livingwoodTwig = make(prefix(LibItemNames.LIVINGWOOD_TWIG), new Item(defaultBuilder()));
 	public static final Item terrasteel = make(prefix(LibItemNames.TERRASTEEL_INGOT), new TerrasteelIngotItem(defaultBuilder().rarity(Rarity.UNCOMMON)));
 	public static final Item lifeEssence = make(prefix(LibItemNames.LIFE_ESSENCE), new Item(defaultBuilder().rarity(Rarity.UNCOMMON)));
 	public static final Item redstoneRoot = make(prefix(LibItemNames.REDSTONE_ROOT), new Item(defaultBuilder()));
@@ -155,7 +153,7 @@ public final class BotaniaItems {
 	public static final Item unactivatedWitherManaRose = make(prefix(LibItemNames.UNACTIVATED_WITHER_MANA_ROSE), new Item(defaultBuilder().rarity(Rarity.UNCOMMON)));
 	public static final Item dragonstone = make(prefix(LibItemNames.DRAGONSTONE), new Item(defaultBuilder()));
 	public static final Item redString = make(prefix(LibItemNames.RED_STRING), new Item(defaultBuilder()));
-	public static final Item dreamwoodTwig = make(prefix(LibItemNames.DREAMWOOD_TWIG), new BotaniaBannerPatternItem(BotaniaTags.BannerPatterns.PATTERN_ITEM_DREAMWOOD_TWIG, defaultBuilder()));
+	public static final Item dreamwoodTwig = make(prefix(LibItemNames.DREAMWOOD_TWIG), new Item(defaultBuilder()));
 	public static final Item gaiaIngot = make(prefix(LibItemNames.GAIA_INGOT), new ManaResourceItem(defaultBuilder().rarity(Rarity.RARE)));
 	public static final Item enderAirBottle = make(prefix(LibItemNames.ENDER_AIR_BOTTLE), new EnderAirItem(defaultBuilder()));
 	public static final Item pureEnderEssence = make(prefix(LibItemNames.PURE_ENDER_ESSENCE), new ThrowableEnderEssenceItem(defaultBuilder()));
@@ -371,7 +369,6 @@ public final class BotaniaItems {
 	public static final Item blackLotus = make(prefix(LibItemNames.BLACK_LOTUS), new BlackLotusItem(defaultBuilder().rarity(Rarity.RARE)));
 	public static final Item blackerLotus = make(prefix(LibItemNames.BLACKER_LOTUS), new BlackLotusItem(defaultBuilder().rarity(Rarity.EPIC)));
 	public static final Item worldSeed = make(prefix(LibItemNames.WORLD_SEED), new WorldSeedItem(defaultBuilder()));
-	public static final Item overgrowthSeed = make(prefix(LibItemNames.OVERGROWTH_SEED), new OvergrowthSeedItem(defaultBuilder().rarity(Rarity.RARE)));
 	public static final Item phantomInk = make(prefix(LibItemNames.PHANTOM_INK), new PhantomInkItem(defaultBuilder()));
 	public static final Item poolMinecart = make(prefix(LibItemNames.POOL_MINECART), new ManaPoolMinecartItem(unstackable()));
 	public static final Item keepIvy = make(prefix(LibItemNames.KEEP_IVY), new ResoluteIvyItem(defaultBuilder()));
@@ -444,6 +441,12 @@ public final class BotaniaItems {
 	public static final Item tinyPotatoMask = make(prefix(LibItemNames.COSMETIC_PREFIX + "tiny_potato_mask"), new CosmeticBaubleItem(CosmeticBaubleItem.Variant.TINY_POTATO_MASK, unstackable()));
 	public static final Item questgiverMark = make(prefix(LibItemNames.COSMETIC_PREFIX + "questgiver_mark"), new CosmeticBaubleItem(CosmeticBaubleItem.Variant.QUESTGIVER_MARK, unstackable()));
 	public static final Item thinkingHand = make(prefix(LibItemNames.COSMETIC_PREFIX + "thinking_hand"), new CosmeticBaubleItem(CosmeticBaubleItem.Variant.THINKING_HAND, unstackable()));
+
+	// banner patterns (vanilla loom handling via the pattern_item/* banner pattern tags)
+	public static final Item bannerPatternBotania = make(prefix("botania_banner_pattern"), new BannerPatternItem(BotaniaTags.BannerPatterns.PATTERN_ITEM_BOTANIA, unstackable().rarity(Rarity.UNCOMMON)));
+	public static final Item bannerPatternMaterials = make(prefix("materials_banner_pattern"), new BannerPatternItem(BotaniaTags.BannerPatterns.PATTERN_ITEM_MATERIALS, unstackable()));
+	public static final Item bannerPatternSparkAugments = make(prefix("spark_augments_banner_pattern"), new BannerPatternItem(BotaniaTags.BannerPatterns.PATTERN_ITEM_SPARK_AUGMENTS, unstackable()));
+	public static final Item bannerPatternTools = make(prefix("tools_banner_pattern"), new BannerPatternItem(BotaniaTags.BannerPatterns.PATTERN_ITEM_TOOLS, unstackable()));
 
 	public static final MenuType<BaubleBoxContainer> BAUBLE_BOX_CONTAINER = XplatAbstractions.INSTANCE.createMenuType(BaubleBoxContainer::fromNetwork);
 	public static final MenuType<FlowerPouchContainer> FLOWER_BAG_CONTAINER = XplatAbstractions.INSTANCE.createMenuType(FlowerPouchContainer::fromNetwork);
@@ -524,6 +527,7 @@ public final class BotaniaItems {
 		r.accept(ManaBlasterClipRecipe.SERIALIZER, prefix("mana_gun_add_clip"));
 		r.accept(ManaBlasterLensRecipe.SERIALIZER, prefix("mana_gun_add_lens"));
 		r.accept(ManaBlasterRemoveLensRecipe.SERIALIZER, prefix("mana_gun_remove_lens"));
+		r.accept(ManaPoolDyeRecipe.SERIALIZER, prefix("mana_pool_dye"));
 		r.accept(ManaUpgradeRecipe.SERIALIZER, prefix("mana_upgrade"));
 		r.accept(ShapelessManaUpgradeRecipe.SERIALIZER, prefix("mana_upgrade_shapeless"));
 		r.accept(MergeVialRecipe.SERIALIZER, prefix("merge_vial"));

@@ -64,22 +64,7 @@ public class HoveringHourglassBlockEntity extends ExposedSimpleInventoryBlockEnt
 			}
 
 			if (self.time >= totalTime) {
-				self.time = 0;
-				self.flip = !self.flip;
-				self.flipTicks = 4;
-				if (!level.isClientSide) {
-					level.setBlock(worldPosition, state.setValue(BlockStateProperties.POWERED, true), Block.UPDATE_NEIGHBORS);
-					level.scheduleTick(worldPosition, state.getBlock(), 4);
-				}
-
-				for (Direction facing : Direction.values()) {
-					BlockPos pos = worldPosition.relative(facing);
-					var trigger = XplatAbstractions.INSTANCE.findHourglassTrigger(level, pos,
-							level.getBlockState(pos), level.getBlockEntity(pos));
-					if (trigger != null) {
-						trigger.onTriggeredByHourglass(self);
-					}
-				}
+				doFlip(level, worldPosition, state, self);
 			}
 
 			self.lastFraction = self.timeFraction;
@@ -93,6 +78,38 @@ public class HoveringHourglassBlockEntity extends ExposedSimpleInventoryBlockEnt
 		if (self.flipTicks > 0) {
 			self.flipTicks--;
 		}
+	}
+
+	private static void doFlip(Level level, BlockPos worldPosition, BlockState state, HoveringHourglassBlockEntity self) {
+		self.time = 0;
+		self.flip = !self.flip;
+		self.flipTicks = 4;
+		if (!level.isClientSide) {
+			level.setBlock(worldPosition, state.setValue(BlockStateProperties.POWERED, true), Block.UPDATE_NEIGHBORS);
+			level.scheduleTick(worldPosition, state.getBlock(), 4);
+		}
+
+		for (Direction facing : Direction.values()) {
+			BlockPos pos = worldPosition.relative(facing);
+			var trigger = XplatAbstractions.INSTANCE.findHourglassTrigger(level, pos,
+					level.getBlockState(pos), level.getBlockEntity(pos));
+			if (trigger != null) {
+				trigger.onTriggeredByHourglass(self);
+			}
+		}
+	}
+
+	/**
+	 * Flips the hourglass right now instead of waiting for the sand to run out (used by wind charge explosions).
+	 */
+	public void flipEarly() {
+		if (level == null || level.isClientSide || getTotalTime() <= 0 && !isDust()) {
+			return;
+		}
+		doFlip(level, worldPosition, getBlockState(), this);
+		timeFraction = 0F;
+		lastFraction = 0F;
+		VanillaPacketDispatcher.dispatchTEToNearbyPlayers(this);
 	}
 
 	@Override

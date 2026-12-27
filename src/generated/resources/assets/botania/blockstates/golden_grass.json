@@ -1,6 +1,6 @@
 {
   "variants": {
-    "": [
+    "snowy=false": [
       {
         "model": "botania:block/golden_grass"
       },
@@ -16,6 +16,9 @@
         "model": "botania:block/golden_grass",
         "y": 270
       }
-    ]
+    ],
+    "snowy=true": {
+      "model": "botania:block/golden_grass_snow"
+    }
   }
 }

@@ -323,8 +323,7 @@ public class BlockTagProvider extends IntrinsicHolderTagsProvider<Block> {
 				)
 		);
 		tag(BlockTags.MINEABLE_WITH_SHOVEL).add(
-				getModBlocks(b -> b == enchantedSoil
-						|| b instanceof FloatingFlowerBlock || b instanceof BotaniaGrassBlock)
+				getModBlocks(b -> b instanceof FloatingFlowerBlock || b instanceof BotaniaGrassBlock)
 		);
 		var pickaxe = Set.of(
 				alchemyCatalyst, conjurationCatalyst,

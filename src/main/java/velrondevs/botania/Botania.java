@@ -97,6 +97,7 @@ import velrondevs.botania.common.block.flower.functional.TigerseyeBlockEntity;
 import velrondevs.botania.common.block.flower.functional.VinculotusBlockEntity;
 import velrondevs.botania.common.block.mana.DrumBlock;
 import velrondevs.botania.common.block.mana.ManaDetectorBlock;
+import velrondevs.botania.common.block.mana.ManaPoolBlock;
 import velrondevs.botania.common.block.mana.ManaVoidBlock;
 import velrondevs.botania.common.block.red_string.RedStringInterceptorBlock;
 import velrondevs.botania.common.brew.effect.SoulCrossMobEffect;
@@ -207,6 +208,7 @@ public class Botania {
 	public void commonSetup(FMLCommonSetupEvent evt) {
 		evt.enqueueWork(BotaniaBlocks::addDispenserBehaviours);
 		evt.enqueueWork(FractalSubTabs::register);
+		evt.enqueueWork(() -> ManaPoolBlock.registerCauldronWash(BotaniaBlocks.manaPool, BotaniaBlocks.creativePool, BotaniaBlocks.dilutedPool, BotaniaBlocks.fabulousPool));
 		evt.enqueueWork(() -> {
 			BiConsumer<ResourceLocation, Supplier<? extends Block>> consumer = (resourceLocation, blockSupplier) -> ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(resourceLocation, blockSupplier);
 			BotaniaBlocks.registerFlowerPotPlants(consumer);

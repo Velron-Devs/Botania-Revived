@@ -192,6 +192,10 @@ public class ItemModelProvider implements DataProvider {
 				missileRod, obedienceStick, rainbowRod, smeltRod, starSword, terraSword, gaiaTerraSword, terraShears, gaiaTerraShears, terraformRod, thunderSword, waterRod,
 				kingKey, skyDirtRod).forEach(i -> ModelTemplates.FLAT_HANDHELD_ITEM.create(ModelLocationUtils.getModelLocation(i), TextureMapping.layer0(i), consumer));
 
+		// placeholder texture: vanilla flower banner pattern, until dedicated textures exist
+		takeAll(items, bannerPatternBotania, bannerPatternMaterials, bannerPatternSparkAugments, bannerPatternTools)
+				.forEach(i -> ModelTemplates.FLAT_ITEM.create(ModelLocationUtils.getModelLocation(i), TextureMapping.layer0(net.minecraft.world.item.Items.FLOWER_BANNER_PATTERN), consumer));
+
 		takeAll(items, i -> true).forEach(i -> ModelTemplates.FLAT_ITEM.create(ModelLocationUtils.getModelLocation(i), TextureMapping.layer0(i), consumer));
 	}
 

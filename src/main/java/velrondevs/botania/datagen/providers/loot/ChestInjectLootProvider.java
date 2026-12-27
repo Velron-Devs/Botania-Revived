@@ -25,20 +25,17 @@ public class ChestInjectLootProvider implements LootTableSubProvider {
 		output.accept(inject("abandoned_mineshaft"), LootTable.lootTable()
 				.withPool(main()
 						.add(LootItem.lootTableItem(BotaniaItems.blackLotus).setWeight(35))
-						.add(LootItem.lootTableItem(BotaniaItems.overgrowthSeed).setWeight(5))
-						.add(EmptyLootItem.emptyItem().setWeight(60))));
+						.add(EmptyLootItem.emptyItem().setWeight(65))));
 
 		output.accept(inject("desert_pyramid"), LootTable.lootTable()
 				.withPool(main()
 						.add(LootItem.lootTableItem(BotaniaItems.blackLotus).setWeight(35))
-						.add(LootItem.lootTableItem(BotaniaItems.overgrowthSeed).setWeight(5))
-						.add(EmptyLootItem.emptyItem().setWeight(60))));
+						.add(EmptyLootItem.emptyItem().setWeight(65))));
 
 		output.accept(inject("jungle_temple"), LootTable.lootTable()
 				.withPool(main()
 						.add(LootItem.lootTableItem(BotaniaItems.blackLotus).setWeight(25))
-						.add(LootItem.lootTableItem(BotaniaItems.overgrowthSeed).setWeight(5))
-						.add(EmptyLootItem.emptyItem().setWeight(70))));
+						.add(EmptyLootItem.emptyItem().setWeight(75))));
 
 		output.accept(inject("simple_dungeon"), LootTable.lootTable()
 				.withPool(main()
@@ -47,8 +44,7 @@ public class ChestInjectLootProvider implements LootTableSubProvider {
 						.add(LootItem.lootTableItem(BotaniaItems.lexicon).setWeight(20))
 						.add(LootItem.lootTableItem(BotaniaItems.manaBottle).setWeight(10))
 						.add(LootItem.lootTableItem(BotaniaItems.blackLotus).setWeight(5))
-						.add(LootItem.lootTableItem(BotaniaItems.overgrowthSeed).setWeight(2))
-						.add(EmptyLootItem.emptyItem().setWeight(38))));
+						.add(EmptyLootItem.emptyItem().setWeight(40))));
 
 		output.accept(inject("spawn_bonus_chest"), LootTable.lootTable()
 				.withPool(main()
@@ -63,8 +59,7 @@ public class ChestInjectLootProvider implements LootTableSubProvider {
 						.add(LootItem.lootTableItem(BotaniaItems.manaSteel).setWeight(45)
 								.apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 3))))
 						.add(LootItem.lootTableItem(BotaniaItems.blackLotus).setWeight(10))
-						.add(LootItem.lootTableItem(BotaniaItems.overgrowthSeed).setWeight(5))
-						.add(EmptyLootItem.emptyItem().setWeight(40))));
+						.add(EmptyLootItem.emptyItem().setWeight(45))));
 
 		output.accept(inject("village_chest"), LootTable.lootTable()
 				.withPool(main()
