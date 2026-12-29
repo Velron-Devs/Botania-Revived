@@ -15,6 +15,19 @@ import velrondevs.botania.datagen.providers.integration.CuriosSlotProvider;
 import velrondevs.botania.datagen.providers.integration.PatchouliBookProvider;
 import velrondevs.botania.datagen.providers.integration.ThaumaturgeDataProvider;
 import velrondevs.botania.datagen.providers.lang.BotaniaLanguageProvider;
+import velrondevs.botania.datagen.providers.lang.languages.BrazilianPortugueseLanguageProvider;
+import velrondevs.botania.datagen.providers.lang.languages.BritishEnglishLanguageProvider;
+import velrondevs.botania.datagen.providers.lang.languages.DutchLanguageProvider;
+import velrondevs.botania.datagen.providers.lang.languages.FrenchLanguageProvider;
+import velrondevs.botania.datagen.providers.lang.languages.GermanLanguageProvider;
+import velrondevs.botania.datagen.providers.lang.languages.JapaneseLanguageProvider;
+import velrondevs.botania.datagen.providers.lang.languages.KoreanLanguageProvider;
+import velrondevs.botania.datagen.providers.lang.languages.RussianLanguageProvider;
+import velrondevs.botania.datagen.providers.lang.languages.SimplifiedChineseLanguageProvider;
+import velrondevs.botania.datagen.providers.lang.languages.SpanishLanguageProvider;
+import velrondevs.botania.datagen.providers.lang.languages.TraditionalChineseLanguageProvider;
+import velrondevs.botania.datagen.providers.lang.languages.TurkishLanguageProvider;
+import velrondevs.botania.datagen.providers.lang.languages.UkrainianLanguageProvider;
 import velrondevs.botania.datagen.providers.loot.BotaniaLootTableProvider;
 import velrondevs.botania.datagen.providers.models.BlockShapeModelProvider;
 import velrondevs.botania.datagen.providers.models.BlockstateProvider;
@@ -111,22 +124,22 @@ public class BotaniaDatagen {
 
 		// Langs
 		evt.addProvider(new BotaniaLanguageProvider(output)); // Default (en_us)
-		evt.addProvider(new BotaniaLanguageProvider.DEDE(output)); // German
-		evt.addProvider(new BotaniaLanguageProvider.ENGB(output)); // British English
-		evt.addProvider(new BotaniaLanguageProvider.ESAR(output)); // Argentine Spanish
-		evt.addProvider(new BotaniaLanguageProvider.ESCL(output)); // Chilean Spanish
-		evt.addProvider(new BotaniaLanguageProvider.ESES(output)); // Spain Spanish
-		evt.addProvider(new BotaniaLanguageProvider.ESMX(output)); // Mexican Spanish
-		evt.addProvider(new BotaniaLanguageProvider.FRFR(output)); // French
-		evt.addProvider(new BotaniaLanguageProvider.JAJP(output)); // Japanese
-		evt.addProvider(new BotaniaLanguageProvider.KOKR(output)); // Korean
-		evt.addProvider(new BotaniaLanguageProvider.NLNL(output)); // Dutch
-		evt.addProvider(new BotaniaLanguageProvider.PTBR(output)); // Brazilian Portuguese
-		evt.addProvider(new BotaniaLanguageProvider.RURU(output)); // Russian
-		evt.addProvider(new BotaniaLanguageProvider.TRTR(output)); // Turkish
-		evt.addProvider(new BotaniaLanguageProvider.UKUA(output)); // Ukrainian
-		evt.addProvider(new BotaniaLanguageProvider.ZHCN(output)); // Chinese Simplified
-		evt.addProvider(new BotaniaLanguageProvider.ZHTW(output)); // Chinese Traditional
+		evt.addProvider(new GermanLanguageProvider(output)); // German
+		evt.addProvider(new BritishEnglishLanguageProvider(output)); // British English
+		evt.addProvider(new SpanishLanguageProvider(output, SpanishLanguageProvider.ARGENTINA)); // Argentine Spanish
+		evt.addProvider(new SpanishLanguageProvider(output, SpanishLanguageProvider.CHILE)); // Chilean Spanish
+		evt.addProvider(new SpanishLanguageProvider(output, SpanishLanguageProvider.SPAIN)); // Spain Spanish
+		evt.addProvider(new SpanishLanguageProvider(output, SpanishLanguageProvider.MEXICO)); // Mexican Spanish
+		evt.addProvider(new FrenchLanguageProvider(output)); // French
+		evt.addProvider(new JapaneseLanguageProvider(output)); // Japanese
+		evt.addProvider(new KoreanLanguageProvider(output)); // Korean
+		evt.addProvider(new DutchLanguageProvider(output)); // Dutch
+		evt.addProvider(new BrazilianPortugueseLanguageProvider(output)); // Brazilian Portuguese
+		evt.addProvider(new RussianLanguageProvider(output)); // Russian
+		evt.addProvider(new TurkishLanguageProvider(output)); // Turkish
+		evt.addProvider(new UkrainianLanguageProvider(output)); // Ukrainian
+		evt.addProvider(new SimplifiedChineseLanguageProvider(output)); // Chinese Simplified
+		evt.addProvider(new TraditionalChineseLanguageProvider(output)); // Chinese Traditional
 
 		BotaniaModules.gatherData(evt, evt.getLookupProvider());
 	}
