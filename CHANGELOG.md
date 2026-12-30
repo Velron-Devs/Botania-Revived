@@ -1,5 +1,18 @@
 # ⚡ Botania Revived — Changelog
 
+## 🚀 [3.0.12-26.1.2] 30/12/2026 16:58
+
+### Additions
+- The configuration is now split into files in config/botania: modules-toggle.toml, common-toggle.toml, botania-server.toml, General-config.toml, backpacks-stats.toml and chests-stats.toml. Your old botania-common.toml and botania-client.toml are migrated automatically on the first start (a .pre-migration.bak copy is kept).
+- Sophisticated Backpacks and Storage: the inventory slots and upgrade slots of every Botania backpack and chest tier, and the multiplier of every Botania stack upgrade, can now be changed in backpacks-stats.toml and chests-stats.toml.
+- Punchy! compatibility: a rule file stops the equip animation from restarting every time the mana of a Botania item changes, so Punchy is no longer marked as incompatible (#44).
+
+### Fixes
+- Fixed the datapack loading error caused by tags that still referenced the removed Enchanted Soil and Overgrowth Seed (minecraft:mineable/shovel and botania:loonium_blacklist). The 26.1.2 data (recipes, loot tables and tags) was regenerated and was missing the data of the latest gameplay changes.
+
+### Lineas de codigo cambiadas
++4075 −492
+
 ## 🚀 [3.0.11-26.1.2] 29/12/2026 21:18
 
 ### Additions
