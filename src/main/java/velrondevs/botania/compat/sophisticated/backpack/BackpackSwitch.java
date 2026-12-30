@@ -6,7 +6,8 @@ import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.data.loading.DatagenModLoader;
 
 import velrondevs.botania.api.BotaniaAPI;
-import velrondevs.botania.common.lib.LibMisc;
+import velrondevs.botania.config.BotaniaConfigMigration;
+import velrondevs.botania.config.BotaniaConfigSpec;
 
 import java.io.Reader;
 import java.nio.file.Files;
@@ -28,7 +29,8 @@ public final class BackpackSwitch {
 		if (DatagenModLoader.isRunningDataGen()) {
 			return true;
 		}
-		Path file = FMLPaths.CONFIGDIR.get().resolve(LibMisc.MOD_ID + "-common.toml");
+		BotaniaConfigMigration.migrate();
+		Path file = FMLPaths.CONFIGDIR.get().resolve(BotaniaConfigSpec.TOGGLES_FILE);
 		if (!Files.isRegularFile(file)) {
 			return true;
 		}
