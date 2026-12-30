@@ -543,6 +543,7 @@ public class DutchLanguageProvider extends OrderedLanguageProvider {
 		gap();
 		add("block.botania.terra_plate", "Bodemverbindingsplaat");
 		add("block.botania.enchanter", "Mana Betoveraar");
+		add("block.botania.enchanted_soil", "Betoverde Grond");
 		gap();
 		add("block.botania.brewery", "Botanische Brouwerij");
 		add("item.botania.vial", "Flacon Managlas");
@@ -680,6 +681,7 @@ public class DutchLanguageProvider extends OrderedLanguageProvider {
 		add("item.botania.grass_seeds", "Weidezaden");
 		add("item.botania.podzol_seeds", "Boreale Zaden");
 		add("item.botania.mycelium_seeds", "Ziektezaden");
+		add("item.botania.overgrowth_seed", "Overwoekeringszaad");
 		gap();
 		add("item.botania.open_bucket", "Bodemloze Emmer");
 		add("item.botania.slime_bottle", "Slijm in een Flesje");
@@ -1965,6 +1967,10 @@ public class DutchLanguageProvider extends OrderedLanguageProvider {
 		add("botania.page.manaGear7", "De $(item)Manastaal Borstplaat$(0)");
 		add("botania.page.manaGear8", "De $(item)Manastaal Beenstukken$(0)");
 		add("botania.page.manaGear9", "De $(item)Manastaal Laarzen$(0)");
+		add("botania.entry.overgrowthSeed", "Overwoekeringszaad");
+		add("botania.tagline.overgrowthSeed", "Zeldzame zaden om bloemen te versterken en in leven te houden");
+		add("botania.page.overgrowthSeed0", "Een $(item)Overwoekeringszaad$(0) is een ongrijpbaar voorwerp, dat $(item)Gras$(0) kan betoveren middels een rechts-klik erop in de wereld. Er ontstaat dan $(item)Betoverde Grond$(0), wat de eigenschap heeft dat alle bloemen die erop groeien tweemaal zo snel werken als normaal.");
+		add("botania.page.overgrowthSeed1", "Er is slechts een probleem. Het is niet bekend hoe het gemaakt kan worden, maar het is gezien in oude bouwwerken en dergelijke.");
 		gap();
 		gap();
 		add("botania.entry.terrasteelArmor", "Terrastaal Armor");

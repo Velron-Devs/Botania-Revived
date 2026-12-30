@@ -27,7 +27,11 @@ public class DiceOfFateLootProvider implements LootTableSubProvider {
 				.withPool(lifeEssence(2, 16)));
 
 		output.accept(roll(2), LootTable.lootTable()
-				.withPool(lifeEssence(2, 4)));
+				.withPool(lifeEssence(2, 4))
+				.withPool(LootPool.lootPool().name("overgrowth_seeds")
+						.setRolls(ConstantValue.exactly(1))
+						.add(LootItem.lootTableItem(BotaniaItems.overgrowthSeed)
+								.apply(SetItemCountFunction.setCount(ConstantValue.exactly(1))))));
 
 		output.accept(roll(3), LootTable.lootTable()
 				.withPool(lifeEssence(4, 6))

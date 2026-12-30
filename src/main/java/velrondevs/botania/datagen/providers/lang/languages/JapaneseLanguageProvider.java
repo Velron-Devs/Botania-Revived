@@ -710,6 +710,7 @@ public class JapaneseLanguageProvider extends OrderedLanguageProvider {
 		add("block.botania.gaia_pylon", "ガイアの支柱");
 		add("block.botania.terra_plate", "大地性集結プレート");
 		add("block.botania.enchanter", "マナエンチャンター");
+		add("block.botania.enchanted_soil", "エンチャントされた土");
 		gap();
 		add("block.botania.brewery", "ボタニア醸造台");
 		add("item.botania.vial", "マナガラスの小瓶");
@@ -872,6 +873,7 @@ public class JapaneseLanguageProvider extends OrderedLanguageProvider {
 		add("item.botania.scorched_seeds", "枯れた牧草の種");
 		add("item.botania.infused_seeds", "マナで満たされた牧草の種");
 		add("item.botania.mutated_seeds", "変異した牧草の種");
+		add("item.botania.overgrowth_seed", "育ちすぎた種");
 		add("block.botania.dry_grass", "乾燥した草ブロック");
 		add("block.botania.golden_grass", "金色の草ブロック");
 		add("block.botania.vivid_grass", "鮮やかな草ブロック");
@@ -2766,6 +2768,10 @@ public class JapaneseLanguageProvider extends OrderedLanguageProvider {
 		add("botania.page.manaGear7", "$(item)マナスチールのチェストプレート$(0)");
 		add("botania.page.manaGear8", "$(item)マナスチールのレギンス$(0)");
 		add("botania.page.manaGear9", "$(item)マナスチールのブーツ$(0)");
+		add("botania.entry.overgrowthSeed", "育ちすぎた種");
+		add("botania.tagline.overgrowthSeed", "花をパワーアップさせる捉えどころのないアイテム");
+		add("botania.page.overgrowthSeed0", "$(item)育ちすぎた種$(0)は、$(item)草ブロック$(0)に植えると$(item)エンチャントされた土$(0)に変化する不思議なアイテムです。この土に植えられた花は、通常の2倍の速さで成長します。");
+		add("botania.page.overgrowthSeed1", "残念ながら、この捉えどころのない種を実際に作成する方法は知られていません。しかし、古代の建築物や寺院で発見されたと言われています。もしかしたら......？");
 		gap();
 		gap();
 		add("botania.entry.terrasteelArmor", "テラスチールの防具");

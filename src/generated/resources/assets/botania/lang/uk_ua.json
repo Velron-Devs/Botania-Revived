@@ -702,6 +702,7 @@
   "block.botania.gaia_pylon": "Пілон Ґаї",
   "block.botania.terra_plate": "Плита наземної агломерація",
   "block.botania.enchanter": "Зачаровувач мани",
+  "block.botania.enchanted_soil": "Зачарований ґрунт",
 
   "block.botania.brewery": "Ботанічна бродильня",
   "item.botania.vial": "Флакон з мана-скла",
@@ -864,6 +865,7 @@
   "item.botania.scorched_seeds": "Обпалене насіння пасовищ",
   "item.botania.infused_seeds": "Наповнене насіння пасовищ",
   "item.botania.mutated_seeds": "Мутоване насіння пасовищ",
+  "item.botania.overgrowth_seed": "Насіння розростання",
   "block.botania.dry_grass": "Суха трава",
   "block.botania.golden_grass": "Золота трава",
   "block.botania.vivid_grass": "Яскрава трава",
@@ -2782,6 +2784,10 @@
   "botania.page.manaGear7": "$(item)Нагрудник з манасталі$(0)",
   "botania.page.manaGear8": "$(item)Наголінники з манасталі$(0)",
   "botania.page.manaGear9": "$(item)Чоботи з манасталі$(0)",
+  "botania.entry.overgrowthSeed": "Насіння розростання",
+  "botania.tagline.overgrowthSeed": "Невловимий предмет, який живить квіти",
+  "botania.page.overgrowthSeed0": "$(item)Насіння розростання$(0) — це невловимий предмет, який, посадивши на $(item)Траву$(0), перетворює її на $(item)Зачарований ґрунт$(0). Квіти, висаджені на цьому $(item)Ґрунті$(0), функціонуватимуть із подвійною швидкістю.",
+  "botania.page.overgrowthSeed1": "На жаль, невідомо жодного способу створення цього невловимого насіння. Однак історики нібито помітили їх у стародавніх спорудах і храмах. Можливо...?",
 
   "botania.entry.terrasteelArmor": "Броня з терасталі",
   "botania.tagline.terrasteelArmor": "Алмазна броня з властивостями мани",

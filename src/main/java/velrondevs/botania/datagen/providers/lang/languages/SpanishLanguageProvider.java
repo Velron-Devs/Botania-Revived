@@ -1058,6 +1058,7 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
 		add("block.botania.gaia_pylon", "Pilón de Gaia");
 		add("block.botania.terra_plate", "Placa de aglomeración terrestre");
 		add("block.botania.enchanter", "Encantador de maná");
+		add("block.botania.enchanted_soil", "Suelo encantado");
 		gap();
 		add("block.botania.brewery", "Fermentador botánico");
 		add("item.botania.vial", "Vial de manacristal");
@@ -1229,6 +1230,7 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
 		add("item.botania.scorched_seeds", "Semillas de pasto chamuscadas");
 		add("item.botania.infused_seeds", "Semillas de pasto infundidas");
 		add("item.botania.mutated_seeds", "Semillas de pasto mutadas");
+		add("item.botania.overgrowth_seed", "Semilla de sobrecrecimiento");
 		add("block.botania.dry_grass", "Hierba seca");
 		add("block.botania.golden_grass", "Hierba dorada");
 		add("block.botania.vivid_grass", "Hierba vívida");
@@ -3783,6 +3785,10 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
 		add("botania.page.manaGear7", "El $(item)peto de manacero$(0)");
 		add("botania.page.manaGear8", "Las $(item)grebas de manacero$(0)");
 		add("botania.page.manaGear9", "Las $(item)botas de manacero$(0)");
+		add("botania.entry.overgrowthSeed", "Semilla de sobrecrecimiento");
+		add("botania.tagline.overgrowthSeed", "Un objeto esquivo que potencia las flores");
+		add("botania.page.overgrowthSeed0", "La $(item)semilla de sobrecrecimiento$(0) es un objeto esquivo que, al plantarla en $(item)césped$(0), lo transforma en $(item)suelo encantado$(0). Las flores plantadas en este $(item)suelo encantado$(0) funcionan al doble de su velocidad normal.");
+		add("botania.page.overgrowthSeed1", "Por desgracia, no se conoce ninguna forma de crear estas esquivas semillas. Eso sí, se dice que algunos historiadores las han visto en estructuras y templos antiguos. ¿Quizás...?");
 		gap();
 		gap();
 		add("botania.entry.terrasteelArmor", "Armadura de terracero");
@@ -6003,6 +6009,7 @@ public class SpanishLanguageProvider extends OrderedLanguageProvider {
 		replace("botania.subtitle.vineBallThrow", "La bola de lianas vuela");
 		replace("tag.botania.petals.brown", "Pétalos cafés");
 		replace("tag.botania.shimmering_mushrooms", "Hongos brillantes");
+		replace("botania.page.overgrowthSeed0", "La $(item)semilla de sobrecrecimiento$(0) es un objeto esquivo que, al plantarla en $(item)pasto$(0), lo transforma en $(item)suelo encantado$(0). Las flores plantadas en este $(item)suelo encantado$(0) funcionan al doble de su velocidad normal.");
 		replace("botania.page.welcome0", "$(o)¡Te doy la bienvenida a Botania! Felicidades por la excelente decisión de atar un retoño a un libro. O por haber encontrado este tomo en un cofre, lo que corresponda.$(p)$(o)Puedes moverte por el libro con las flechas de la parte inferior de esta página o pasar las páginas con la rueda del mouse.");
 		replace("botania.page.welcome6", "$(o)¡Y hasta aquí la introducción! ¡Espero que disfrutes jugando con Botania tanto como yo disfruté haciéndolo!$(p)$(o)~Vazkii, autor del mod$(p)$(p)$(o)Para continuar, presiona el botón \"Volver\" de la parte inferior. El clic derecho hace lo mismo.");
 		replace("botania.page.gardenOfGlass0", "En el $(2)Jardín de cristal$(0) nadie puede escucharte gritar.$(p)Estás a solas en el espacio.$(p)Qué emocionante.");

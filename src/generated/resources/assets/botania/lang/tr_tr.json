@@ -810,6 +810,7 @@
   "block.botania.gaia_pylon": "Gaia Pilonu",
   "block.botania.terra_plate": "Karasal Yığınlaşma Plakası",
   "block.botania.enchanter": "Mana Büyüleyici",
+  "block.botania.enchanted_soil": "Büyülü Toprak",
 
   "block.botania.brewery": "Botanical İksir Fabrikası",
   "item.botania.vial": "Mana Camı Şişe",
@@ -972,6 +973,7 @@
   "item.botania.scorched_seeds": "Yanmış Otlak Tohumları",
   "item.botania.infused_seeds": "İnfüze Edilmiş Otlak Tohumları",
   "item.botania.mutated_seeds": "Mutasyona Uğramış Otlak Tohumları",
+  "item.botania.overgrowth_seed": "Aşırı Büyüme Tohumu",
   "block.botania.dry_grass": "Kuru Ot",
   "block.botania.golden_grass": "Altın Ot",
   "block.botania.vivid_grass": "Canlı Ot",

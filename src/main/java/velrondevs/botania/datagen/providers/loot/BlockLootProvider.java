@@ -99,6 +99,7 @@ public class BlockLootProvider implements LootTableSubProvider {
 		functionTable.put(BotaniaBlocks.manaFlame, BlockLootProvider::empty);
 
 		functionTable.put(BotaniaBlocks.cacophonium, b -> genRegular(Blocks.NOTE_BLOCK));
+		functionTable.put(BotaniaBlocks.enchantedSoil, b -> genRegular(Blocks.DIRT));
 		functionTable.put(BotaniaBlocks.enchanter, b -> genRegular(Blocks.LAPIS_BLOCK));
 
 		functionTable.put(BotaniaBlocks.cellBlock, this::genCellBlock);

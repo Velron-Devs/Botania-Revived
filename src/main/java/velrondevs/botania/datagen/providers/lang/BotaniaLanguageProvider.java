@@ -1050,6 +1050,7 @@ public class BotaniaLanguageProvider extends OrderedLanguageProvider {
 		add("block.botania.gaia_pylon", "Gaia Pylon");
 		add("block.botania.terra_plate", "Terrestrial Agglomeration Plate");
 		add("block.botania.enchanter", "Mana Enchanter");
+		add("block.botania.enchanted_soil", "Enchanted Soil");
 		gap();
 		add("block.botania.brewery", "Botanical Brewery");
 		add("item.botania.vial", "Managlass Vial");
@@ -1221,6 +1222,7 @@ public class BotaniaLanguageProvider extends OrderedLanguageProvider {
 		add("item.botania.scorched_seeds", "Scorched Pasture Seeds");
 		add("item.botania.infused_seeds", "Infused Pasture Seeds");
 		add("item.botania.mutated_seeds", "Mutated Pasture Seeds");
+		add("item.botania.overgrowth_seed", "Overgrowth Seed");
 		add("block.botania.dry_grass", "Dry Grass");
 		add("block.botania.golden_grass", "Golden Grass");
 		add("block.botania.vivid_grass", "Vivid Grass");
@@ -3775,6 +3777,10 @@ public class BotaniaLanguageProvider extends OrderedLanguageProvider {
 		add("botania.page.manaGear7", "The $(item)Manasteel Chestplate$(0)");
 		add("botania.page.manaGear8", "The $(item)Manasteel Leggings$(0)");
 		add("botania.page.manaGear9", "The $(item)Manasteel Boots$(0)");
+		add("botania.entry.overgrowthSeed", "Overgrowth Seed");
+		add("botania.tagline.overgrowthSeed", "An elusive object that powers up flowers");
+		add("botania.page.overgrowthSeed0", "An $(item)Overgrowth Seed$(0) is an elusive item that, when planted on $(item)Grass$(0), spells it into $(item)Enchanted Soil$(0). Flowers that are planted on this $(item)Enchanted Soil$(0) will function at twice their normal speed.");
+		add("botania.page.overgrowthSeed1", "Unfortunately, no method of actually creating these elusive seeds is known. They have, however, allegedly been spotted by historians in ancient structures and temples. Perhaps...?");
 		gap();
 		gap();
 		add("botania.entry.terrasteelArmor", "Terrasteel Armor");

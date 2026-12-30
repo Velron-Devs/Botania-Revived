@@ -38,6 +38,9 @@ public final class OmniPotsSoils {
 		if (block == null) {
 			return 0F;
 		}
+		if (block == BotaniaBlocks.enchantedSoil) {
+			return 1.5F;
+		}
 		if (block == BotaniaBlocks.infusedGrass) {
 			return 1.15F;
 		}

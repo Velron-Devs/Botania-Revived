@@ -716,6 +716,7 @@ public class UkrainianLanguageProvider extends OrderedLanguageProvider {
 		add("block.botania.gaia_pylon", "Пілон Ґаї");
 		add("block.botania.terra_plate", "Плита наземної агломерація");
 		add("block.botania.enchanter", "Зачаровувач мани");
+		add("block.botania.enchanted_soil", "Зачарований ґрунт");
 		gap();
 		add("block.botania.brewery", "Ботанічна бродильня");
 		add("item.botania.vial", "Флакон з мана-скла");
@@ -878,6 +879,7 @@ public class UkrainianLanguageProvider extends OrderedLanguageProvider {
 		add("item.botania.scorched_seeds", "Обпалене насіння пасовищ");
 		add("item.botania.infused_seeds", "Наповнене насіння пасовищ");
 		add("item.botania.mutated_seeds", "Мутоване насіння пасовищ");
+		add("item.botania.overgrowth_seed", "Насіння розростання");
 		add("block.botania.dry_grass", "Суха трава");
 		add("block.botania.golden_grass", "Золота трава");
 		add("block.botania.vivid_grass", "Яскрава трава");
@@ -2796,6 +2798,10 @@ public class UkrainianLanguageProvider extends OrderedLanguageProvider {
 		add("botania.page.manaGear7", "$(item)Нагрудник з манасталі$(0)");
 		add("botania.page.manaGear8", "$(item)Наголінники з манасталі$(0)");
 		add("botania.page.manaGear9", "$(item)Чоботи з манасталі$(0)");
+		add("botania.entry.overgrowthSeed", "Насіння розростання");
+		add("botania.tagline.overgrowthSeed", "Невловимий предмет, який живить квіти");
+		add("botania.page.overgrowthSeed0", "$(item)Насіння розростання$(0) — це невловимий предмет, який, посадивши на $(item)Траву$(0), перетворює її на $(item)Зачарований ґрунт$(0). Квіти, висаджені на цьому $(item)Ґрунті$(0), функціонуватимуть із подвійною швидкістю.");
+		add("botania.page.overgrowthSeed1", "На жаль, невідомо жодного способу створення цього невловимого насіння. Однак історики нібито помітили їх у стародавніх спорудах і храмах. Можливо...?");
 		gap();
 		gap();
 		add("botania.entry.terrasteelArmor", "Броня з терасталі");

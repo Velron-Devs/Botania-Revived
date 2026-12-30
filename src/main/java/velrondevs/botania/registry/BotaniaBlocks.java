@@ -54,6 +54,7 @@ import velrondevs.botania.common.block.CacophoniumBlock;
 import velrondevs.botania.common.block.CellularBlock;
 import velrondevs.botania.common.block.CocoonBlock;
 import velrondevs.botania.common.block.CraftyCrateBlock;
+import velrondevs.botania.common.block.EnchantedSoilBlock;
 import velrondevs.botania.common.block.EnderOverseerBlock;
 import velrondevs.botania.common.block.EyeOfTheAncientsBlock;
 import velrondevs.botania.common.block.FakeAirBlock;
@@ -445,6 +446,7 @@ public final class BotaniaBlocks {
 	public static final Block root = new LivingRootBlock(BlockBehaviour.Properties.of().strength(1.2F).sound(SoundType.WOOD));
 	public static final Block felPumpkin = new FelPumpkinBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CARVED_PUMPKIN));
 	public static final Block cocoon = new CocoonBlock(BlockBehaviour.Properties.of().strength(3, 60).sound(SoundType.WOOL));
+	public static final Block enchantedSoil = new EnchantedSoilBlock(BlockBehaviour.Properties.of().strength(0.6F).sound(SoundType.GRASS).mapColor(MapColor.GRASS));
 	public static final Block animatedTorch = new AnimatedTorchBlock(BlockBehaviour.Properties.of().lightLevel(s -> 7).noOcclusion());
 	public static final Block starfield = new StarfieldCreatorBlock(BlockBehaviour.Properties.of().mapColor(DyeColor.PINK).strength(5, 2000).sound(SoundType.METAL));
 
@@ -992,6 +994,7 @@ public final class BotaniaBlocks {
 		r.accept(root, prefix(LibBlockNames.ROOT));
 		r.accept(felPumpkin, prefix(LibBlockNames.FEL_PUMPKIN));
 		r.accept(cocoon, prefix(LibBlockNames.COCOON));
+		r.accept(enchantedSoil, prefix(LibBlockNames.ENCHANTED_SOIL));
 		r.accept(animatedTorch, prefix(LibBlockNames.ANIMATED_TORCH));
 		r.accept(starfield, prefix(LibBlockNames.STARFIELD));
 		r.accept(azulejo0, prefix(LibBlockNames.AZULEJO_PREFIX + 0));
@@ -1455,6 +1458,7 @@ public final class BotaniaBlocks {
 		r.accept(new BlockItem(root, props), BuiltInRegistries.BLOCK.getKey(root));
 		r.accept(new BlockItem(felPumpkin, props), BuiltInRegistries.BLOCK.getKey(felPumpkin));
 		r.accept(new BlockItem(cocoon, props), BuiltInRegistries.BLOCK.getKey(cocoon));
+		r.accept(new BlockItem(enchantedSoil, BotaniaItems.defaultBuilder().rarity(Rarity.RARE)), BuiltInRegistries.BLOCK.getKey(enchantedSoil));
 		r.accept(new BlockItem(animatedTorch, props), BuiltInRegistries.BLOCK.getKey(animatedTorch));
 		r.accept(new BlockItem(starfield, props), BuiltInRegistries.BLOCK.getKey(starfield));
 		r.accept(new BlockItem(azulejo0, props), BuiltInRegistries.BLOCK.getKey(azulejo0));

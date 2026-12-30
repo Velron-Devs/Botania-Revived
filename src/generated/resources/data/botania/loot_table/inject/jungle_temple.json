@@ -9,8 +9,13 @@
           "weight": 25
         },
         {
+          "type": "minecraft:item",
+          "name": "botania:overgrowth_seed",
+          "weight": 5
+        },
+        {
           "type": "minecraft:empty",
-          "weight": 75
+          "weight": 70
         }
       ],
       "name": "main",

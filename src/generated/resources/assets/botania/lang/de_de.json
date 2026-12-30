@@ -786,6 +786,7 @@
   "block.botania.gaia_pylon": "Gaiapylon",
   "block.botania.terra_plate": "Terrestrische Agglomerationsplatte",
   "block.botania.enchanter": "Manaverzauberer",
+  "block.botania.enchanted_soil": "Verzauberter Boden",
 
   "block.botania.brewery": "Botanische Brauerei",
   "item.botania.vial": "Managlasampulle",
@@ -941,6 +942,7 @@
   "item.botania.scorched_seeds": "Verbrannte Weidesamen",
   "item.botania.infused_seeds": "Infundierte Weidesamen",
   "item.botania.mutated_seeds": "Mutierte Weidesamen",
+  "item.botania.overgrowth_seed": "Überwachsender Samen",
   "block.botania.dry_grass": "Trockenes Gras",
   "block.botania.golden_grass": "Goldenes Gras",
   "block.botania.vivid_grass": "Lebendiges Gras",
@@ -2804,6 +2806,10 @@
   "botania.page.manaGear7": "Der $(item)Manastahlharnisch$(0)",
   "botania.page.manaGear8": "Der $(item)Manastahlbeinschutz$(0)",
   "botania.page.manaGear9": "Die $(item)Manastahlstiefel$(0)",
+  "botania.entry.overgrowthSeed": "Überwachsender Samen",
+  "botania.tagline.overgrowthSeed": "Ein seltenes Objekt, das Blumen verstärkt",
+  "botania.page.overgrowthSeed0": "Ein $(item)Überwachsender Samen$(0) ist ein seltenes Objekt, welches $(item)Gras$(0) zu $(item)Verzaubertem Boden$(0) umwandelt, wenn es darauf gepflanzt wird. Viele Blumen, die auf diesem $(item)Verzauberten Boden$(0) gepflanzt werden, arbeiten mit doppelter Geschwindigkeit.",
+  "botania.page.overgrowthSeed1": "Leider ist keine Methode zum tatsächlichen Herstellen dieses seltenen Samens bekannt. Sie wurden jedoch angeblich von Historikern in uralten Bauten und Tempeln gesichtet. Vielleicht...?",
 
   "botania.entry.terrasteelArmor": "Terrastahlrüstung",
   "botania.tagline.terrasteelArmor": "Rüstung auf Netherit-Stufe mit Manastahleigenschafter",

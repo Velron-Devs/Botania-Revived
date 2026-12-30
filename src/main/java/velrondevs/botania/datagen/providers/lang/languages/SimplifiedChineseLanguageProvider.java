@@ -832,6 +832,7 @@ public class SimplifiedChineseLanguageProvider extends OrderedLanguageProvider {
 		add("block.botania.gaia_pylon", "盖亚水晶");
 		add("block.botania.terra_plate", "泰拉凝聚板");
 		add("block.botania.enchanter", "魔力附魔台");
+		add("block.botania.enchanted_soil", "蕴魔土");
 		gap();
 		add("block.botania.brewery", "植物酿造台");
 		add("item.botania.vial", "魔法玻璃小瓶");
@@ -994,6 +995,7 @@ public class SimplifiedChineseLanguageProvider extends OrderedLanguageProvider {
 		add("item.botania.scorched_seeds", "焦土草种");
 		add("item.botania.infused_seeds", "注魔草种");
 		add("item.botania.mutated_seeds", "异变草种");
+		add("item.botania.overgrowth_seed", "增生之种");
 		add("block.botania.dry_grass", "干草地");
 		add("block.botania.golden_grass", "黄金草地");
 		add("block.botania.vivid_grass", "鲜草草地");
@@ -2970,6 +2972,10 @@ public class SimplifiedChineseLanguageProvider extends OrderedLanguageProvider {
 		add("botania.page.manaGear7", "$(item)魔钢胸甲$(0)");
 		add("botania.page.manaGear8", "$(item)魔钢护腿$(0)");
 		add("botania.page.manaGear9", "$(item)魔钢靴子$(0)");
+		add("botania.entry.overgrowthSeed", "增生之种");
+		add("botania.tagline.overgrowthSeed", "被动产能花在这里不会死亡");
+		add("botania.page.overgrowthSeed0", "$(item)增生之种$(0)是一种神奇的东西，可以赋予$(item)草地$(0)以魔力，在世界里右击，就会创造一块$(item)蕴$(0)$(item)魔土$(0)。在$(item)蕴魔土$(0)里扎根的花会以正常2倍的速度工作。");
+		add("botania.page.overgrowthSeed1", "但是还有一个问题。没有创造这种东西的方法存在，但它们会在古遗迹或类似的结构内生成。");
 		gap();
 		gap();
 		add("botania.entry.terrasteelArmor", "泰拉钢护甲");

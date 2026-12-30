@@ -1028,6 +1028,7 @@
   "block.botania.gaia_pylon": "Pilón de Gaia",
   "block.botania.terra_plate": "Placa de aglomeración terrestre",
   "block.botania.enchanter": "Encantador de maná",
+  "block.botania.enchanted_soil": "Suelo encantado",
 
   "block.botania.brewery": "Fermentador botánico",
   "item.botania.vial": "Vial de manacristal",
@@ -1199,6 +1200,7 @@
   "item.botania.scorched_seeds": "Semillas de pasto chamuscadas",
   "item.botania.infused_seeds": "Semillas de pasto infundidas",
   "item.botania.mutated_seeds": "Semillas de pasto mutadas",
+  "item.botania.overgrowth_seed": "Semilla de sobrecrecimiento",
   "block.botania.dry_grass": "Hierba seca",
   "block.botania.golden_grass": "Hierba dorada",
   "block.botania.vivid_grass": "Hierba vívida",
@@ -3753,6 +3755,10 @@
   "botania.page.manaGear7": "El $(item)peto de manacero$(0)",
   "botania.page.manaGear8": "Las $(item)grebas de manacero$(0)",
   "botania.page.manaGear9": "Las $(item)botas de manacero$(0)",
+  "botania.entry.overgrowthSeed": "Semilla de sobrecrecimiento",
+  "botania.tagline.overgrowthSeed": "Un objeto esquivo que potencia las flores",
+  "botania.page.overgrowthSeed0": "La $(item)semilla de sobrecrecimiento$(0) es un objeto esquivo que, al plantarla en $(item)césped$(0), lo transforma en $(item)suelo encantado$(0). Las flores plantadas en este $(item)suelo encantado$(0) funcionan al doble de su velocidad normal.",
+  "botania.page.overgrowthSeed1": "Por desgracia, no se conoce ninguna forma de crear estas esquivas semillas. Eso sí, se dice que algunos historiadores las han visto en estructuras y templos antiguos. ¿Quizás...?",
 
   "botania.entry.terrasteelArmor": "Armadura de terracero",
   "botania.tagline.terrasteelArmor": "Armadura de nivel netherita con propiedades de manacero",
