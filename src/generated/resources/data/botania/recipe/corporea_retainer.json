@@ -1,9 +1,15 @@
 {
-  "type": "minecraft:crafting_shapeless",
+  "type": "minecraft:crafting_shaped",
   "category": "redstone",
-  "ingredients": [
-    "#c:chests/wooden",
-    "botania:corporea_spark"
+  "key": {
+    "C": "botania:corporea_block",
+    "E": "#botania:ender_essence_or_air",
+    "T": "minecraft:redstone_torch"
+  },
+  "pattern": [
+    "CTC",
+    "CEC",
+    "CCC"
   ],
   "result": {
     "id": "botania:corporea_retainer"

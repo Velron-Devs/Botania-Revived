@@ -1,0 +1,13 @@
+{
+  "type": "botania:mana_infusion",
+  "catalyst": {
+    "type": "block",
+    "block": "botania:alchemy_catalyst"
+  },
+  "group": "botania:sapling_cycle",
+  "input": "minecraft:oak_sapling",
+  "mana": 12000,
+  "output": {
+    "id": "minecraft:dark_oak_sapling"
+  }
+}

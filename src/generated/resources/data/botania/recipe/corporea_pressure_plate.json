@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "#": "botania:corporea_block"
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "id": "botania:corporea_pressure_plate"
+  }
+}

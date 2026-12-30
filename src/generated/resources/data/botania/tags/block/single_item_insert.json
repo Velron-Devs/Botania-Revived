@@ -1,5 +1,6 @@
 {
   "values": [
+    "minecraft:crafter",
     {
       "id": "quark:crafter",
       "required": false

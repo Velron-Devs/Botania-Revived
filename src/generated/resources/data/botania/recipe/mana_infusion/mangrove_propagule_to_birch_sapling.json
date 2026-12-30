@@ -1,0 +1,13 @@
+{
+  "type": "botania:mana_infusion",
+  "catalyst": {
+    "type": "block",
+    "block": "botania:alchemy_catalyst"
+  },
+  "group": "botania:sapling_cycle",
+  "input": "minecraft:mangrove_propagule",
+  "mana": 12000,
+  "output": {
+    "id": "minecraft:birch_sapling"
+  }
+}

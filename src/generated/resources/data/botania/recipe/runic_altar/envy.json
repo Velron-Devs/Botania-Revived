@@ -1,10 +1,12 @@
 {
   "type": "botania:runic_altar",
+  "catalysts": [
+    "botania:rune_winter",
+    "botania:rune_water"
+  ],
   "ingredients": [
     "#botania:mana_diamond_gems",
     "#botania:mana_diamond_gems",
-    "botania:rune_winter",
-    "botania:rune_water",
     "botania:quartz_mana"
   ],
   "mana": 12000,

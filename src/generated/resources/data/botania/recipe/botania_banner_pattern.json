@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:paper",
+    "botania:tiny_potato",
+    "#botania:terrasteel_ingots"
+  ],
+  "result": {
+    "id": "botania:botania_banner_pattern"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:paper",
+    [
+      "botania:spark_upgrade_dispersive",
+      "botania:spark_upgrade_dominant",
+      "botania:spark_upgrade_recessive",
+      "botania:spark_upgrade_isolated"
+    ]
+  ],
+  "result": {
+    "id": "botania:spark_augments_banner_pattern"
+  }
+}

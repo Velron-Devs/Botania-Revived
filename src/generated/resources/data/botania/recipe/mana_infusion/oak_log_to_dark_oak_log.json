@@ -1,0 +1,13 @@
+{
+  "type": "botania:mana_infusion",
+  "catalyst": {
+    "type": "block",
+    "block": "botania:alchemy_catalyst"
+  },
+  "group": "botania:log_cycle",
+  "input": "minecraft:oak_log",
+  "mana": 40,
+  "output": {
+    "id": "minecraft:dark_oak_log"
+  }
+}

@@ -2,14 +2,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "redstone",
   "key": {
-    "C": "botania:corporea_spark",
-    "G": "botania:elf_glass",
-    "W": "#botania:dreamwood_logs"
+    "C": "botania:corporea_block",
+    "E": "#botania:elementium_ingots",
+    "G": "botania:elf_glass"
   },
   "pattern": [
-    "C",
-    "G",
-    "W"
+    " G ",
+    "GCG",
+    " E "
   ],
   "result": {
     "id": "botania:corporea_crystal_cube"

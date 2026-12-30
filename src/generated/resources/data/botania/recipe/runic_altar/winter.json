@@ -1,8 +1,10 @@
 {
   "type": "botania:runic_altar",
-  "ingredients": [
+  "catalysts": [
     "botania:rune_water",
-    "botania:rune_earth",
+    "botania:rune_earth"
+  ],
+  "ingredients": [
     "minecraft:snow_block",
     "minecraft:snow_block",
     "#minecraft:wool",

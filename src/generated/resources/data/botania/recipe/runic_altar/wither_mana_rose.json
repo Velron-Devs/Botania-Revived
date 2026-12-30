@@ -1,16 +1,18 @@
 {
   "type": "botania:runic_altar",
+  "catalysts": [
+    "botania:rune_pride",
+    "botania:rune_deception",
+    "botania:rune_fire",
+    "botania:rune_water"
+  ],
   "ingredients": [
     "botania:unactivated_wither_mana_rose",
     "#botania:mana_diamond_gems",
     "botania:mana_pearl",
     "#botania:mana_dusts",
     "botania:loonium",
-    "botania:daybloom_motif",
-    "botania:rune_pride",
-    "botania:rune_deception",
-    "botania:rune_fire",
-    "botania:rune_water"
+    "botania:daybloom_motif"
   ],
   "mana": 20000,
   "output": {

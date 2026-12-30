@@ -1,8 +1,10 @@
 {
   "type": "botania:runic_altar",
-  "ingredients": [
+  "catalysts": [
     "botania:rune_fire",
-    "botania:rune_air",
+    "botania:rune_air"
+  ],
+  "ingredients": [
     "#minecraft:leaves",
     "#minecraft:leaves",
     "#minecraft:leaves",

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:paper",
+    [
+      "botania:manasteel_pick",
+      "botania:manasteel_axe",
+      "botania:manasteel_shovel",
+      "botania:manasteel_hoe",
+      "botania:manasteel_sword"
+    ]
+  ],
+  "result": {
+    "id": "botania:tools_banner_pattern"
+  }
+}

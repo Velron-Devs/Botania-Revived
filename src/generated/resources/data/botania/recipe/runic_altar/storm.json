@@ -1,8 +1,10 @@
 {
   "type": "botania:runic_altar",
-  "ingredients": [
+  "catalysts": [
     "botania:rune_air",
-    "botania:rune_water",
+    "botania:rune_water"
+  ],
+  "ingredients": [
     "minecraft:lightning_rod",
     "botania:mana_pearl"
   ],

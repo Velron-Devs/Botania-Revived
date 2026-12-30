@@ -1,9 +1,21 @@
 {
-  "type": "minecraft:crafting_shapeless",
+  "type": "minecraft:crafting_shaped",
   "category": "redstone",
-  "ingredients": [
-    "minecraft:dropper",
-    "botania:corporea_spark"
+  "key": {
+    "C": "botania:corporea_block",
+    "E": {
+      "neoforge:ingredient_type": "neoforge:compound",
+      "children": [
+        "#botania:ender_essences",
+        "#botania:ender_essence_or_air"
+      ]
+    },
+    "R": "minecraft:redstone"
+  },
+  "pattern": [
+    "CCC",
+    "CEC",
+    "CRC"
   ],
   "result": {
     "id": "botania:corporea_funnel"

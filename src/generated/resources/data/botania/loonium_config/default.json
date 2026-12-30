@@ -81,6 +81,11 @@
       "weight": 59
     },
     {
+      "type": "minecraft:bogged",
+      "equipmentTable": "botania:equipment/loonium/weapon_bow",
+      "weight": 40
+    },
+    {
       "type": "minecraft:skeleton",
       "equipmentTable": "botania:equipment/loonium/weapon_bow",
       "weight": 529

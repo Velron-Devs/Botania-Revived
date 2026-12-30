@@ -1,7 +1,9 @@
 {
   "type": "botania:runic_altar",
+  "catalysts": [
+    "botania:rune_mana"
+  ],
   "ingredients": [
-    "botania:rune_mana",
     "minecraft:glowstone_dust",
     "minecraft:glowstone_dust",
     "#botania:manasteel_ingots"

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "#": "botania:metamorphic_mountain_stone"
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "id": "botania:metamorphic_mountain_stone_pressure_plate"
+  }
+}

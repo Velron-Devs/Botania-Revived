@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "#": "botania:shimmerrock"
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "id": "botania:shimmerrock_pressure_plate"
+  }
+}

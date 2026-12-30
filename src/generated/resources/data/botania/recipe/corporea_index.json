@@ -3,13 +3,13 @@
   "category": "redstone",
   "key": {
     "A": "#botania:ender_essence_or_air",
+    "C": "botania:corporea_block",
     "D": "#botania:dragonstone_gems",
-    "O": "minecraft:obsidian",
-    "S": "botania:corporea_spark"
+    "O": "minecraft:obsidian"
   },
   "pattern": [
     "AOA",
-    "OSO",
+    "OCO",
     "DOD"
   ],
   "result": {

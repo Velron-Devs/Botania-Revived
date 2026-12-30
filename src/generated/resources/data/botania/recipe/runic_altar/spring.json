@@ -1,8 +1,10 @@
 {
   "type": "botania:runic_altar",
-  "ingredients": [
+  "catalysts": [
     "botania:rune_water",
-    "botania:rune_fire",
+    "botania:rune_fire"
+  ],
+  "ingredients": [
     "#minecraft:saplings",
     "#minecraft:saplings",
     "#minecraft:saplings",

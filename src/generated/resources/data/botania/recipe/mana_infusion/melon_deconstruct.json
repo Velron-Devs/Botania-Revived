@@ -1,0 +1,14 @@
+{
+  "type": "botania:mana_infusion",
+  "catalyst": {
+    "type": "block",
+    "block": "botania:alchemy_catalyst"
+  },
+  "group": "botania:lossless_deconstruction",
+  "input": "minecraft:melon",
+  "mana": 36,
+  "output": {
+    "count": 9,
+    "id": "minecraft:melon_slice"
+  }
+}

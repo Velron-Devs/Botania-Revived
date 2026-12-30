@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:paper",
+    "#minecraft:fishes",
+    "#botania:mystical_flowers",
+    "#minecraft:saplings"
+  ],
+  "result": {
+    "id": "botania:materials_banner_pattern"
+  }
+}

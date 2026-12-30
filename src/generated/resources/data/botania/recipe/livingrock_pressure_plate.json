@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "#": "botania:livingrock"
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "id": "botania:livingrock_pressure_plate"
+  }
+}

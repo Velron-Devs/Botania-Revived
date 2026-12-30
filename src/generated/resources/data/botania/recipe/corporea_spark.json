@@ -4,7 +4,13 @@
   "ingredients": [
     "botania:spark",
     "botania:pixie_dust",
-    "#botania:ender_essence_or_air"
+    {
+      "neoforge:ingredient_type": "neoforge:compound",
+      "children": [
+        "#botania:ender_essences",
+        "#botania:ender_essence_or_air"
+      ]
+    }
   ],
   "result": {
     "count": 4,

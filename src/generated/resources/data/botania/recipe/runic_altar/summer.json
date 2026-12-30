@@ -1,8 +1,10 @@
 {
   "type": "botania:runic_altar",
-  "ingredients": [
+  "catalysts": [
     "botania:rune_earth",
-    "botania:rune_air",
+    "botania:rune_air"
+  ],
+  "ingredients": [
     "#minecraft:sand",
     "#minecraft:sand",
     "minecraft:slime_ball",
