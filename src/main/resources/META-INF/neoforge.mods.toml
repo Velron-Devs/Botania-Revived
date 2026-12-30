@@ -169,11 +169,3 @@ file="META-INF/accesstransformer.cfg"
     versionRange="[6.0.0,)"
     ordering="AFTER"
     side="BOTH"
-
-[[dependencies.${mod_id}]]
-    modId="punchy"
-    type="incompatible"
-    reason="Punchy! (first-person animations) causes jerky animations with the activated Terra Shatterer and Gaia Shatterer."
-    versionRange="[0,)"
-    ordering="NONE"
-    side="CLIENT"

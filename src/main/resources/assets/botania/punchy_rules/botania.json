@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "equip": {
+        "items": ["botania:*"],
+        "ignore_components": ["minecraft:custom_data", "minecraft:rarity"]
+      }
+    }
+  ]
+}
