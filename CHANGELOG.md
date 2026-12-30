@@ -1,5 +1,18 @@
 # ⚡ Botania Revived — Changelog
 
+## 🚀 [3.0.12-1.21.1] 30/12/2026 16:58
+
+### Additions
+- The configuration is now split into files in config/botania: modules-toggle.toml, common-toggle.toml, botania-server.toml, General-config.toml, backpacks-stats.toml and chests-stats.toml. Your old botania-common.toml and botania-client.toml are migrated automatically on the first start (a .pre-migration.bak copy is kept).
+- Sophisticated Backpacks and Storage: the inventory slots and upgrade slots of every Botania backpack and chest tier, and the multiplier of every Botania stack upgrade, can now be changed in backpacks-stats.toml and chests-stats.toml.
+- Punchy! compatibility: a rule file stops the equip animation from restarting every time the mana of a Botania item changes, so Punchy is no longer marked as incompatible (#44).
+
+### Fixes
+-
+
+### Lineas de codigo cambiadas
++820 −197
+
 ## 🚀 [3.0.11-1.21.1] 29/12/2026 21:18
 
 ### Additions
