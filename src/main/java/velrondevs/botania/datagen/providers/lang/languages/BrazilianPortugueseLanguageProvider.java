@@ -831,6 +831,7 @@ public class BrazilianPortugueseLanguageProvider extends OrderedLanguageProvider
 		add("block.botania.gaia_pylon", "Pilão de Gaia");
 		add("block.botania.terra_plate", "Placa de Aglomeração Terrestre");
 		add("block.botania.enchanter", "Encantador de Mana");
+		add("block.botania.enchanted_soil", "Solo Encantado");
 		gap();
 		add("block.botania.brewery", "Fermentador Botânico");
 		add("item.botania.vial", "Garrafa de Vidro de Mana");
@@ -993,6 +994,7 @@ public class BrazilianPortugueseLanguageProvider extends OrderedLanguageProvider
 		add("item.botania.scorched_seeds", "Sementes de Pasto Queimado");
 		add("item.botania.infused_seeds", "Sementes de Pasto Infuso");
 		add("item.botania.mutated_seeds", "Sementes de Pasto Mutante");
+		add("item.botania.overgrowth_seed", "Semente do Encanto");
 		add("block.botania.dry_grass", "Grama Seca");
 		add("block.botania.golden_grass", "Grama Dourada");
 		add("block.botania.vivid_grass", "Grama Vívida");
@@ -2969,6 +2971,10 @@ public class BrazilianPortugueseLanguageProvider extends OrderedLanguageProvider
 		add("botania.page.manaGear7", "O $(item)Peitoral de Aço-Mana$(0)");
 		add("botania.page.manaGear8", "As $(item)Calças de Aço-Mana$(0)");
 		add("botania.page.manaGear9", "As $(item)Botas de Aço-Mana$(0)");
+		add("botania.entry.overgrowthSeed", "Semente do Encanto");
+		add("botania.tagline.overgrowthSeed", "Um objeto raro que potencializa as flores");
+		add("botania.page.overgrowthSeed0", "A $(item)Semente do Encanto$(0) é um item raro que, quando plantada em $(item)Grama$(0), a transforma em $(item)Solo Encantado$(0).$(br2)Flores que são plantadas em $(item)Solo Encantado$(0) funcionarão com o dobro da velocidade normal.");
+		add("botania.page.overgrowthSeed1", "Infelizmente, nenhum método de criar essas sementes raras é atualmente conhecido. $(br2)Elas, entretanto, alegadamente tem sido encontradas por historiadores em estruturas antigas e templos. Será que...?");
 		gap();
 		gap();
 		add("botania.entry.terrasteelArmor", "Armadura de Aço-Terra");

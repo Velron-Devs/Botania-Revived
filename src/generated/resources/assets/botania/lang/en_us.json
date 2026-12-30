@@ -1049,6 +1049,7 @@
   "block.botania.gaia_pylon": "Gaia Pylon",
   "block.botania.terra_plate": "Terrestrial Agglomeration Plate",
   "block.botania.enchanter": "Mana Enchanter",
+  "block.botania.enchanted_soil": "Enchanted Soil",
 
   "block.botania.brewery": "Botanical Brewery",
   "item.botania.vial": "Managlass Vial",
@@ -1220,6 +1221,7 @@
   "item.botania.scorched_seeds": "Scorched Pasture Seeds",
   "item.botania.infused_seeds": "Infused Pasture Seeds",
   "item.botania.mutated_seeds": "Mutated Pasture Seeds",
+  "item.botania.overgrowth_seed": "Overgrowth Seed",
   "block.botania.dry_grass": "Dry Grass",
   "block.botania.golden_grass": "Golden Grass",
   "block.botania.vivid_grass": "Vivid Grass",
@@ -3777,6 +3779,10 @@
   "botania.page.manaGear7": "The $(item)Manasteel Chestplate$(0)",
   "botania.page.manaGear8": "The $(item)Manasteel Leggings$(0)",
   "botania.page.manaGear9": "The $(item)Manasteel Boots$(0)",
+  "botania.entry.overgrowthSeed": "Overgrowth Seed",
+  "botania.tagline.overgrowthSeed": "An elusive object that powers up flowers",
+  "botania.page.overgrowthSeed0": "An $(item)Overgrowth Seed$(0) is an elusive item that, when planted on $(item)Grass$(0), spells it into $(item)Enchanted Soil$(0). Flowers that are planted on this $(item)Enchanted Soil$(0) will function at twice their normal speed.",
+  "botania.page.overgrowthSeed1": "Unfortunately, no method of actually creating these elusive seeds is known. They have, however, allegedly been spotted by historians in ancient structures and temples. Perhaps...?",
 
   "botania.entry.terrasteelArmor": "Terrasteel Armor",
   "botania.tagline.terrasteelArmor": "Netherite-tier armor with Manasteel properties",

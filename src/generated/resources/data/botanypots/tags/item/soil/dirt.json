@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "botania:enchanted_soil",
     "botania:dry_grass",
     "botania:golden_grass",
     "botania:vivid_grass",

@@ -696,6 +696,7 @@
   "block.botania.gaia_pylon": "ガイアの支柱",
   "block.botania.terra_plate": "大地性集結プレート",
   "block.botania.enchanter": "マナエンチャンター",
+  "block.botania.enchanted_soil": "エンチャントされた土",
 
   "block.botania.brewery": "ボタニア醸造台",
   "item.botania.vial": "マナガラスの小瓶",
@@ -858,6 +859,7 @@
   "item.botania.scorched_seeds": "枯れた牧草の種",
   "item.botania.infused_seeds": "マナで満たされた牧草の種",
   "item.botania.mutated_seeds": "変異した牧草の種",
+  "item.botania.overgrowth_seed": "育ちすぎた種",
   "block.botania.dry_grass": "乾燥した草ブロック",
   "block.botania.golden_grass": "金色の草ブロック",
   "block.botania.vivid_grass": "鮮やかな草ブロック",
@@ -2752,6 +2754,10 @@
   "botania.page.manaGear7": "$(item)マナスチールのチェストプレート$(0)",
   "botania.page.manaGear8": "$(item)マナスチールのレギンス$(0)",
   "botania.page.manaGear9": "$(item)マナスチールのブーツ$(0)",
+  "botania.entry.overgrowthSeed": "育ちすぎた種",
+  "botania.tagline.overgrowthSeed": "花をパワーアップさせる捉えどころのないアイテム",
+  "botania.page.overgrowthSeed0": "$(item)育ちすぎた種$(0)は、$(item)草ブロック$(0)に植えると$(item)エンチャントされた土$(0)に変化する不思議なアイテムです。この土に植えられた花は、通常の2倍の速さで成長します。",
+  "botania.page.overgrowthSeed1": "残念ながら、この捉えどころのない種を実際に作成する方法は知られていません。しかし、古代の建築物や寺院で発見されたと言われています。もしかしたら......？",
 
   "botania.entry.terrasteelArmor": "テラスチールの防具",
   "botania.tagline.terrasteelArmor": "テラスチールの特性を備えたダイヤ級アーマー",

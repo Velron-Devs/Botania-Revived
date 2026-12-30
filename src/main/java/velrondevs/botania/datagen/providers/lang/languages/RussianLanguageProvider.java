@@ -831,6 +831,7 @@ public class RussianLanguageProvider extends OrderedLanguageProvider {
 		add("block.botania.gaia_pylon", "Пилон духа Гайи");
 		add("block.botania.terra_plate", "Теллурическая агломерационная пластина");
 		add("block.botania.enchanter", "Мана-чарователь");
+		add("block.botania.enchanted_soil", "Зачарованная почва");
 		gap();
 		add("block.botania.brewery", "Ботанический отварщик");
 		add("item.botania.vial", "Манастальной флакон");
@@ -993,6 +994,7 @@ public class RussianLanguageProvider extends OrderedLanguageProvider {
 		add("item.botania.scorched_seeds", "Опалённое луговое семя");
 		add("item.botania.infused_seeds", "Заряженное луговое семя");
 		add("item.botania.mutated_seeds", "Мутировавшее луговое семя");
+		add("item.botania.overgrowth_seed", "Семя разрастания");
 		add("block.botania.dry_grass", "Сухая трава");
 		add("block.botania.golden_grass", "Золотая трава");
 		add("block.botania.vivid_grass", "Яркая трава");
@@ -2969,6 +2971,10 @@ public class RussianLanguageProvider extends OrderedLanguageProvider {
 		add("botania.page.manaGear7", "$(item)Манастальной нагрудник$(0)");
 		add("botania.page.manaGear8", "$(item)Манастальные поножи$(0)");
 		add("botania.page.manaGear9", "$(item)Манастальные ботинки$(0)");
+		add("botania.entry.overgrowthSeed", "Семя разрастания");
+		add("botania.tagline.overgrowthSeed", "Таинственный предмет, ускоряющий работу цветов");
+		add("botania.page.overgrowthSeed0", "$(item)Семя разрастания$(0) — мистический предмет, способный зачаровать $(item)дёрн$(0), если посадить его в почву (на [$(k:use)] по $(item)дёрну$(0)). Цветы, посаженные на $(item)зачарованной почве$(0), работают в два раза быстрее от нормальной скорости.");
+		add("botania.page.overgrowthSeed1", "Однако, есть одна проблема. $(p)Не существует известного способа создания семян. Однако их, по слухам, находили искатели сокровищ в древних сооружениях и храмах. Возможно, стоит начать поиски оттуда.");
 		gap();
 		gap();
 		add("botania.entry.terrasteelArmor", "Террастальная броня");

@@ -97,6 +97,7 @@ public class FrenchLanguageProvider extends OrderedLanguageProvider {
 		add("_comment.orechid.exp", "Jasmin + Minerai");
 		add("_comment.orechidIgnem.alt", "Jasminerai igné, Jasminerai ignem");
 		add("_comment.orechidIgnem.exp", "Jasmin + Minerai + Ardent");
+		add("_comment.overgrowthSeed.alt", "Graine de surcroissance");
 		add("_comment.poem.info", "Oui putain, décasyllabe qui rime");
 		add("_comment.pollidisiac.exp", "Pollinisation + Aphrodisiaque");
 		add("_comment.poolCart1.alt", "Afin de transférer du $(thing)mana$(0), d'un $(l:mana/pool)bassin de mana$(/l) à un $(item)wagonnet$(0), vous devrez utiliser une $(item)pompe à mana$(0).$(p)Attention, ces $(item)pompes$(0) sont extrêmement puissantes; si vous ne vérifiez pas que vous avez assez de place de recevoir cet afflux de $(thing)mana$(0), alors vous perdrez tout ce qui déborde.");
@@ -827,6 +828,7 @@ public class FrenchLanguageProvider extends OrderedLanguageProvider {
 		add("block.botania.gaia_pylon", "Pylône Gaïa");
 		add("block.botania.terra_plate", "Plaque d'agglomération terrestre");
 		add("block.botania.enchanter", "Enchanteur de mana");
+		add("block.botania.enchanted_soil", "Herbe enchantée");
 		gap();
 		add("block.botania.brewery", "Alambic botanique");
 		add("item.botania.vial", "Fiole en verre de mana");
@@ -989,6 +991,7 @@ public class FrenchLanguageProvider extends OrderedLanguageProvider {
 		add("item.botania.scorched_seeds", "Graines ardentes");
 		add("item.botania.infused_seeds", "Graines azur");
 		add("item.botania.mutated_seeds", "Graines mutantes");
+		add("item.botania.overgrowth_seed", "Graine enchantée");
 		add("block.botania.dry_grass", "Herbe sèche");
 		add("block.botania.golden_grass", "Herbe dorée");
 		add("block.botania.vivid_grass", "Herbe humide");
@@ -2879,6 +2882,10 @@ public class FrenchLanguageProvider extends OrderedLanguageProvider {
 		add("botania.page.manaGear7", "Fabriquer le $(item)plastron$(0)");
 		add("botania.page.manaGear8", "Fabriquer les $(item)jambières$(0)");
 		add("botania.page.manaGear9", "Fabriquer les $(item)bottes$(0)");
+		add("botania.entry.overgrowthSeed", "Graine enchantée");
+		add("botania.tagline.overgrowthSeed", "TAGLINE");
+		add("botania.page.overgrowthSeed0", "Les légendes parlent d'une graine mystérieuse: la $(item)graine enchantée$(0). Cependant, il n'existe pas de moyen connu pour en cultiver.$(p)Néanmoins, il est connu que cette $(item)graine$(0) peut transformer un $(item)bloc d'herbe$(0) en $(item)herbe enchantée$(0). Ce qui va multiplier par deux la vitesse d'une $(l)$(t:fonctionnelle ou génératrice)fleur$() plantée dessus.");
+		add("botania.page.overgrowthSeed1", "Tout comme pour le $(l:basics/black_lotus)lotus noir$(/l), il est absolument nécessaire d'aller dans d'anciennes ruines pour espérer en trouver.");
 		gap();
 		gap();
 		add("botania.entry.terrasteelArmor", "Armure en terracier");

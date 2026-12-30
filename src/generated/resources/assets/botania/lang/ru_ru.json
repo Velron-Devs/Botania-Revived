@@ -817,6 +817,7 @@
   "block.botania.gaia_pylon": "Пилон духа Гайи",
   "block.botania.terra_plate": "Теллурическая агломерационная пластина",
   "block.botania.enchanter": "Мана-чарователь",
+  "block.botania.enchanted_soil": "Зачарованная почва",
 
   "block.botania.brewery": "Ботанический отварщик",
   "item.botania.vial": "Манастальной флакон",
@@ -979,6 +980,7 @@
   "item.botania.scorched_seeds": "Опалённое луговое семя",
   "item.botania.infused_seeds": "Заряженное луговое семя",
   "item.botania.mutated_seeds": "Мутировавшее луговое семя",
+  "item.botania.overgrowth_seed": "Семя разрастания",
   "block.botania.dry_grass": "Сухая трава",
   "block.botania.golden_grass": "Золотая трава",
   "block.botania.vivid_grass": "Яркая трава",
@@ -2955,6 +2957,10 @@
   "botania.page.manaGear7": "$(item)Манастальной нагрудник$(0)",
   "botania.page.manaGear8": "$(item)Манастальные поножи$(0)",
   "botania.page.manaGear9": "$(item)Манастальные ботинки$(0)",
+  "botania.entry.overgrowthSeed": "Семя разрастания",
+  "botania.tagline.overgrowthSeed": "Таинственный предмет, ускоряющий работу цветов",
+  "botania.page.overgrowthSeed0": "$(item)Семя разрастания$(0) — мистический предмет, способный зачаровать $(item)дёрн$(0), если посадить его в почву (на [$(k:use)] по $(item)дёрну$(0)). Цветы, посаженные на $(item)зачарованной почве$(0), работают в два раза быстрее от нормальной скорости.",
+  "botania.page.overgrowthSeed1": "Однако, есть одна проблема. $(p)Не существует известного способа создания семян. Однако их, по слухам, находили искатели сокровищ в древних сооружениях и храмах. Возможно, стоит начать поиски оттуда.",
 
   "botania.entry.terrasteelArmor": "Террастальная броня",
   "botania.tagline.terrasteelArmor": "Броня с защитой незерита и магическими свойствами манастали",

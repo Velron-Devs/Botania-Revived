@@ -246,6 +246,13 @@ public class BotaniaEmiPlugin implements EmiPlugin {
 				.supportsRecipeTree(false)
 				.build()));
 
+		registry.addRecipe(EmiWorldInteractionRecipe.builder()
+				.leftInput(EmiStack.of(Blocks.GRASS_BLOCK))
+				.rightInput(EmiStack.of(BotaniaItems.overgrowthSeed), false)
+				.output(EmiStack.of(BotaniaBlocks.enchantedSoil))
+				.id(BuiltInRegistries.BLOCK.getKey(BotaniaBlocks.enchantedSoil).withPrefix("/world/grass_conversion/"))
+				.build());
+
 		Map.of(
 				BotaniaItems.dirtRod, EmiStack.of(Blocks.DIRT),
 				BotaniaItems.skyDirtRod, EmiStack.of(Blocks.DIRT),

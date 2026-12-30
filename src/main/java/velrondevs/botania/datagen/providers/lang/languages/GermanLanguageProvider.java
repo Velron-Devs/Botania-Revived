@@ -800,6 +800,7 @@ public class GermanLanguageProvider extends OrderedLanguageProvider {
 		add("block.botania.gaia_pylon", "Gaiapylon");
 		add("block.botania.terra_plate", "Terrestrische Agglomerationsplatte");
 		add("block.botania.enchanter", "Manaverzauberer");
+		add("block.botania.enchanted_soil", "Verzauberter Boden");
 		gap();
 		add("block.botania.brewery", "Botanische Brauerei");
 		add("item.botania.vial", "Managlasampulle");
@@ -955,6 +956,7 @@ public class GermanLanguageProvider extends OrderedLanguageProvider {
 		add("item.botania.scorched_seeds", "Verbrannte Weidesamen");
 		add("item.botania.infused_seeds", "Infundierte Weidesamen");
 		add("item.botania.mutated_seeds", "Mutierte Weidesamen");
+		add("item.botania.overgrowth_seed", "Überwachsender Samen");
 		add("block.botania.dry_grass", "Trockenes Gras");
 		add("block.botania.golden_grass", "Goldenes Gras");
 		add("block.botania.vivid_grass", "Lebendiges Gras");
@@ -2818,6 +2820,10 @@ public class GermanLanguageProvider extends OrderedLanguageProvider {
 		add("botania.page.manaGear7", "Der $(item)Manastahlharnisch$(0)");
 		add("botania.page.manaGear8", "Der $(item)Manastahlbeinschutz$(0)");
 		add("botania.page.manaGear9", "Die $(item)Manastahlstiefel$(0)");
+		add("botania.entry.overgrowthSeed", "Überwachsender Samen");
+		add("botania.tagline.overgrowthSeed", "Ein seltenes Objekt, das Blumen verstärkt");
+		add("botania.page.overgrowthSeed0", "Ein $(item)Überwachsender Samen$(0) ist ein seltenes Objekt, welches $(item)Gras$(0) zu $(item)Verzaubertem Boden$(0) umwandelt, wenn es darauf gepflanzt wird. Viele Blumen, die auf diesem $(item)Verzauberten Boden$(0) gepflanzt werden, arbeiten mit doppelter Geschwindigkeit.");
+		add("botania.page.overgrowthSeed1", "Leider ist keine Methode zum tatsächlichen Herstellen dieses seltenen Samens bekannt. Sie wurden jedoch angeblich von Historikern in uralten Bauten und Tempeln gesichtet. Vielleicht...?");
 		gap();
 		gap();
 		add("botania.entry.terrasteelArmor", "Terrastahlrüstung");

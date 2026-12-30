@@ -824,6 +824,7 @@ public class TurkishLanguageProvider extends OrderedLanguageProvider {
 		add("block.botania.gaia_pylon", "Gaia Pilonu");
 		add("block.botania.terra_plate", "Karasal Yığınlaşma Plakası");
 		add("block.botania.enchanter", "Mana Büyüleyici");
+		add("block.botania.enchanted_soil", "Büyülü Toprak");
 		gap();
 		add("block.botania.brewery", "Botanical İksir Fabrikası");
 		add("item.botania.vial", "Mana Camı Şişe");
@@ -986,6 +987,7 @@ public class TurkishLanguageProvider extends OrderedLanguageProvider {
 		add("item.botania.scorched_seeds", "Yanmış Otlak Tohumları");
 		add("item.botania.infused_seeds", "İnfüze Edilmiş Otlak Tohumları");
 		add("item.botania.mutated_seeds", "Mutasyona Uğramış Otlak Tohumları");
+		add("item.botania.overgrowth_seed", "Aşırı Büyüme Tohumu");
 		add("block.botania.dry_grass", "Kuru Ot");
 		add("block.botania.golden_grass", "Altın Ot");
 		add("block.botania.vivid_grass", "Canlı Ot");

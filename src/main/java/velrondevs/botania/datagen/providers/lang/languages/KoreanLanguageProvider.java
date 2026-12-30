@@ -834,6 +834,7 @@ public class KoreanLanguageProvider extends OrderedLanguageProvider {
 		add("block.botania.gaia_pylon", "가이아의 수정탑");
 		add("block.botania.terra_plate", "테라스틸 집적 판");
 		add("block.botania.enchanter", "마나 마법 부여기");
+		add("block.botania.enchanted_soil", "마법이 부여된 흙");
 		gap();
 		add("block.botania.brewery", "식물학 양조기");
 		add("item.botania.vial", "마나유리 물약병");
@@ -996,6 +997,7 @@ public class KoreanLanguageProvider extends OrderedLanguageProvider {
 		add("item.botania.scorched_seeds", "그을린 초원의 씨");
 		add("item.botania.infused_seeds", "주입된 초원의 씨");
 		add("item.botania.mutated_seeds", "변이된 초원의 씨");
+		add("item.botania.overgrowth_seed", "과성장 씨앗");
 		add("block.botania.dry_grass", "메마른 잔디");
 		add("block.botania.golden_grass", "황금빛 잔디");
 		add("block.botania.vivid_grass", "생생한 잔디");
@@ -2977,6 +2979,10 @@ public class KoreanLanguageProvider extends OrderedLanguageProvider {
 		add("botania.page.manaGear7", "$(item)마나합금 흉갑$(0)");
 		add("botania.page.manaGear8", "$(item)마나합금 레깅스$(0)");
 		add("botania.page.manaGear9", "$(item)마나합금 부츠$(0)");
+		add("botania.entry.overgrowthSeed", "과성장 씨앗");
+		add("botania.tagline.overgrowthSeed", "꽃을 강화하는 희귀한 물건");
+		add("botania.page.overgrowthSeed0", "$(item)과성장 씨앗$(0)은 $(item)잔디$(0)에 심었을 때 $(item)마법이 부여된 흙$(0)으로 바꿔버리는 희귀한 아이템입니다. 이 $(item)마법이 부여된 흙$(0)에 심은 꽃은 평소보다 두 배의 속도로 작동합니다.");
+		add("botania.page.overgrowthSeed1", "불행히도 이 희귀한 씨앗을 실제로 만드는 방법은 알려져 있지 않습니다. 하지만 역사가들에 의해 고대의 구조물이나 사원에서 발견되었다는 주장이 있습니다. 어쩌면...?");
 		gap();
 		gap();
 		add("botania.entry.terrasteelArmor", "테라스틸 방어구");

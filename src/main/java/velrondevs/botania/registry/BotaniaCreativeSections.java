@@ -58,6 +58,7 @@ import velrondevs.botania.common.item.ManaPoolMinecartItem;
 import velrondevs.botania.common.item.ManaSparkItem;
 import velrondevs.botania.common.item.ManaTabletItem;
 import velrondevs.botania.common.item.ManufactoryHaloItem;
+import velrondevs.botania.common.item.OvergrowthSeedItem;
 import velrondevs.botania.common.item.PhantomInkItem;
 import velrondevs.botania.common.item.ResoluteIvyItem;
 import velrondevs.botania.common.item.SparkAugmentItem;
@@ -297,7 +298,7 @@ public final class BotaniaCreativeSections {
 		}
 		if (item instanceof ManaResourceItem || item instanceof MysticalPetalItem || item instanceof EnderAirItem || item instanceof ThrowableEnderEssenceItem
 				|| item instanceof TerrasteelIngotItem || item instanceof GrassSeedsItem || item instanceof VineBallItem
-				|| item instanceof BannerPatternItem || item instanceof BlackLotusItem
+				|| item instanceof BannerPatternItem || item instanceof BlackLotusItem || item instanceof OvergrowthSeedItem
 				|| item instanceof AncientWillItem || item instanceof PhantomInkItem || item instanceof ResoluteIvyItem
 				|| item.getClass() == Item.class) {
 			return INGREDIENTS;

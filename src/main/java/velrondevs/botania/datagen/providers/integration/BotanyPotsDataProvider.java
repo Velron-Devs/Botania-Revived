@@ -21,8 +21,8 @@ public class BotanyPotsDataProvider extends JsonFileProvider {
 	private static final String MANA_SOIL = "infused_grass";
 
 	private static final List<String> SOILS = List.of(
-			"dry_grass", "golden_grass", "vivid_grass", "scorched_grass", "infused_grass", "mutated_grass");
-	private static final List<Float> SOIL_GROWTH = List.of(0.0F, 0.05F, 0.1F, 0.0F, 0.15F, 0.1F);
+			"enchanted_soil", "dry_grass", "golden_grass", "vivid_grass", "scorched_grass", "infused_grass", "mutated_grass");
+	private static final List<Float> SOIL_GROWTH = List.of(0.5F, 0.0F, 0.05F, 0.1F, 0.0F, 0.15F, 0.1F);
 
 	private static final List<String> SEED_VARIANTS = List.of("dry", "golden", "vivid", "scorched", "infused", "mutated");
 
@@ -87,6 +87,8 @@ public class BotanyPotsDataProvider extends JsonFileProvider {
 	}
 
 	private static void addInteractions(Map<ResourceLocation, JsonObject> files) {
+		put(files, "interaction/overgrowth_seed_to_enchanted_soil",
+				interaction("botania:overgrowth_seed", "minecraft:grass_block", "botania:enchanted_soil", "minecraft:item.bone_meal.use"));
 		for (String variant : SEED_VARIANTS) {
 			put(files, "interaction/" + variant + "_seeds_to_" + variant + "_grass",
 					interaction(botania(variant + "_seeds"), "minecraft:dirt", botania(variant + "_grass"), "minecraft:item.bone_meal.use"));
