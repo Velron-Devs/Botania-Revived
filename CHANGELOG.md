@@ -1,5 +1,21 @@
 # ⚡ Botania Revived — Changelog
 
+## 🚀 [3.0.11-26.1.2] 29/12/2026 21:18
+
+### Additions
+- README guide on how to change a translation or add a new language.
+
+### Fixes
+- Spanish config screen texts now use the same names as the rest of the translation (Manasteel, Terrasteel, Elementium, Marimorphosis).
+- The Ender Pickpocketing option text no longer talks about endermen: it is about stealing from ender chests.
+
+### Changes
+- Translation files now keep the order and groups of the language providers instead of being sorted alphabetically, and each language has its own provider class (#40, #41). Thanks to ArrivedBog593.
+- Dependency update (ModDevGradle 2.0.151, #43).
+
+### Lineas de codigo cambiadas
++117705 −105206
+
 ## 🚀 [3.0.10-26.1.2] 24/12/2026 18:30
 
 ### Additions
