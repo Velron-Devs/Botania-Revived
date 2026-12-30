@@ -16,6 +16,7 @@ import velrondevs.botania.datagen.providers.advancements.AdvancementProvider;
 import velrondevs.botania.datagen.providers.integration.BotanyPotsDataProvider;
 import velrondevs.botania.datagen.providers.integration.CuriosSlotProvider;
 import velrondevs.botania.datagen.providers.integration.PatchouliBookProvider;
+import velrondevs.botania.datagen.providers.integration.PunchyRulesProvider;
 import velrondevs.botania.datagen.providers.integration.QuarkAttributeTooltipProvider;
 import velrondevs.botania.datagen.providers.integration.ThaumaturgeDataProvider;
 import velrondevs.botania.datagen.providers.lang.BotaniaLanguageProvider;
@@ -124,6 +125,7 @@ public class BotaniaDatagen {
 		generator.addProvider(client, new BotaniaSoundDefinitionsProvider(output, fileHelper));
 		generator.addProvider(client, new BotaniaParticleDescriptionProvider(output, fileHelper));
 		generator.addProvider(client, new QuarkAttributeTooltipProvider(output));
+		generator.addProvider(client, new PunchyRulesProvider(output));
 		generator.addProvider(client, new BotaniaAtlasProvider(output, evt.getLookupProvider(), "botania", disabledHelper));
         
 		// Langs
