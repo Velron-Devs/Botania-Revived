@@ -17,6 +17,8 @@ import net.neoforged.neoforge.registries.RegisterEvent;
 
 import velrondevs.botania.api.BotaniaAPI;
 import velrondevs.botania.common.lib.LibMisc;
+import velrondevs.botania.config.BotaniaConfigMigration;
+import velrondevs.botania.config.BotaniaConfigSpec;
 import velrondevs.botania.compat.sophisticated.SophisticatedModule;
 import velrondevs.botania.compat.sophisticated.backpack.BackpacksEnabledCondition;
 import velrondevs.botania.compat.sophisticated.storage.StorageEnabledCondition;
@@ -169,7 +171,9 @@ public final class BotaniaModules {
 			}
 			return;
 		}
-		Path file = FMLPaths.CONFIGDIR.get().resolve(LibMisc.MOD_ID + "-common.toml");
+		// Normally already done by BotaniaConfigSpec.setup; this makes sure old module settings are in the new file first
+		BotaniaConfigMigration.migrate();
+		Path file = FMLPaths.CONFIGDIR.get().resolve(BotaniaConfigSpec.MODULES_FILE);
 		if (!Files.isRegularFile(file)) {
 			return;
 		}

@@ -2,6 +2,7 @@ package velrondevs.botania.compat.sophisticated;
 
 import velrondevs.botania.compat.sophisticated.storage.BotaniaStorageTier;
 import velrondevs.botania.config.BotaniaConfigSpec;
+import velrondevs.botania.config.BotaniaStatsConfigSpec;
 import velrondevs.botania.xplat.BotaniaConfig;
 
 public final class SophisticatedConfig {
@@ -197,11 +198,11 @@ public final class SophisticatedConfig {
 	}
 
 	public static int storageSlots(BotaniaStorageTier tier) {
-		return config().storageSlots(tier.id());
+		return BotaniaStatsConfigSpec.chestSlots(tier);
 	}
 
 	public static int storageUpgradeSlots(BotaniaStorageTier tier) {
-		return config().storageUpgradeSlots(tier.id());
+		return BotaniaStatsConfigSpec.chestUpgradeSlots(tier);
 	}
 
 	public static boolean backpacksEnabled() {
@@ -209,10 +210,14 @@ public final class SophisticatedConfig {
 	}
 
 	public static int backpackSlots(String tier) {
-		return config().backpackSlots(tier);
+		return BotaniaStatsConfigSpec.backpackSlots(tier);
 	}
 
 	public static int backpackUpgradeSlots(String tier) {
-		return config().backpackUpgradeSlots(tier);
+		return BotaniaStatsConfigSpec.backpackUpgradeSlots(tier);
+	}
+
+	public static double stackMultiplier(String tier) {
+		return BotaniaStatsConfigSpec.stackMultiplier(tier);
 	}
 }

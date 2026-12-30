@@ -98,11 +98,7 @@ public class BotaniaConfig {
 		boolean linkEnabled();
 		int linkMaxPerStorage();
 		boolean backpacksEnabled();
-		int backpackSlots(String tier);
-		int backpackUpgradeSlots(String tier);
 		boolean storageEnabled();
-		int storageSlots(String tier);
-		int storageUpgradeSlots(String tier);
 		boolean stationAutoFeed();
 		int stationMaxPerInterval();
 		boolean altarEnabled();
