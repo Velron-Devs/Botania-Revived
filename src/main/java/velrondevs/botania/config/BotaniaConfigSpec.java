@@ -21,9 +21,7 @@ import velrondevs.botania.common.entity.GaiaGuardianEntity;
 import velrondevs.botania.common.entity.ManaSparkEntity;
 import velrondevs.botania.common.item.equipment.tool.terrasteel.TerraShattererItem;
 import velrondevs.botania.common.lib.LibMisc;
-import velrondevs.botania.compat.sophisticated.backpack.BotaniaBackpackTier;
 import velrondevs.botania.compat.sophisticated.SophisticatedOptional;
-import velrondevs.botania.compat.sophisticated.storage.BotaniaStorageTier;
 import velrondevs.botania.compat.sophisticated.storage.BotaniaTankConfigs;
 import velrondevs.botania.module.BotaniaModule;
 import velrondevs.botania.module.BotaniaModules;
@@ -31,8 +29,6 @@ import velrondevs.botania.xplat.BotaniaConfig;
 import velrondevs.botania.xplat.XplatAbstractions;
 
 import java.util.Collections;
-import java.util.EnumMap;
-import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -308,7 +304,7 @@ public final class BotaniaConfigSpec {
 		public final ThaumaturgeNodeBoostValues thaumaturgeNodeBoost;
 		public final ModConfigSpec.DoubleValue alfsteelSpreaderSpeedMultiplier;
 
-		public Common(ModConfigSpec.Builder builder) {
+		public Common(SplitBuilder builder) {
 			builder.push("blockBreakingParticles");
 			blockBreakParticles = builder
 					.comment("Set this to false to remove the block breaking particles from the flowers and other items in the mod.")
@@ -455,15 +451,17 @@ public final class BotaniaConfigSpec {
 			thaumaturgeNodeBoost = new ThaumaturgeNodeBoostValues(builder);
 			builder.pop();
 
-			builder.push(BotaniaModules.CONFIG_SECTION);
+			// Module switches live in their own file (modules-toggle.toml)
+			ModConfigSpec.Builder moduleBuilder = builder.modules();
+			moduleBuilder.push(BotaniaModules.CONFIG_SECTION);
 			for (BotaniaModule module : BotaniaModules.all()) {
 				String action = module.enabledByDefault() ? "Set this to false to disable" : "Set this to true to enable";
-				modules.put(module.id(), builder
+				modules.put(module.id(), moduleBuilder
 						.comment(action + " the " + module.displayName() + " module. A disabled module registers no blocks, items, recipes, Lexicon entries or client rendering. Requires a game restart.")
 						.gameRestart()
 						.define(module.id(), module.enabledByDefault()));
 			}
-			builder.pop();
+			moduleBuilder.pop();
 		}
 
 		@Override
@@ -729,7 +727,7 @@ public final class BotaniaConfigSpec {
 		public final ModConfigSpec.BooleanValue overflowChargesBotaniaItems;
 		public final ModConfigSpec.BooleanValue manaCookieRegen;
 
-		private ArsNouveauValues(ModConfigSpec.Builder builder) {
+		private ArsNouveauValues(SplitBuilder builder) {
 			builder.push("ars_nouveau");
 			builder.push("source_containers");
 			manaPerSource = builder.defineInRange("mana_per_source", 15.0, 0.001, 1000000.0);
@@ -749,7 +747,6 @@ public final class BotaniaConfigSpec {
 	}
 
 	public static final class SophisticatedValues {
-		private static final int MAX_INVENTORY_SLOTS = 1000;
 		public static final int DEFAULT_PILE_BASE_CAPACITY = 1000000;
 
 		public final ModConfigSpec.IntValue pileBaseCapacity;
@@ -773,11 +770,7 @@ public final class BotaniaConfigSpec {
 		public final ModConfigSpec.BooleanValue linkEnabled;
 		public final ModConfigSpec.IntValue linkMaxPerStorage;
 		public final ModConfigSpec.BooleanValue backpacksEnabled;
-		public final Map<String, ModConfigSpec.IntValue> backpackSlots = new HashMap<>();
-		public final Map<String, ModConfigSpec.IntValue> backpackUpgradeSlots = new HashMap<>();
 		public final ModConfigSpec.BooleanValue storageEnabled;
-		public final Map<BotaniaStorageTier, ModConfigSpec.IntValue> storageSlots = new EnumMap<>(BotaniaStorageTier.class);
-		public final Map<BotaniaStorageTier, ModConfigSpec.IntValue> storageUpgradeSlots = new EnumMap<>(BotaniaStorageTier.class);
 		public final ModConfigSpec.BooleanValue altarEnabled;
 		public final ModConfigSpec.IntValue altarMaxPerStorage;
 		public final ModConfigSpec.IntValue altarInterval;
@@ -806,7 +799,7 @@ public final class BotaniaConfigSpec {
 		public final ModConfigSpec.BooleanValue stationAutoFeed;
 		public final ModConfigSpec.IntValue stationMaxPerInterval;
 
-		private SophisticatedValues(ModConfigSpec.Builder builder) {
+		private SophisticatedValues(SplitBuilder builder) {
 			builder.push("sophisticated");
 			builder.push("mana_pile");
 			pileBaseCapacity = builder.defineInRange("base_capacity", DEFAULT_PILE_BASE_CAPACITY, 1, Integer.MAX_VALUE);
@@ -834,24 +827,12 @@ public final class BotaniaConfigSpec {
 			builder.pop();
 			builder.push("backpacks");
 			backpacksEnabled = builder.define("enabled", true);
-			for (BotaniaBackpackTier tier : BotaniaBackpackTier.values()) {
-				builder.push(tier.material());
-				backpackSlots.put(tier.material(), builder.defineInRange("inventory_slots", tier.defaultSlots(), 1, MAX_INVENTORY_SLOTS));
-				backpackUpgradeSlots.put(tier.material(), builder.defineInRange("upgrade_slots", tier.defaultUpgradeSlots(), 0, 10));
-				builder.pop();
-			}
 			builder.pop();
 			builder.push("storage");
 			storageEnabled = builder.define("enabled", true);
-			for (BotaniaStorageTier tier : BotaniaStorageTier.values()) {
-				builder.push(tier.id());
-				storageSlots.put(tier, builder.defineInRange("inventory_slots", tier.defaultInventorySlots(), 1, MAX_INVENTORY_SLOTS));
-				storageUpgradeSlots.put(tier, builder.defineInRange("upgrade_slots", tier.defaultUpgradeSlots(), 0, 10));
-				builder.pop();
-			}
 			if (SophisticatedOptional.storageAvailable()) {
 				builder.push("tanks");
-				BotaniaTankConfigs.define(builder);
+				BotaniaTankConfigs.define(builder.server());
 				builder.pop();
 			}
 			builder.pop();
@@ -908,7 +889,7 @@ public final class BotaniaConfigSpec {
 		public final ModConfigSpec.DoubleValue manaPerStressUnit;
 		public final ModConfigSpec.DoubleValue baseManaPerTick;
 
-		private ManaMotorValues(ModConfigSpec.Builder builder) {
+		private ManaMotorValues(SplitBuilder builder) {
 			builder.push("create");
 			builder.push("mana_motor");
 			enabled = builder
@@ -956,7 +937,7 @@ public final class BotaniaConfigSpec {
 		public final ModConfigSpec.BooleanValue affectSparks;
 		public final ModConfigSpec.IntValue maxExtraTicksPerTick;
 
-		private ThaumaturgeNodeBoostValues(ModConfigSpec.Builder builder) {
+		private ThaumaturgeNodeBoostValues(SplitBuilder builder) {
 			builder.push("thaumaturge");
 			builder.push("node_boost");
 			enabled = builder
@@ -999,12 +980,27 @@ public final class BotaniaConfigSpec {
 		}
 	}
 
+	/** Config files, relative to the config folder. */
+	public static final String MODULES_FILE = "botania/modules-toggle.toml";
+	public static final String TOGGLES_FILE = "botania/common-toggle.toml";
+	public static final String SERVER_FILE = "botania/botania-server.toml";
+	public static final String GENERAL_FILE = "botania/General-config.toml";
+
 	private static final Common COMMON;
-	private static final ModConfigSpec COMMON_SPEC;
+	/** Module on/off switches. */
+	static final ModConfigSpec MODULES_SPEC;
+	/** Every other on/off switch of the old common config. */
+	static final ModConfigSpec TOGGLES_SPEC;
+	/** Numbers, enums, lists and strings of the old common config. */
+	static final ModConfigSpec SERVER_SPEC;
 	static {
-		final Pair<Common, ModConfigSpec> specPair = new ModConfigSpec.Builder().configure(Common::new);
-		COMMON_SPEC = specPair.getRight();
-		COMMON = specPair.getLeft();
+		ModConfigSpec.Builder toggles = new ModConfigSpec.Builder();
+		ModConfigSpec.Builder server = new ModConfigSpec.Builder();
+		ModConfigSpec.Builder modules = new ModConfigSpec.Builder();
+		COMMON = new Common(new SplitBuilder(toggles, server, modules));
+		TOGGLES_SPEC = toggles.build();
+		SERVER_SPEC = server.build();
+		MODULES_SPEC = modules.build();
 	}
 
 	public static <T> T get(ModConfigSpec.ConfigValue<T> value) {
@@ -1027,20 +1023,29 @@ public final class BotaniaConfigSpec {
 		return COMMON.thaumaturgeNodeBoost;
 	}
 
+	/** True for the files that replace the old botania-common.toml (modules, toggles and server). */
 	public static boolean isCommonSpec(ModConfig config) {
-		return config.getSpec() == COMMON_SPEC;
+		Object spec = config.getSpec();
+		return spec == TOGGLES_SPEC || spec == SERVER_SPEC || spec == MODULES_SPEC;
 	}
 
+	/** Saves the toggles and server files (the ones that hold migrated values). Call only once both are loaded. */
 	public static void saveCommon() {
-		COMMON_SPEC.save();
+		TOGGLES_SPEC.save();
+		SERVER_SPEC.save();
 	}
 
 	public static void setup(ModContainer container) {
-		container.registerConfig(ModConfig.Type.COMMON, COMMON_SPEC);
+		// Must run before NeoForge loads the new files and before the old ones are left behind
+		BotaniaConfigMigration.migrate();
+		container.registerConfig(ModConfig.Type.COMMON, MODULES_SPEC, MODULES_FILE);
+		container.registerConfig(ModConfig.Type.COMMON, TOGGLES_SPEC, TOGGLES_FILE);
+		container.registerConfig(ModConfig.Type.COMMON, SERVER_SPEC, SERVER_FILE);
+		BotaniaStatsConfigSpec.setup(container);
 		BotaniaConfig.setCommon(COMMON);
 
 		if (XplatAbstractions.INSTANCE.isPhysicalClient()) {
-			container.registerConfig(ModConfig.Type.CLIENT, CLIENT_SPEC);
+			container.registerConfig(ModConfig.Type.CLIENT, CLIENT_SPEC, GENERAL_FILE);
 			BotaniaConfig.setClient(CLIENT);
 			velrondevs.botania.client.BotaniaConfigScreens.register(container);
 		}

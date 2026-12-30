@@ -4,6 +4,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 
 import velrondevs.botania.common.lib.LibMisc;
+import velrondevs.botania.config.BotaniaStatsConfigSpec;
 
 import java.util.function.BiConsumer;
 
@@ -21,10 +22,10 @@ public final class SophisticatedItems {
 	public static final String PETAL_APOTHECARY = "petal_apothecary_upgrade";
 	public static final String TERRA_PLATE = "remote_terra_plate_upgrade";
 
-	public static final Item MANASTEEL_STACK_UPGRADE = new BotaniaStackUpgradeItem(1_000_000D);
-	public static final Item ELEMENTIUM_STACK_UPGRADE = new BotaniaStackUpgradeItem(2_000_000D);
-	public static final Item TERRASTEEL_STACK_UPGRADE = new BotaniaStackUpgradeItem(3_000_000D);
-	public static final Item GAIA_STACK_UPGRADE = new BotaniaStackUpgradeItem(12_000_000_000D);
+	public static final Item MANASTEEL_STACK_UPGRADE = stackUpgrade("manasteel");
+	public static final Item ELEMENTIUM_STACK_UPGRADE = stackUpgrade("elementium");
+	public static final Item TERRASTEEL_STACK_UPGRADE = stackUpgrade("terrasteel");
+	public static final Item GAIA_STACK_UPGRADE = stackUpgrade("gaia");
 	public static final Item MANA_PILE_UPGRADE = new ManaPileUpgradeItem();
 	public static final Item MANA_LINK_UPGRADE = new ManaLinkUpgradeItem();
 	public static final Item RUNIC_ALTAR_UPGRADE = new RunicAltarUpgradeItem();
@@ -35,13 +36,17 @@ public final class SophisticatedItems {
 
 	private SophisticatedItems() {}
 
+	private static Item stackUpgrade(String tier) {
+		return new BotaniaStackUpgradeItem(tier, BotaniaStatsConfigSpec.stackMultiplierDefault(tier));
+	}
+
 	static void register(BiConsumer<Item, ResourceLocation> consumer) {
 		consumer.accept(MANASTEEL_STACK_UPGRADE, id(MANASTEEL_STACK));
 		consumer.accept(ELEMENTIUM_STACK_UPGRADE, id(ELEMENTIUM_STACK));
 		consumer.accept(TERRASTEEL_STACK_UPGRADE, id(TERRASTEEL_STACK));
 		consumer.accept(GAIA_STACK_UPGRADE, id(GAIA_STACK));
 		if (SophisticatedOptional.isLoaded(SophisticatedOptional.MASTERFUL_BOTANY)) {
-			consumer.accept(new BotaniaStackUpgradeItem(Integer.MAX_VALUE), id(ALFSTEEL_STACK));
+			consumer.accept(stackUpgrade("alfsteel"), id(ALFSTEEL_STACK));
 		}
 		consumer.accept(MANA_PILE_UPGRADE, id(MANA_PILE));
 		consumer.accept(MANA_LINK_UPGRADE, id(MANA_LINK));

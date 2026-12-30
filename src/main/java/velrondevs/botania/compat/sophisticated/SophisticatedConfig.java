@@ -6,6 +6,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 import velrondevs.botania.compat.sophisticated.storage.BotaniaStorageTier;
 import velrondevs.botania.config.BotaniaConfigSpec;
+import velrondevs.botania.config.BotaniaStatsConfigSpec;
 
 public final class SophisticatedConfig {
 	private static final int LEGACY_PILE_BASE_CAPACITY = 500000;
@@ -229,11 +230,11 @@ public final class SophisticatedConfig {
 	}
 
 	public static int storageSlots(BotaniaStorageTier tier) {
-		return safe(values().storageSlots.get(tier));
+		return BotaniaStatsConfigSpec.chestSlots(tier);
 	}
 
 	public static int storageUpgradeSlots(BotaniaStorageTier tier) {
-		return safe(values().storageUpgradeSlots.get(tier));
+		return BotaniaStatsConfigSpec.chestUpgradeSlots(tier);
 	}
 
 	public static boolean backpacksEnabled() {
@@ -241,10 +242,14 @@ public final class SophisticatedConfig {
 	}
 
 	public static int backpackSlots(String tier) {
-		return safe(values().backpackSlots.get(tier));
+		return BotaniaStatsConfigSpec.backpackSlots(tier);
 	}
 
 	public static int backpackUpgradeSlots(String tier) {
-		return safe(values().backpackUpgradeSlots.get(tier));
+		return BotaniaStatsConfigSpec.backpackUpgradeSlots(tier);
+	}
+
+	public static double stackMultiplier(String tier) {
+		return BotaniaStatsConfigSpec.stackMultiplier(tier);
 	}
 }
