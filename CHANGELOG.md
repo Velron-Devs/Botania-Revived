@@ -1,5 +1,16 @@
 # ⚡ Botania Revived — Changelog
 
+## 🚀 [3.0.13-26.1.2] 30/12/2026 17:27
+
+### Additions
+-
+
+### Fixes
+- Restored Enchanted Soil and the Overgrowth Seed that makes it, which had been removed in 3.0.11: block, item, textures, lexicon entry, dungeon, Gaia and Dice of Fate loot, tags, recipes and translations.
+
+### Lineas de codigo cambiadas
++542 −20
+
 ## 🚀 [3.0.12-26.1.2] 30/12/2026 16:58
 
 ### Additions
